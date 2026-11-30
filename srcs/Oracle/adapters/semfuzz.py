@@ -11,8 +11,11 @@ time, log. Observed formats (result/log_file/Esp32/semfuzz_output.json):
              "pkt_name_pkt"                   state-level sequence mutation identifier
              null                             no mutation metadata
 
-The format records received packets by *name only* and never proves that an observation
-window was complete, so every step gets observation_complete=False. Anything that does not
+The legacy ``outputs`` field records received packet names. When the same record
+also contains a matching, structured ``fuzz_result`` packet report, a small set
+of nonsecret scalar fields can be recovered for the mutated step. This is
+positive evidence ONLY, never evidence of a complete observation window.
+Every step still gets observation_complete=False. Anything that does not
 match these formats raises TraceError; nothing is guessed.
 """
 
@@ -25,6 +28,55 @@ _GROUPS_RE = re.compile(r"^\(([^()]*)\)(,\(([^()]*)\))*$")
 _GROUP_RE = re.compile(r"\(([^()]*)\)")
 _TRUNC_RE = re.compile(r"^\s*([A-Za-z0-9_]+) truncated to (\d+) bytes\s*$")
 _STATE_PKT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*_pkt$")
+
+
+# These are SCAPY layer names from the human-readable fuzz_result report, not
+# the SemFuzz normalized names. Keep the mapping explicit; unrecognized reports
+# cannot safely be assigned to a step.
+_RESPONSE_PACKET_NAMES = {
+    "SM_Pairing_Request": "pairing_request_pkt",
+    "SM_Pairing_Response": "pairing_response_pkt",
+    "SM_Failed": "pairing_failed_pkt",
+    "SM_Security_Request": "security_request_pkt",
+    "LL_UNKNOWN_RSP": "ll_unknown_rsp_pkt",
+}
+# Do not copy public/private keys, random values, addresses, or other sensitive
+# fields into the diagnostic evidence. Expand deliberately if a rule needs more.
+_SAFE_FIELDS = frozenset({
+    "reason", "auth_req", "iocap", "oob", "authentication", "max_key_size",
+    "initiator_key_distribution", "responder_key_distribution", "code",
+})
+_PACKET_REPORT = re.compile(r"^The (\d+) packet name: ([A-Za-z][A-Za-z0-9_]*)$", re.MULTILINE)
+_SCALAR_FIELD = re.compile(r"^  ([a-z][a-z0-9_]*): (0[xX][0-9a-fA-F]+|[0-9]+)$")
+_COUNT_REPORT = re.compile(r"^Total response packets number: (\d+)\s*(?:\n|$)")
+
+
+def _safe_response_details(fuzz_result, received):
+    """Return aligned, corroborated diagnostic details, or None.
+
+    Only the response names *already* present in outputs count as packet events.
+    The human-readable report can enrich those events when its packet count,
+    order, and exact packet names agree. Never guess missing events or fields.
+    """
+    if not isinstance(fuzz_result, str) or not _COUNT_REPORT.match(fuzz_result):
+        return None
+    matches = list(_PACKET_REPORT.finditer(fuzz_result))
+    count = int(_COUNT_REPORT.match(fuzz_result).group(1))
+    if count != len(received) or len(matches) != count or count == 0:
+        return None
+    details = []
+    for index, match in enumerate(matches):
+        reported = _RESPONSE_PACKET_NAMES.get(match.group(2))
+        if int(match.group(1)) != index + 1 or reported != received[index]:
+            return None
+        end = matches[index + 1].start() if index + 1 < count else len(fuzz_result)
+        fields = {}
+        for line in fuzz_result[match.end():end].splitlines():
+            m = _SCALAR_FIELD.fullmatch(line)
+            if m and m.group(1) in _SAFE_FIELDS:
+                fields[m.group(1)] = int(m.group(2), 16 if m.group(2).lower().startswith("0x") else 10)
+        details.append({"packet": reported, "fields": fields, "source": "fuzz_result"})
+    return details
 
 
 class TraceError(ValueError):
@@ -111,13 +163,21 @@ def normalize_semfuzz_record(record, source_file, line_no):
             raise TraceError("outputs step %d mixes 'empty' with packets: %r" % (i, rec))
         steps.append({"index": i, "sent": s, "received": received,
                       "observation_complete": False})
+    # Fuzz result is a diagnostic report for the *mutated* step only.
+    # Its index must be unambiguous and independently match outputs.
+    mutation = _parse_mutation(record.get("mutation"), sent, record.get("mutation_step"))
+    ms = (mutation or {}).get("step")
+    if ms is not None:
+        details = _safe_response_details(record.get("fuzz_result"), steps[ms]["received"])
+        if details is not None:
+            steps[ms]["received_details"] = details
     return {
         "trace_format": TRACE_FORMAT,
         "source": {"file": source_file, "line": line_no, "kind": "semfuzz",
                    "log": record.get("log"), "time": record.get("time")},
         "metadata": {"pairing_type": record.get("pairing_type"), "target": None,
                      "fuzz_result": record.get("fuzz_result")},
-        "mutation": _parse_mutation(record.get("mutation"), sent, record.get("mutation_step")),
+        "mutation": mutation,
         "steps": steps,
     }
 

@@ -139,8 +139,7 @@ def evaluate_condition(cond, ctx):
     if kind == "count":
         return _eval_count(body, ctx)
     if kind == "received_field":
-        return UNKNOWN, [], ["received_field is not evaluable: trace format 0.1 records "
-                             "received packets by name only"]
+        return _eval_received_field(body, ctx)
     raise EvalError("unknown condition kind %r" % kind)
 
 
@@ -182,6 +181,48 @@ def _eval_received(body, ctx):
     if _all_complete(steps):
         return FALSE, [], []
     return UNKNOWN, [], ["%s not observed, but observation window not complete" % pkt]
+
+
+def _eval_received_field(body, ctx):
+    """Compare an observed scalar field; never turn missing evidence into FAIL.
+
+    A condition is existential: TRUE if any *observed* matching packet has the
+    requested field/value. False requires a complete observation window, so a
+    received packet with a different field value alone is not proof of absence
+    of some later packet carrying the expected value.
+    """
+    pkt = norm_packet(body["packet"])
+    steps = ctx.select(body.get("at"))
+    if steps is None:
+        return UNKNOWN, [], ["step selection unavailable"]
+    saw_packet = False
+    saw_value = False
+    for step in steps:
+        details = step.get("received_details")
+        for i, name in enumerate(step["received"]):
+            if norm_packet(name) != pkt:
+                continue
+            saw_packet = True
+            detail = details[i] if isinstance(details, list) and i < len(details) else None
+            if not isinstance(detail, dict) or norm_packet(detail.get("packet", "")) != pkt:
+                continue
+            fields = detail.get("fields", {})
+            if not isinstance(fields, dict) or body["field"] not in fields:
+                continue
+            saw_value = True
+            value = fields[body["field"]]
+            if compare(value, body["op"], body["value"]):
+                evidence = ctx.step_evidence(step, "received_field:%s.%s" % (pkt, body["field"]))
+                evidence["observed_value"] = value
+                evidence["details_source"] = detail.get("source")
+                return TRUE, [evidence], []
+    if _all_complete(steps) and (not saw_packet or saw_value):
+        # Only a complete observation window can exclude a future match.
+        # If the packet was seen but the requested field was never recorded,
+        # even a complete window cannot resolve the value.
+        return FALSE, [], []
+    return UNKNOWN, [], ["received field %s.%s not proven from available evidence"
+                         % (pkt, body["field"])]
 
 
 def _eval_no_response(body, ctx):

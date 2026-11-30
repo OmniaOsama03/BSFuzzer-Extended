@@ -231,6 +231,26 @@ def validate_trace(trace):
             errors.append("%s.received must be a list of packet names" % p)
         if not isinstance(s.get("observation_complete"), bool):
             errors.append("%s.observation_complete must be a boolean" % p)
+        # Optional extension: per-packet values corroborated by fuzz_result.
+        # A missing field is not the same as a known field with a bad value.
+        if "received_details" in s:
+            details = s["received_details"]
+            if not isinstance(details, list) or not isinstance(rec, list) or len(details) != len(rec):
+                errors.append("%s.received_details must align with received" % p)
+            else:
+                for j, detail in enumerate(details):
+                    dp = "%s.received_details[%d]" % (p, j)
+                    if not isinstance(detail, dict) or detail.get("packet") != rec[j]:
+                        errors.append("%s.packet must match received[%d]" % (dp, j))
+                        continue
+                    fields = detail.get("fields")
+                    if not isinstance(fields, dict) or not all(
+                        _is_str(k) and isinstance(v, int) and not isinstance(v, bool)
+                        for k, v in fields.items()
+                    ):
+                        errors.append("%s.fields must map names to integers" % dp)
+                    if detail.get("source") != "fuzz_result":
+                        errors.append("%s.source must be fuzz_result" % dp)
     mut = trace.get("mutation")
     if mut is not None:
         if not isinstance(mut, dict):
