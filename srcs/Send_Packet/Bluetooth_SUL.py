@@ -39,8 +39,12 @@ Layers = {0:"adv_pkts", 1:"ll_pkts", 2:"l2cap_pkts", 3:"smp_pkts", 4:"att_pkts"}
 
 
 class Bluetooth_SUL(SUL):
-    def __init__(self, driver, advertiser_address,iat,rat,role,rx_len,tx_len,logger_handle, key_path=None,packet_layer=None,config_file=None,return_handle_layer= [],send_handle_layer= [],device_name=None,presponse=False,auto_discover_fn=None,refresh_interval=900):
+    def __init__(self, driver, advertiser_address,iat,rat,role,rx_len,tx_len,logger_handle, key_path=None,packet_layer=None,config_file=None,return_handle_layer= [],send_handle_layer= [],device_name=None,presponse=False,passkey_entry=False,passkey_provider=None,auto_discover_fn=None,refresh_interval=900):
         super().__init__()
+        # BSFuzzer-Extended: LE Secure Connections Passkey Entry (pairing_type "sc_passkey").
+        # Off by default, so Just Works behaviour is unchanged.
+        self.passkey_entry = passkey_entry
+        self.passkey_provider = passkey_provider
         self.advertiser_address = advertiser_address
         print("Advertiser Address: ", self.advertiser_address)
         # rand_hex_str = hex(random.getrandbits(48))[2:]
@@ -122,6 +126,9 @@ class Bluetooth_SUL(SUL):
         print("Advertiser Address: ", self.advertiser_address)
         self.access_address = int(hex(random.getrandbits(32)),0)
         self.packet_construction = Packet_Constuction(self.access_address,self.advertiser_address,self.master_address,self.iat,self.rat,self.role,self.rx_len,self.tx_len,self.logger_handle,key_path=self.key_path)
+        if self.passkey_entry:
+            # a new SM is created for every connection, so the passkey is asked once per pairing
+            self.packet_construction.sm.enable_passkey_entry(self.passkey_provider)
         self.packet_process = Packet_Process(access_address=self.access_address)
 
         self.packet_construction.get_pkts(self.advpkts)
@@ -529,6 +536,8 @@ class Bluetooth_SUL(SUL):
             # pkt = self.get_packet("pairing_dhkey_check_pkt")
             # # pkt.show2()
             # self.packet_send_received_control(send_pkt=pkt,connect_min_attempts = 20,connect_max_attempts = 100)
+        elif self.packet_layer == 'test_sc_pkts' and self.passkey_entry:
+            self.pre_sc_passkey()
         elif self.packet_layer == 'test_sc_pkts':
             pkt_list = self.packet_process.read_pre_packet(self.config_file,self.config.items("att_pkts")[0][0].split("_")[0])
             # pkt_list = self.packet_process.read_pre_packet(self.config_file,"2635005285")
@@ -662,6 +671,8 @@ class Bluetooth_SUL(SUL):
             # pkt = self.get_packet("pairing_dhkey_check_pkt")
             # # pkt.show2()
             # self.packet_send_received_control(send_pkt=pkt,connect_min_attempts = 20,connect_max_attempts = 100)
+        elif self.packet_layer == 'test_sc_pkts' and self.passkey_entry:
+            self.pre_sc_passkey()
         elif self.packet_layer == 'test_sc_pkts':
             pkt_list = self.packet_process.read_pre_packet(self.config_file,self.config.items("att_pkts")[0][0].split("_")[0])
             # pkt_list = self.packet_process.read_pre_packet(self.config_file,"2635005285")
@@ -705,6 +716,34 @@ class Bluetooth_SUL(SUL):
              
             # self.driver.send(self.packet_construction.get_pkt('scan_req'))
         print("-----------------Pre End-----------------")
+
+    def pre_sc_passkey(self):
+        """BSFuzzer-Extended: LE Secure Connections Passkey Entry pre-pairing (packet_layer 6).
+
+        BSFuzzer is the initiator and declares KeyboardOnly, so a DisplayOnly responder
+        displays the passkey and the operator types it in (Vol 3 Part H 2.3.5.1, Table 2.8;
+        2.3.5.6.3: 20 confirm/random rounds, then the DHKey check).
+        """
+        pkt_list = self.packet_process.read_pre_packet(self.config_file,self.config.items("att_pkts")[0][0].split("_")[0])
+        for value in pkt_list:
+            timestamp, pkt = value
+            self.packet_send_received(pkt, connect_min_attempts=constant.NORMAL_MIN_ATTEMPTS, connect_max_attempts=constant.NORMAL_MAX_ATTEMPTS)
+        pkt = self.get_packet("pairing_request_pkt")
+        pkt["SM_Pairing_Request"].iocap = 0x02          # KeyboardOnly
+        pkt["SM_Pairing_Request"].oob = 0x00
+        pkt["SM_Pairing_Request"].authentication = 0x2d  # bonding, MITM, SC, CT2
+        pkt["SM_Pairing_Request"].max_key_size = 0x10
+        pkt["SM_Pairing_Request"].initiator_key_distribution = 0x0f
+        pkt["SM_Pairing_Request"].responder_key_distribution = 0x0f
+        # get_packet() recorded the template's bytes; record what is actually sent,
+        # because IOcapA in the DHKey check (f6) comes from the Pairing Request.
+        self.packet_construction.sm.set_preq(raw(pkt.getlayer('SM_Hdr')))
+        self.packet_send_received_control(send_pkt=pkt)
+        self.packet_send_received_control(send_pkt=self.get_packet("pairing_public_key_pkt"))
+        for _ in range(20):
+            self.packet_send_received_control(send_pkt=self.get_packet("pairing_confirm_pkt"))
+            self.packet_send_received_control(send_pkt=self.get_packet("pairing_random_pkt"))
+        self.packet_send_received_control(send_pkt=self.get_packet("pairing_dhkey_check_pkt"))
 
     def post(self):
         print("-----------------Post Start-----------------")

@@ -84,6 +84,7 @@ ble_sul = Bluetooth_SUL(
     logger_handle, key_path, test_layer, config_file,
     return_handle_layer=return_handle_layer,
     send_handle_layer=send_handle_layer,
+    passkey_entry=(pairing_type == "sc_passkey"),
     auto_discover_fn=(refresh_target if config.device["auto_discover"] else None),
     refresh_interval=config.device["refresh_interval"])
 
@@ -91,7 +92,7 @@ ble_sul = Bluetooth_SUL(
 ble_sul.data_processing()
 signal.signal(signal.SIGTSTP, ble_sul.handle_sigtstp)
 logger.info(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())+"start fuzzing")
-fuzz_session = Fuzz_Session(sul=ble_sul,logger_handle=logger_handle,config_file=fuzz_config_path,block_packet=block_packet,block_packet_truncated=block_packet_truncated,block_packet_add=block_packet_add,output_file_path=output_file_path,pairing_type=pairing_type)
+fuzz_session = Fuzz_Session(sul=ble_sul,logger_handle=logger_handle,config_file=fuzz_config_path,block_packet=block_packet,block_packet_truncated=block_packet_truncated,block_packet_add=block_packet_add,output_file_path=output_file_path,pairing_type=pairing_type, resume_from=config.fuzz["resume_from"])
 
 fuzz_session.fuzz()
 # fuzz_session.fuzz_connect()

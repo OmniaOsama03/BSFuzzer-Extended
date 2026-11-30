@@ -5,6 +5,13 @@ _root_sys.path.insert(0, str(_RootPath(__file__).resolve().parents[3]))
 from project_paths import project_path
 import os
 
+# Opt in with BSFUZZ_PAIRING_TYPE=sc_passkey; existing Just Works stays the default.
+_pairing_type = os.environ.get("BSFUZZ_PAIRING_TYPE", "sc")
+_packet_layer_default = "6" if _pairing_type == "sc_passkey" else "1"
+_packet_layer = int(os.environ.get("BSFUZZ_PACKET_LAYER", _packet_layer_default))
+if _pairing_type == "sc_passkey" and _packet_layer != 6:
+    raise ValueError("sc_passkey requires BSFUZZ_PACKET_LAYER=6")
+
 
 
 # if master sul_type is 0, if slave sul_type is 1
@@ -17,7 +24,7 @@ device = {
     "role": 1,
     "rx_len": 251,
     "tx_len": 251,
-    "packet_layer": 1,
+    "packet_layer": _packet_layer,
     "config_file": project_path("srcs/Config_File/Esp32/esp_ble_security.ini"),
     "learned_model_path": project_path("result/dot_file/Esp32/esp_ble_security_l2cap.dot"),
     "log_path": project_path("result/log_file/Esp32/test_log.log"),
@@ -33,7 +40,7 @@ device = {
     "return_handle_layer": [1,3] ,
     "send_handle_layer":[1,3], # Uncomment and modify if needed
     "key_path": project_path("result/log_file/Esp32/key.txt"),
-    "pairing_type": "sc"
+    "pairing_type": _pairing_type
 }
 
 fuzz = {
@@ -63,5 +70,7 @@ fuzz = {
           "packet_layer":"33"
         }
     ],
+    # Preserves the original 99 for existing workflows; new Passkey runs begin at 0.
+    "resume_from": int(os.environ.get("BSFUZZ_RESUME_FROM", "0" if _pairing_type == "sc_passkey" else "99")),
     "block_packet_add":[]
 }

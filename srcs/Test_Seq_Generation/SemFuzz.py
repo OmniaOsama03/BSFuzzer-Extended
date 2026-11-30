@@ -23,8 +23,9 @@ import re
 
 
 class Fuzz_Session:
-    def __init__(self, sul:Bluetooth_SUL, logger_handle = None, config_file = None, block_packet = None, block_packet_truncated = None, block_packet_add = None, output_file_path = None, pairing_type = None):   
+    def __init__(self, sul:Bluetooth_SUL, logger_handle = None, config_file = None, block_packet = None, block_packet_truncated = None, block_packet_add = None, output_file_path = None, pairing_type = None, resume_from = 99):
         self.sul = sul
+        self.resume_from = resume_from
         self.logger = logging.getLogger(logger_handle)
         config_file = config_file
         self.block_packet = block_packet
@@ -53,20 +54,28 @@ class Fuzz_Session:
        
         self.base_legency = ["ll_feature_req_pkt","ll_length_req_pkt","ll_version_ind_pkt","smp_pairing_request_pkt","smp_pairing_confirm_pkt","smp_pairing_random_pkt","ll_enc_req_pkt","ll_start_enc_rsp_pkt","smp_encryption_information_pkt","smp_master_identification_pkt","smp_identity_information_pkt","smp_identity_address_information_pkt","ll_pause_enc_req_pkt"] 
         self.base_sc = ["ll_version_ind_pkt","ll_feature_req_pkt","ll_length_req_pkt","smp_pairing_request_pkt",] 
+        # BSFuzzer-Extended: LE Secure Connections Passkey Entry (20 confirm/random rounds)
+        self.base_sc_passkey = (["ll_version_ind_pkt","ll_feature_req_pkt","ll_length_req_pkt","smp_pairing_request_pkt","smp_pairing_public_key_pkt"]
+                                + ["smp_pairing_confirm_pkt","smp_pairing_random_pkt"] * 20
+                                + ["smp_pairing_dhkey_check_pkt","ll_enc_req_pkt","ll_start_enc_rsp_pkt","ll_pause_enc_req_pkt"])
+
+        self.pairing_type = pairing_type
 
         if pairing_type == "legency":
             self.base_path = self.base_legency
         elif pairing_type == "sc":      
             self.base_path = self.base_sc
+        elif pairing_type == "sc_passkey":
+            self.base_path = self.base_sc_passkey
         else:
-            raise ValueError("pairing_type must be legency or sc")
+            raise ValueError("pairing_type must be legency, sc or sc_passkey")
 
     def fuzz(self):
         # 写入output_file_path
         #从后往前 fuzz
         # field mutation
 
-        log = 99
+        log = self.resume_from  # original runs used 99; override to start at 0 for new campaigns
         j = 0
         with open(self.field_semseed_file_path, 'r') as f:
             json_data = json.load(f)
@@ -137,7 +146,9 @@ class Fuzz_Session:
                                 "mutation": mutation_str,
                                 "fuzz_result": result[0],
                                 "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
-                                "log": j
+                                "log": j,
+                                "mutation_step": end,
+                                "pairing_type": self.pairing_type
                             }, f)
                             f.write("\n")
                             
@@ -421,7 +432,9 @@ class Fuzz_Session:
                                 "mutation": mutation_str,
                                 "fuzz_result": result[0],
                                 "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
-                                "log": j
+                                "log": j,
+                                "mutation_step": end,
+                                "pairing_type": self.pairing_type
                             }, f)
                             f.write("\n")
                             

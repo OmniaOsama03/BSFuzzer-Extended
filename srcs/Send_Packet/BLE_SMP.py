@@ -74,6 +74,9 @@ class BLE_SMP_HANDLE():
             self.sm.set_preq(raw(smp_pkt))
         elif smp_pkt.getfieldval('sm_command') == 0x02:
             self.sm.set_prsp(raw(smp_pkt))
+        elif smp_pkt.getfieldval('sm_command') == 0x03:
+            # BSFuzzer-Extended: keep the peer's confirm so Passkey Entry can check it
+            self.sm.peer_confirm = smp_pkt.getfieldval('confirm')
         elif smp_pkt.getfieldval('sm_command') == 0x04:
             if self.sm.role:
                 self.sm.set_srnd_property(smp_pkt.getfieldval('random'))
@@ -81,7 +84,14 @@ class BLE_SMP_HANDLE():
             else:
                 self.sm.set_mrnd_property(smp_pkt.getfieldval('random'))
                 print("mrnd " + smp_pkt.getfieldval('random').hex())
-            if self.sm.ecckey_dict == {}:
+            if self.sm.security_authentication == 'Passkey Entry' and self.sm.ecckey_dict != {}:
+                # BSFuzzer-Extended: 20 confirm/random rounds, DHKey check after the last
+                self.sm.check_peer_confirm()
+                self.sm.passkey_round += 1
+                if self.sm.passkey_round >= 20:
+                    self.sm.calculate_DHKey_Check()
+                    print("calculate_DHKey")
+            elif self.sm.ecckey_dict == {}:
                 self.sm.calculate_STK()
                 print("calculate_STK")
             else:

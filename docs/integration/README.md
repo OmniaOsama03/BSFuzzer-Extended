@@ -5,8 +5,8 @@ These commits progressively integrate code that was **developed earlier in a sep
 | Stage | Scope | Current state |
 |---|---|---|
 | 01 | Portable paths and machine-independent configuration | Integrated, tests passed, pushed to `main` |
-| 02 | Optional automatic BLE discovery and address refresh | Patch prepared; offline tests passed; VM/hardware verification pending |
-| 03 | LE Secure Connections Passkey Entry support | Not integrated; 20 confirmation rounds and f6 observed in separate hardware tests; complete bonding still fails |
+| 02 | Optional automatic BLE discovery and address refresh | Integrated; offline + ESP32 discovery checked; pushed to `main` |
+| 03 | LE Secure Connections Passkey Entry support | Patch prepared; 20/20 confirmations verified earlier in a separate hardware checkout; full bonding still **not** verified |
 | 04 | Deterministic oracle engine | Not integrated; earlier controlled tests passed |
 | 05 | LLM-assisted rule proposals and human review | Not integrated; generated rules require semantic review |
 | 06 | Trace adapter, evidence extraction, and oracle integration | Not integrated; existing staging patches and tests available |

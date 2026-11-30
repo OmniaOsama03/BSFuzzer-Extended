@@ -1,7 +1,5 @@
 import os
 import logging
-from re import T
-from tkinter import N
 
 from BSFuzz.libs.ble_decrypter.utils.kdf import *
 # from kdf import *
@@ -49,6 +47,12 @@ class SM:
         self.mackey = None
         self.ltk =  None
         self.current_ltk = os.urandom(16)
+        # BSFuzzer-Extended: LE Secure Connections Passkey Entry (Vol 3 Part H 2.3.5.6.3)
+        self.passkey = None            # int 0..999999, obtained once per pairing
+        self.passkey_provider = None   # callable returning the passkey (default: prompt)
+        self.passkey_round = 0         # completed confirm/random rounds (0..20)
+        self.peer_confirm = None       # last Pairing Confirm received (on-air byte order)
+        self.peer_confirm_ok = []      # per-round result of checking the peer's confirm
 
         
 
@@ -250,15 +254,72 @@ class SM:
             except Exception as e:
                 self.confirm_value = b"\x00" * 16
         elif self.security_authentication == 'Passkey Entry':
+            # Cai = f4(PKax, PKbx, Nai, rai), new Nai every round (2.3.5.6.3, Table 2.1).
+            # f4 inputs are MSB-first; public key x and randoms are stored in on-air order.
             self.set_mrnd_property()
-            self.confirm_value = bt_crypto_f4(self.ecckey_dict['public_key_x'], self.device_public_key_x, self.mrnd,z = (80 | self.binary_passkey[self.passkey_times]))
-            self.passkey_times += 1
+            z = bytes([0x80 | self.passkey_bit(self.passkey_round)])
+            confirm = bt_crypto_f4(self.ecckey_dict['public_key_x'], self.device_public_key_x[::-1],
+                                   self.mrnd[::-1], z)
+            self.confirm_value = confirm
+            self.confirm = confirm[::-1]   # on-air order, sent by BLE_SMP_HANDLE.send_smp_handle
         elif self.security_authentication == 'Out of Band':
             self.confirm_value = bt_crypto_f4(self.ecckey_dict['public_key_x'], self.ecckey_dict['public_key_x'], self.mrnd, z=b'\x00' )
         else:
             self.confirm_value = b"\x00" * 16
         return self.confirm_value
     
+    # ---- BSFuzzer-Extended: Passkey Entry helpers -------------------------------------
+    def enable_passkey_entry(self, provider=None):
+        """Use the LE Secure Connections Passkey Entry protocol for this pairing."""
+        self.security_authentication = 'Passkey Entry'
+        self.passkey_provider = provider
+
+    def get_passkey(self):
+        """Return the passkey, asking the provider (default: the operator) once per pairing."""
+        while self.passkey is None:
+            if self.passkey_provider is not None:
+                raw_value = self.passkey_provider()
+            else:
+                raw_value = input("Enter the 6-digit passkey shown on the target: ")
+            try:
+                value = int(str(raw_value).strip(), 10)
+            except ValueError:
+                print("Passkey must be a number from 000000 to 999999")
+                continue
+            if not 0 <= value <= 999999:
+                print("Passkey must be a number from 000000 to 999999")
+                continue
+            self.passkey = value
+            # ra = rb = passkey as a 128-bit integer, used as r in f6 (2.2.8 / Table 2.2)
+            self.r = value.to_bytes(16, 'big')
+        return self.passkey
+
+    def passkey_bit(self, round_index):
+        """Passkey bit used in round ``round_index`` (0-based).
+
+        [TO VERIFY] bit order: least-significant bit first is assumed here; the text
+        extraction of 2.3.5.6.3 only shows "ra = ra1 | ra2 | ... ra20". Confirm on hardware.
+        """
+        return (self.get_passkey() >> round_index) & 1
+
+    def check_peer_confirm(self):
+        """Check the peer's Cbi = f4(PKbx, PKax, Nbi, rbi) after receiving Nbi.
+
+        Records the result in peer_confirm_ok; never aborts (the fuzzer must keep going).
+        """
+        if self.peer_confirm is None or self.device_public_key_x is None or self.srnd is None:
+            self.peer_confirm_ok.append(None)
+            return None
+        z = bytes([0x80 | self.passkey_bit(self.passkey_round)])
+        expected = bt_crypto_f4(self.device_public_key_x[::-1], self.ecckey_dict['public_key_x'],
+                                self.srnd[::-1], z)
+        ok = (expected == self.peer_confirm[::-1])
+        self.peer_confirm_ok.append(ok)
+        if not ok:
+            self.logger.warning("passkey round %d: peer confirm value does not match"
+                                % (self.passkey_round + 1))
+        return ok
+
     def calculate_DHKey_Check(self):
         """
         sm = SM()
