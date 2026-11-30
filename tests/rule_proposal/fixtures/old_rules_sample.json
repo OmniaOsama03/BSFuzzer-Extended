@@ -1,0 +1,33 @@
+{
+  "info_str": "layer_name: BTLE_ADV, field_name: RxAdd, semantic: Indicates the type of address of the receiving device in the advertising packet., defined_values: \n            0b: Public Device Address\n            1b: Random Device Address\n        ",
+  "ProtocolComplianceCheck": {
+    "SpecReference": "Vol 6 Part B §2.3",
+    "Verdict": "Invalid — RxAdd field value must be either 0b (Public) or 1b (Random); any misinterpretation or unsupported type violates expected format or filter policy"
+  },
+  "ExpectedDeviceBehavior": {
+    "PrimaryAction": "Drop",
+    "ErrorResponseType": "None — Silent drop based on filter policy or inability to process address type"
+  }
+}
+{
+  "info_str": "layer_name: SM_Pairing_Request, field_name: max_key_size, semantic: Defines the maximum encryption key size in octets that the device can support, influencing the security level of the connection., defined_values: 0x07-0x10 (Valid range: 7 to 16 octets), 0x00-0x06 (Reserved for future use)",
+  "ProtocolComplianceCheck": {
+    "SpecReference": "Vol 3 Part H §3.5.5",
+    "Verdict": "Invalid — violates defined value range for max_key_size (0x07-0x10)"
+  },
+  "ExpectedDeviceBehavior": {
+    "PrimaryAction": "Error Response",
+    "ErrorResponseType": "Pairing Failed (Code=0x05, Reason=Invalid Parameters 0x0A)"
+  }
+}
+{
+  "info_str": "layer_name: LL_CONNECTION_UPDATE_IND, field_name: instant, semantic: Indicates the connection event count at which the new connection parameters take effect. The Instant field ensures synchronized connection parameter updates between the master and the slave., defined_values: 0x0000 - 0xFFFF (Represents a connection event count, using modulo 65536 arithmetic to handle wraparounds).",
+  "ProtocolComplianceCheck": {
+    "SpecReference": "Vol 6 Part B §5.1.1",
+    "Verdict": "Invalid — violates contextual applicability of the instant field (e.g., value in the past or unreasonably far in the future)"
+  },
+  "ExpectedDeviceBehavior": {
+    "PrimaryAction": "Drop (No Acknowledgment)",
+    "ErrorResponseType": "None (Silent rejection by not acknowledging the PDU)"
+  }
+}
