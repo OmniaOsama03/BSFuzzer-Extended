@@ -3,10 +3,10 @@
 # if master sul_type is 0, if slave sul_type is 1
 # Layers = {0:"adv_pkts", 1:"ll_pkts", 2:"l2cap_pkts", 3:"smp_pkts", 4:"att_pkts",5:"test_legency_pkts",6:"test_sc_pkts",7:"test_all_pkts"}
 device = {
-    "advertiser_address": "e8:31:cd:73:f8:e2",
+    "advertiser_address": "76:11:B6:3E:4F:DF",
     "sul_type": 0,
     "iat": 1,
-    "rat": 0,
+    "rat": 1,
     "role": 1,
     "rx_len": 251,
     "tx_len": 251,
