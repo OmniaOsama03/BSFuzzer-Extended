@@ -1,7 +1,6 @@
 import os
 import re
 import sys
-from tkinter import N
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/../")
 from ble_decrypter.utils.kdf import *
 from Crypto.Cipher import AES

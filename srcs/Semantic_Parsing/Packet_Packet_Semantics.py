@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 import json
@@ -62,8 +68,8 @@ alphabet.extend(smp_alphabet_new)
 
 
 
-with open("/home/yangting/Documents/BSFuzz/config/semext_packet_config.json", "r") as file:
-    config = json.load(file)
+with open(project_path("config/semext_packet_config.json"), "r") as file:
+    config = expand_project_paths(json.load(file))
     model_config = ModelConfig(config.get("llm", {}).get("model_provider"))
     model = config.get("llm", {}).get("model")
     model_config.update_config({"model":config.get("llm", {}).get("model"),"temperature":config.get("llm", {}).get("temperature"),})

@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 import json
@@ -23,8 +29,8 @@ pkts = {
 }
 
 
-with open("/home/yangting/Documents/BSFuzz/config/semresult_config.json", "r") as file:
-    config = json.load(file)
+with open(project_path("config/semresult_config.json"), "r") as file:
+    config = expand_project_paths(json.load(file))
     field_model_config = ModelConfig(config.get("llm", {}).get("field_model_provider"))
     state_model_config = ModelConfig(config.get("llm", {}).get("state_model_provider"))
     base_model_config = ModelConfig(config.get("llm", {}).get("base_model_provider"))
@@ -281,7 +287,7 @@ def read_logs(log_path):
 
 
 def main():
-    # log_path = "/home/yangting/Documents/Semantic/result/log_file/Esp32/answer_result2.json"
+    # log_path = project_path("result/log_file/Esp32/answer_result2.json")
     
     agent = create_agent(base_llm,k_value=20)
     result = {}

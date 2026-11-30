@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 import json
@@ -63,8 +69,8 @@ for pkt in smp_alphabet:
         smp_alphabet_new.append("smp_" + pkt)
 alphabet.extend(smp_alphabet_new)
 # 加载 JSON 配置文件
-with open("/home/yangting/Documents/BSFuzz/config/semseed_config.json", "r") as file:
-    config = json.load(file)
+with open(project_path("config/semseed_config.json"), "r") as file:
+    config = expand_project_paths(json.load(file))
     model_config = ModelConfig(config.get("llm", {}).get("model_provider"))
     model = config.get("llm", {}).get("model")
     model_config.update_config({"model":config.get("llm", {}).get("model"),"temperature":config.get("llm", {}).get("temperature"),})
@@ -82,7 +88,7 @@ with open("/home/yangting/Documents/BSFuzz/config/semseed_config.json", "r") as 
     ll_faiss_index_path = config.get("semext_ll", {}).get("faiss_index_path")
     # documents = load_documents(config.get("semext_merge", {}).get("txt_path"))
     pkt_dependency_path_var = config.get("semseed", {}).get("pkt_dependency_path")
-    # 在/home/yangting/Documents/Semantic/data/sem_seed/deepseek-r1/jg_model_name_pkt_dependency.json' 将pkt_dependency.json 替换
+    # 在/home/silver/BSFuzzer-Extended/data/sem_seed/deepseek-r1/jg_model_name_pkt_dependency.json' 将pkt_dependency.json 替换
     pkt_dependency_path = pkt_dependency_path_var.replace("pkt_dependency.json",jg_model_name + "_pkt_dependency.json")
 
 

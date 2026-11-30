@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 import json
@@ -25,8 +31,8 @@ from BSFuzz.srcs.prompt.SemStateRspValidation import get_state_prompt
 
 
 
-with open("/home/yangting/Documents/BSFuzz/config/semresult_config.json", "r") as file:
-    config = json.load(file)
+with open(project_path("config/semresult_config.json"), "r") as file:
+    config = expand_project_paths(json.load(file))
     field_model_config = ModelConfig(config.get("llm", {}).get("field_model_provider"))
     state_model_config = ModelConfig(config.get("llm", {}).get("state_model_provider"))
     base_model_config = ModelConfig(config.get("llm", {}).get("base_model_provider"))
@@ -333,14 +339,14 @@ def read_state_validation_rule(state_validation_rule_file_path, packet_name):
 
 # def main():
 #     "输出变成string格式"
-#     field_validation_rule = read_field_validation_rule("/home/yangting/Documents/BSFuzz/result/log_file/Test/answer_result_field.json", "BTLE_ADV", "RxAdd")
+#     field_validation_rule = read_field_validation_rule(project_path("result/log_file/Test/answer_result_field.json"), "BTLE_ADV", "RxAdd")
 #     # state_validation_rule = read_state_validation_rule()
 #     print(type(field_validation_rule[0]))
 #     print(field_validation_rule[0])
 #     print(field_validation_rule[1])
 
 #     prev_state, expected_behavior, state_invalid = read_state_validation_rule(
-#         "/home/yangting/Documents/BSFuzz/result/log_file/Test/answer_result_state.json",
+#         project_path("result/log_file/Test/answer_result_state.json"),
 #         "ll_channel_map_req_pkt",
 #     )
 #     print(type(prev_state))

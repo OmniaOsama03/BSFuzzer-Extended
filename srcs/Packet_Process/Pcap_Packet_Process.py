@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 from calendar import c
 import sys
 import os
@@ -49,7 +55,7 @@ class Packet_Process():
 
 
     def process_pcap(self, file_name):
-        self.config_file_path = '/home/yangting/Documents/Semantic/srcs/Config_File/' + file_name.split('/')[-2]+"/"+file_name.split('/')[-1].split('.')[0] + '.ini'
+        self.config_file_path = project_path("srcs", "Config_File", _ProjectPath(file_name).parent.name, _ProjectPath(file_name).stem + ".ini")
         print('Opening {}...'.format(file_name))
         for (pkt_data, pkt_metadata) in RawPcapReader(file_name):
 
@@ -266,6 +272,6 @@ class Packet_Process():
         
 if __name__ == '__main__':
     s = Packet_Process()
-    s.process_pcap(file_name = "/home/yangting/Documents/Semantic/data/packet/Btstack/sc_pairing.pcapng")
-    pkt_dict = s.read_config_packet(file_name="/home/yangting/Documents/Semantic/srcs/Config_File/Btstack/sc_pairing.ini", section='ll_pkts')
+    s.process_pcap(file_name = project_path("data/packet/Btstack/sc_pairing.pcapng"))
+    pkt_dict = s.read_config_packet(file_name=project_path("srcs/Config_File/Btstack/sc_pairing.ini"), section='ll_pkts')
 

@@ -1,10 +1,16 @@
+# Portable root bootstrap
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path
+
 import os
 import argparse
 import importlib.util
 from typing import List, Tuple
 
 
-PROJECT_ROOT = "/home/yangting/Documents/BSFuzz"
+PROJECT_ROOT = project_path()
 MSG_CHART_DIR = os.path.join(PROJECT_ROOT, "data", "Message_Chart")
 PROMPT_FILE = os.path.join(PROJECT_ROOT, "srcs", "prompt", "1.1State_Construction.py")
 MODCONF_FILE = os.path.join(PROJECT_ROOT, "srcs", "llm_model", "ModConf.py")

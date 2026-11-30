@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import json
 
 def transform_mutations(input_file, output_file):
@@ -29,4 +35,4 @@ def transform_mutations(input_file, output_file):
         json.dump(result, f, indent=2)
 
 if __name__ == "__main__":
-    transform_mutations('/home/yangting/Documents/BSFuzz/data/sem_seed/grok/state_seed_legency.json', '/home/yangting/Documents/BSFuzz/data/sem_seed/grok/state_seed_legency_parsed.json') 
+    transform_mutations(project_path("data/sem_seed/grok/state_seed_legency.json"), project_path("data/sem_seed/grok/state_seed_legency_parsed.json"))

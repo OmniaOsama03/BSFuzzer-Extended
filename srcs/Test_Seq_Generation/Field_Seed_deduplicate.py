@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import json
 
 
@@ -69,6 +75,6 @@ def deduplicate_data(input_file, output_file):
         json.dump(deduplicated_data, f, indent=4)
 
 if __name__ == "__main__":
-    input_file = "/home/yangting/Documents/BSFuzz/data/sem_seed/grok/field_semseed_parse.json"
-    output_file = "/home/yangting/Documents/BSFuzz/data/sem_seed/grok/field_semseed_parse_deduplicated1.json"
+    input_file = project_path("data/sem_seed/grok/field_semseed_parse.json")
+    output_file = project_path("data/sem_seed/grok/field_semseed_parse_deduplicated1.json")
     deduplicate_data(input_file, output_file)

@@ -1,10 +1,16 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import xml.etree.ElementTree as ET
 import json
 
 class XMLMerger:
     def __init__(self, config_file):
         with open(config_file, "r") as file:
-            config = json.load(file)
+            config = expand_project_paths(json.load(file))
             self.smp_xml_path = config.get("semext_smp", {}).get("xml_file_path")
             self.ll_xml_path = config.get("semext_ll", {}).get("xml_file_path")
             self.output_path = config.get("semext_merge", {}).get("xml_file_path")
@@ -65,6 +71,6 @@ class XMLMerger:
             return False
 
 if __name__ == "__main__":
-    merger = XMLMerger("/home/yangting/Documents/BSFuzz/config/semext_config.json")
+    merger = XMLMerger(project_path("config/semext_config.json"))
     merger.merge_xml()
     merger.validate_merge()

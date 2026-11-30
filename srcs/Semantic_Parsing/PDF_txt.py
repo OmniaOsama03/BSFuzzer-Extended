@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 from PyPDF2 import PdfReader, PdfWriter
 #from google.api_core.client_options import ClientOptions
@@ -111,8 +117,8 @@ def split_and_process_pdf(
 
 if __name__ == "__main__":
     # 配置参数
-    input_pdf_path = "/home/silver/BSFuzzer-Extended/data/Core_v5.0_ATT.pdf"
-    output_txt_path = "/home/silver/BSFuzzer-Extended/data/V5.0/ATT.txt"  # 改为.txt后缀
+    input_pdf_path = project_path("data/Core_v5.0_ATT.pdf")
+    output_txt_path = project_path("data/V5.0/ATT.txt")  # 改为.txt后缀
     pages_per_chunk = 15
    
     # 执行处理

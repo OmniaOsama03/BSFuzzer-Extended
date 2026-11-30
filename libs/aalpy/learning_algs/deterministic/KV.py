@@ -7,7 +7,6 @@ from aalpy.automata import Dfa, DfaState, MealyState, MealyMachine, MooreState, 
     Sevpa, SevpaState, SevpaAlphabet
 from aalpy.base import Oracle, SUL
 from aalpy.utils.HelperFunctions import print_learning_info, visualize_classification_tree
-from flask import g
 
 from BSFuzz.srcs.Send_Packet import constant
 from .ClassificationTree import ClassificationTree

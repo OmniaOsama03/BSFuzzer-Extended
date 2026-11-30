@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 import json
@@ -19,8 +25,8 @@ from BSFuzz.srcs.prompt.SemExpectFieldRsp import get_prompt
 
 
 
-with open("/home/yangting/Documents/BSFuzz/config/semresult_config.json", "r") as file:
-    config = json.load(file)
+with open(project_path("config/semresult_config.json"), "r") as file:
+    config = expand_project_paths(json.load(file))
     field_model_config = ModelConfig(config.get("llm", {}).get("field_model_provider"))
     state_model_config = ModelConfig(config.get("llm", {}).get("state_model_provider"))
     base_model_config = ModelConfig(config.get("llm", {}).get("base_model_provider"))
@@ -278,7 +284,7 @@ def write_result(result):
 def main():
         field_info = get_packet_fields(sem_info_file_path)
         index = 0
-        log_path = "/home/yangting/Documents/BSFuzz/result/log_file/Esp32/answer_result1.json"
+        log_path = project_path("result/log_file/Esp32/answer_result1.json")
         logs = read_logs(log_path)
 
 

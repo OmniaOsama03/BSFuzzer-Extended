@@ -1,3 +1,9 @@
+# Portable root bootstrap: the repository may live in any directory.
+from pathlib import Path as _ProjectPath
+import sys as _project_sys
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2]))
+from BSFuzz.project_paths import project_path, expand_project_paths
+
 import os
 import sys
 
@@ -95,7 +101,7 @@ for packet_name in alphabet:
                                    continue
         pkt = pkt.payload               
         # # 将mutations 写入到json文件中,如果文件存在则追加，否则创建
-with open(f"/home/yangting/Documents/BSFuzz/data/sem_seed/grok/field_semseed_parse.json", "a") as f:
+with open(project_path("data/sem_seed/grok/field_semseed_parse.json"), "a") as f:
     json.dump(mutations, f, indent=4)  # 添加indent参数使输出更易读
     f.write("\n")
     
