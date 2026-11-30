@@ -12,7 +12,6 @@ from regex import F
 
 
 
-from BLESFuzz.libs.scapy.contrib import send
 from BSFuzz.libs.ble_decrypter.utils import key
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/../../")
@@ -26,7 +25,7 @@ from scapy.layers.bluetooth4LE import *
 from scapy.layers.bluetooth import *
 from scapy.all import raw
 from BSFuzz.libs.driver.NRF52_dongle import NRF52Dongle
-import Semantic.srcs.Send_Packet.constant as constant
+import BSFuzz.srcs.Send_Packet.constant as constant
 from BSFuzz.srcs.Send_Packet.Packet_Constuction import Packet_Constuction
 from BSFuzz.srcs.Packet_Process.Pcap_Packet_Process import Packet_Process
 # from BSFuzz.srcs.Fail_Exception.Fail_Exception import *
@@ -40,7 +39,7 @@ Layers = {0:"adv_pkts", 1:"ll_pkts", 2:"l2cap_pkts", 3:"smp_pkts", 4:"att_pkts"}
 
 
 class Bluetooth_SUL(SUL):
-    def __init__(self, driver, advertiser_address,iat,rat,role,rx_len,tx_len,logger_handle, key_path=None,packet_layer=None,config_file=None,return_handle_layer= [],send_handle_layer= [],device_name=None,presponse=False):
+    def __init__(self, driver, advertiser_address,iat,rat,role,rx_len,tx_len,logger_handle, key_path=None,packet_layer=None,config_file=None,return_handle_layer= [],send_handle_layer= [],device_name=None,presponse=False,auto_discover_fn=None,refresh_interval=900):
         super().__init__()
         self.advertiser_address = advertiser_address
         print("Advertiser Address: ", self.advertiser_address)
@@ -54,6 +53,9 @@ class Bluetooth_SUL(SUL):
         self.role = role
         self.slave_addr_type = None
         self.driver = driver
+        self.auto_discover_fn = auto_discover_fn
+        self.refresh_interval = float(refresh_interval)
+        self.last_discovery = time.monotonic()
         self.logger_handle = logger_handle
         self.logger = logging.getLogger(logger_handle)
         self.advpkts = ["adv_pkts",'adv_ind_pkt','adv_direct_ind_pkt','adv_nonconn_ind','scan_req','scan_rsp','connect_req','adv_scan_ind']
@@ -97,6 +99,14 @@ class Bluetooth_SUL(SUL):
         #     self.logger.info("Packet Mutation is enabled")
         #     self.fuzzer = Fuzz_Original_Path(sul=self,fuzz_layer=[ATT_Hdr])
     def data_prepare(self):
+        # A private advertiser address can rotate between fuzzing attempts.
+        # Only refresh here, during connection setup, never mid-connection.
+        if (self.auto_discover_fn is not None and self.refresh_interval > 0
+                and time.monotonic() - self.last_discovery >= self.refresh_interval):
+            address, rat = self.auto_discover_fn(self.advertiser_address, self.rat)
+            self.advertiser_address, self.rat = address, rat
+            self.last_discovery = time.monotonic()
+            print("Updated target address:", address, "rat:", rat)
         rand_hex_str = hex(random.getrandbits(48))[2:].zfill(12)
         self.master_address = ':'.join(a+b for a,b in zip(rand_hex_str[::2], rand_hex_str[1::2]))
         # self.master_address = "77:14:61:2f:15:25"

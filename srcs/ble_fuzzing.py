@@ -23,6 +23,7 @@ from BSFuzz.srcs.Test_Seq_Generation.SemFuzz import Fuzz_Session
 from scapy.layers.bluetooth4LE import *
 from scapy.layers.bluetooth import *
 from BSFuzz.srcs.Config_File.Esp32 import config
+from BSFuzz.srcs.Send_Packet.AutoDiscovery import discover_target
 
 rsrc = resource.RLIMIT_DATA
 soft, hard = resource.getrlimit(rsrc)
@@ -57,7 +58,35 @@ output_file_path = config.fuzz["output_file_path"]
 fuzz_config_path = project_path("config/semfuzz_config.json")
 
 
-ble_sul = Bluetooth_SUL(NRF52Dongle(port_name=port_name,logs_pcap=logs_pcap,pcap_filename=pcap_filename), advertiser_address,iat,rat, role,rx_len,tx_len ,logger_handle, key_path,test_layer, config_file, return_handle_layer=return_handle_layer,send_handle_layer=send_handle_layer)
+# Use one serial connection for discovery and subsequent fuzzing.
+driver = NRF52Dongle(port_name=port_name, logs_pcap=logs_pcap, pcap_filename=pcap_filename)
+
+
+def refresh_target(previous_address, previous_rat):
+    return discover_target(
+        driver, target_name=config.device["target_name"],
+        previous_address=previous_address, previous_rat=previous_rat,
+        iat=iat, service_uuid=config.device["target_service_uuid16"],
+        timeout=config.device["discovery_timeout"])
+
+
+if config.device["auto_discover"]:
+    try:
+        advertiser_address, rat = refresh_target(advertiser_address, rat)
+    except Exception:
+        driver.close()
+        raise
+    config.device["advertiser_address"] = advertiser_address
+    config.device["rat"] = rat
+
+ble_sul = Bluetooth_SUL(
+    driver, advertiser_address, iat, rat, role, rx_len, tx_len,
+    logger_handle, key_path, test_layer, config_file,
+    return_handle_layer=return_handle_layer,
+    send_handle_layer=send_handle_layer,
+    auto_discover_fn=(refresh_target if config.device["auto_discover"] else None),
+    refresh_interval=config.device["refresh_interval"])
+
 
 ble_sul.data_processing()
 signal.signal(signal.SIGTSTP, ble_sul.handle_sigtstp)

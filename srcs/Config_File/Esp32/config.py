@@ -10,10 +10,10 @@ import os
 # if master sul_type is 0, if slave sul_type is 1
 # Layers = {0:"adv_pkts", 1:"ll_pkts", 2:"l2cap_pkts", 3:"smp_pkts", 4:"att_pkts",5:"test_legency_pkts",6:"test_sc_pkts",7:"test_all_pkts"}
 device = {
-    "advertiser_address": "76:11:B6:3E:4F:DF",
+    "advertiser_address": os.environ.get("BSFUZZ_TARGET_ADDRESS", "76:11:B6:3E:4F:DF"),
     "sul_type": 0,
     "iat": 1,
-    "rat": 1,
+    "rat": int(os.environ.get("BSFUZZ_RAT", "1")),
     "role": 1,
     "rx_len": 251,
     "tx_len": 251,
@@ -22,6 +22,12 @@ device = {
     "learned_model_path": project_path("result/dot_file/Esp32/esp_ble_security_l2cap.dot"),
     "log_path": project_path("result/log_file/Esp32/test_log.log"),
     "port_name": os.environ.get("BSFUZZ_PORT", "/dev/ttyACM0"),
+    # Explicit opt-in keeps the original non-ESP32 workflow unchanged.
+    "auto_discover": os.environ.get("BSFUZZ_AUTO_DISCOVER", "0").lower() not in ("0", "false", "no", ""),
+    "target_name": os.environ.get("BSFUZZ_TARGET_NAME", "ESP_BLE_SECURITY"),
+    "target_service_uuid16": int(os.environ.get("BSFUZZ_TARGET_SERVICE_UUID16", "0x180D"), 0),
+    "discovery_timeout": float(os.environ.get("BSFUZZ_DISCOVERY_TIMEOUT", "25")),
+    "refresh_interval": float(os.environ.get("BSFUZZ_REFRESH_SECONDS", "900")),
     "logs_pcap": True,
     "pcap_filename": project_path("result/log_file/Esp32/test_smp_legency_access_adress.pcap"),
     "return_handle_layer": [1,3] ,
