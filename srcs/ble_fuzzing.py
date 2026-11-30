@@ -1,3 +1,9 @@
+# Portable paths: independent of user name and checkout location.
+from pathlib import Path as _RootPath
+import sys as _root_sys
+_root_sys.path.insert(0, str(_RootPath(__file__).resolve().parents[1]))
+from project_paths import project_path
+
 import resource
 import os
 import sys
@@ -48,7 +54,7 @@ block_packet=config.fuzz["block_packet"]
 block_packet_truncated=config.fuzz["block_packet_truncated"]
 block_packet_add=config.fuzz["block_packet_add"]
 output_file_path = config.fuzz["output_file_path"]
-fuzz_config_path = "/home/yangting/Documents/BSFuzz/config/semfuzz_config.json"
+fuzz_config_path = project_path("config/semfuzz_config.json")
 
 
 ble_sul = Bluetooth_SUL(NRF52Dongle(port_name=port_name,logs_pcap=logs_pcap,pcap_filename=pcap_filename), advertiser_address,iat,rat, role,rx_len,tx_len ,logger_handle, key_path,test_layer, config_file, return_handle_layer=return_handle_layer,send_handle_layer=send_handle_layer)

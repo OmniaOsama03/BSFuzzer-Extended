@@ -10,21 +10,21 @@
     },
     
     "faiss_index_path": {
-      "smp_faiss_index_path": "/home/yangting/Documents/BSFuzz/data/vector_db/smp/",
-      "l2cap_faiss_index_path": "/home/yangting/Documents/BSFuzz/data/vector_db/l2cap/",
-      "att_faiss_index_path": "/home/yangting/Documents/BSFuzz/data/vector_db/att/",
-      "ll_faiss_index_path": "/home/yangting/Documents/BSFuzz/data/vector_db/ll/"
+      "smp_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/smp/",
+      "l2cap_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/l2cap/",
+      "att_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/att/",
+      "ll_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/ll/"
       
     },
     "sem_info": {
-      "sem_info_file_path": "/home/yangting/Documents/BSFuzz/data/sem_seed/merged.xml"
+      "sem_info_file_path": "${PROJECT_ROOT}/data/sem_seed/merged.xml"
     },
 
     "semresult": {
-      "seed_result_file_path": "/home/yangting/Documents/BSFuzz/result/log_file/Test/semfuzz_output.json",
-      "field_validation_rule_file_path": "/home/yangting/Documents/BSFuzz/result/log_file/Test/answer_result_field.json",
-      "state_validation_rule_file_path": "/home/yangting/Documents/BSFuzz/result/log_file/Test/answer_result_state.json",
-      "answer_result_file_path": "/home/yangting/Documents/BSFuzz/result/log_file/Test/answer_result.json"
+      "seed_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/semfuzz_output.json",
+      "field_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_field.json",
+      "state_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_state.json",
+      "answer_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result.json"
     }
 }
  

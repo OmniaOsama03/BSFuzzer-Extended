@@ -22,3 +22,10 @@
 # Temporary files
 *.tmp
 *.temp
+
+# Keep private LLM credentials out of version control.
+config/model_key.json
+# Generated Python files should not be included in development commits.
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -8,6 +8,40 @@ from langchain_openai import ChatOpenAI
 
 
 
+# BSFuzzer-Extended: environment variable <- key name in the key file ("llm_key" section)
+KEY_FILE_ENTRIES = {
+    "DEEP_SEEK_API_KEY": "deepseek_api_key",
+    "OPENAI_API_KEY": "gpt_api_key",
+    "XAI_API_KEY": "grok_api_key",
+    "HW_API_KEY": "hw_api_key",
+    "NIVIDA_API_KEY": "nivida_api_key",
+    "ALI_DEEPSEEK_API_KEY": "ali_deepseek_api_key",
+    "GOOGLE_API_KEY": "google_api_key",
+    "ZETA_API_KEY": "zeta_api_key",
+}
+DEFAULT_KEY_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "config", "model_key.json")
+
+
+def load_key_file(path=None):
+    """Copy API keys from the key file into the environment.
+
+    BSFuzzer-Extended: the file location is $BSFUZZ_KEY_FILE (default config/model_key.json)
+    instead of a hardcoded home directory. A missing file is fine (keys may already be in the
+    environment, e.g. OPENAI_API_KEY); empty or missing entries are skipped (the original
+    code assigned None, which raises); variables that are already set are never overwritten.
+    """
+    path = path or os.environ.get("BSFUZZ_KEY_FILE") or DEFAULT_KEY_FILE
+    if not os.path.exists(path):
+        return
+    with open(path, "r") as file:
+        keys = json.load(file).get("llm_key", {})
+    for env_name, key_name in KEY_FILE_ENTRIES.items():
+        value = keys.get(key_name)
+        if value and not os.environ.get(env_name):
+            os.environ[env_name] = value
+
+
 class ModelConfig:
     """
     配置不同AI模型的参数
@@ -15,18 +49,7 @@ class ModelConfig:
     def __init__(self, model_provider):
         self.model_provider = model_provider
 
-        with open("/home/yangting/Documents/model_key.json", "r") as file:
-            config = json.load(file)
-            os.environ["DEEP_SEEK_API_KEY"] = config.get("llm_key", {}).get("deepseek_api_key")
-
-            os.environ["OPENAI_API_KEY"] = config.get("llm_key", {}).get("gpt_api_key")
-
-            os.environ["XAI_API_KEY"] = config.get("llm_key", {}).get("grok_api_key")
-            os.environ["HW_API_KEY"] = config.get("llm_key", {}).get("hw_api_key")
-            os.environ["NIVIDA_API_KEY"] = config.get("llm_key", {}).get("nivida_api_key")
-            os.environ["ALI_DEEPSEEK_API_KEY"] = config.get("llm_key", {}).get("ali_deepseek_api_key")
-            os.environ["GOOGLE_API_KEY"] = config.get("llm_key", {}).get("google_api_key")
-            os.environ["ZETA_API_KEY"] = config.get("llm_key", {}).get("zeta_api_key")
+        load_key_file()
         self.config = self._get_model_config()
         self.llm = self._initialize_llm()
 

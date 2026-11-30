@@ -1,3 +1,9 @@
+# Portable paths: independent of user name and checkout location.
+from pathlib import Path as _RootPath
+import sys as _root_sys
+_root_sys.path.insert(0, str(_RootPath(__file__).resolve().parents[2]))
+from project_paths import expand_project_paths
+
 
 from scapy.compat import cast, raw
 from scapy.layers.bluetooth4LE import *
@@ -29,7 +35,7 @@ class Fuzz_Session:
         # 解析config.json
         if config_file != None:
             with open(config_file, "r") as file:
-                config = json.load(file)
+                config = expand_project_paths(json.load(file))
                 model_config = ModelConfig(config.get("llm", {}).get("model_provider"))
                 model_config.update_config({"model":config.get("llm", {}).get("model"),"temperature":config.get("llm", {}).get("temperature"),})
                 self.llm = model_config.get_llm()
