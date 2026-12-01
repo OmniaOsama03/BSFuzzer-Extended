@@ -14,11 +14,12 @@ from time import sleep
 
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/../../")
 
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.vectorstores import FAISS
-from langchain.chains import RetrievalQA
-from langchain.agents import initialize_agent, Tool, AgentType
-from langchain.prompts import PromptTemplate
+from langchain_openai import OpenAIEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_classic.chains import RetrievalQA
+from langchain_classic.agents import initialize_agent, AgentType
+from langchain_core.tools import Tool
+from langchain_core.prompts import PromptTemplate
 
 from BSFuzz.srcs.llm_model.ModConf import ModelConfig
 # from BSFuzz.srcs.prompt.SemFieldRspPrompt import get_field_prompt
