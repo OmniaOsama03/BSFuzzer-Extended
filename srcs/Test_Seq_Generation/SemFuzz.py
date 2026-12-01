@@ -19,6 +19,10 @@ import json
 from BSFuzz.srcs.Send_Packet.Bluetooth_SUL import Bluetooth_SUL
 from BSFuzz.srcs.llm_model.ModConf import ModelConfig
 from BSFuzz.srcs.prompt.Packet_Description import PacketDescriptionGenerator
+from BSFuzz.srcs.Test_Seq_Generation.mutation_execution import (
+    validate_field_mutation, append_execution_event
+)
+from BSFuzz.srcs.Test_Seq_Generation.xml_metadata_selection import select_xml_metadata
 import re
 
 
@@ -40,7 +44,20 @@ class Fuzz_Session:
                 model_config = ModelConfig(config.get("llm", {}).get("model_provider"))
                 model_config.update_config({"model":config.get("llm", {}).get("model"),"temperature":config.get("llm", {}).get("temperature"),})
                 self.llm = model_config.get_llm()
-                self.semfuzz_xml_path = config.get("semfuzz", {}).get("xml_file_path")
+                # Default: original merged.xml. Development override: explicit
+                # XML path + matching SHA-256; changes neither seed values nor
+                # the inherited mutation field-width acceptance rule.
+                xml_selection = select_xml_metadata(
+                    config.get("semfuzz", {}).get("xml_file_path")
+                )
+                self.semfuzz_xml_path = xml_selection.path
+                self.semfuzz_xml_sha256 = xml_selection.sha256
+                self.semfuzz_xml_source = xml_selection.source
+                print(
+                    f"BSFUZZ_XML_SELECTION source={xml_selection.source} "
+                    f"path={xml_selection.path} sha256={xml_selection.sha256}",
+                    flush=True,
+                )
                 # self.semseed_file_path = config.get("semfuzz", {}).get("semseed_file_path")
                 # self.semseed_parser = SeedPacketParser(self.semseed_file_path)
 
@@ -71,79 +88,97 @@ class Fuzz_Session:
             raise ValueError("pairing_type must be legency, sc or sc_passkey")
 
     def fuzz(self):
-        # 写入output_file_path
-        #从后往前 fuzz
-        # field mutation
+        """Execute inherited mutations with explicit per-candidate accounting.
 
-        log = self.resume_from  # original runs used 99; override to start at 0 for new campaigns
+        An unavailable XML field width is NOT replaced with an inferred width;
+        those candidate attempts are recorded as skipped, then processing
+        continues. This preserves BSFuzzer's original mutation dataset.
+        Runtime/transport exceptions are recorded and re-raised, not hidden.
+        """
+        log = self.resume_from
         j = 0
-        with open(self.field_semseed_file_path, 'r') as f:
+        events_path = str(self.output_file_path) + ".execution.jsonl"
+        with open(self.field_semseed_file_path, "r") as f:
             json_data = json.load(f)
-        for i,mutation_packet in enumerate(self.base_path[::-1]):
+        for i, mutation_packet in enumerate(self.base_path[::-1]):
             if "ll_" in mutation_packet:
                 continue
-            end = len(self.base_path)-i-1
-           
-            #读取field_semseed_parse.json 获取mutation 的依赖
-            #json_data 获取每一个packet_name 的依赖
+            end = len(self.base_path) - i - 1
+            mutation_packet = mutation_packet.replace("smp_", "")
             for packet_name in json_data.keys():
-                mutation_packet = mutation_packet.replace("smp_","")
-             
-                if packet_name == mutation_packet:
-                    for mutation in json_data[packet_name]:
+                if packet_name != mutation_packet:
+                    continue
+                for mutation in json_data[packet_name]:
+                    j += 1
+                    mutation_string = ",".join(mutation) if isinstance(mutation, (list, tuple)) and all(isinstance(v, str) for v in mutation) else str(mutation)
+                    def record(status, reason, transmission="not_attempted", error=None):
+                        return append_execution_event(
+                            events_path, candidate_index=j, branch="field",
+                            pairing_type=self.pairing_type, pairing_step=end,
+                            mutation=mutation, status=status, reason=reason,
+                            transmission=transmission, error=error)
 
-                        # 获取 megred xml中field_bit_length
-                        j += 1
-                        if j < log:
-                            continue
-                        if self.in_block_packet(mutation):
-                            # print("in block packet")
-                            
-                            continue
-                        # pkt = self.sul.get_packet(packet_name.replace("smp_",""))
+                    if j < log:
+                        record("excluded_by_resume", "before_resume_index")
+                        continue
+                    # Validate shape before calling the inherited block matcher.
+                    if not (isinstance(mutation, (list, tuple)) and len(mutation) == 4
+                            and all(isinstance(v, str) for v in mutation)):
+                        record("skipped", "malformed_seed")
+                        continue
+                    if self.in_block_packet(mutation):
+                        record("skipped", "blocked_by_original_configuration")
+                        continue
+
+                    # The original generator expects the XML to supply a bit
+                    # width. Do NOT invent fallback metadata from Scapy here.
+                    try:
                         packet_desc_gen = PacketDescriptionGenerator(self.semfuzz_xml_path)
-                        field_bit_length = packet_desc_gen.get_field_bit_length(mutation[1], mutation[2])
-                        byte_mutation = bytes.fromhex(mutation[3])
-                        if (int.from_bytes(byte_mutation, byteorder='big') > (2**int(field_bit_length)-1)):
-                            continue
+                        field_bit_length = packet_desc_gen.get_field_bit_length(
+                            mutation[1], mutation[2])
+                    except Exception as exc:
+                        record("failed", "xml_lookup_exception", error=exc)
+                        raise
+                    preflight = validate_field_mutation(mutation, field_bit_length)
+                    if not preflight.ready:
+                        record("skipped", preflight.reason)
+                        continue
+
+                    transmission = "not_attempted"
+                    try:
                         outputs_pre = self.pre(self.base_path[:end])
-                        # print(mutation)
-                        pkt = self.sul.get_packet(packet_name.replace("smp_",""))
-                        pkt.getlayer(mutation[1]).setfieldval(mutation[2], byte_mutation)
+                        pkt = self.sul.get_packet(packet_name.replace("smp_", ""))
+                        pkt.getlayer(mutation[1]).setfieldval(mutation[2], preflight.value_bytes)
+                        transmission = "attempted"
                         result = self.sul.packet_send_received_fuzz(pkt)
-                        # if packet_name == "pairing_random_pkt":
-                        #     pkt.show2()
-                        # length = len(result)
-                        # print(length)
                         outputs_pre.append(result[1])
-                        if end == len(self.base_path)-1:
+                        if end == len(self.base_path) - 1:
                             outputs_post = None
                             self.post()
                         else:
-                            for pkt in self.base_path[end+1:]:
-                                outputs_post = self.sul.step(pkt.replace("smp_",""))
+                            for pkt_name in self.base_path[end + 1:]:
+                                outputs_post = self.sul.step(pkt_name.replace("smp_", ""))
                                 outputs_pre.append(outputs_post)
                             self.post()
-                        # 写入output_file_path
+
                         print("--------------base_path------------------")
                         bath_path = ",".join(f"({item.replace('smp_','')})" for item in self.base_path)
                         print(bath_path)
                         print("--------------outputs------------------")
-                        outputs= ",".join(f"({item})" for item in outputs_pre)
+                        outputs = ",".join(f"({item})" for item in outputs_pre)
                         print(outputs)
-                      
                         print("--------------mutation------------------")
-                        mutation_str = ",".join(mutation)
-                        print(mutation_str)
+                        print(mutation_string)
                         print("--------------fuzz_result------------------")
                         print(result[0])
-                     
-        
-                        with open(self.output_file_path, 'a') as f:
+
+                        # Keep legacy result-file schema intact, as required by
+                        # existing validation and oracle adapters.
+                        with open(self.output_file_path, "a") as f:
                             json.dump({
                                 "base_path": bath_path,
                                 "outputs": outputs,
-                                "mutation": mutation_str,
+                                "mutation": mutation_string,
                                 "fuzz_result": result[0],
                                 "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
                                 "log": j,
@@ -151,14 +186,16 @@ class Fuzz_Session:
                                 "pairing_type": self.pairing_type
                             }, f)
                             f.write("\n")
-                            
+                        record("executed", "result_recorded", transmission=transmission)
+                    except KeyboardInterrupt:
+                        record("interrupted", "operator_or_timeout_interrupt", transmission=transmission)
+                        raise
+                    except Exception as exc:
+                        # Unknown transport state: abort rather than silently
+                        # continuing into a possibly desynchronized BLE link.
+                        record("failed", "execution_exception", transmission=transmission, error=exc)
+                        raise
 
-
-
-
-
-                        # result = self.analyze_mutation_result(packet_name, mutation[2], mutation[3], fuzz_result)
-                        # print(result)
         # # structure mutation
         # for i,mutation_packet in enumerate(self.base_path[::-1]):
         #     if "ll_" in mutation_packet:
@@ -309,53 +346,64 @@ class Fuzz_Session:
         #                     }, f)
         #                     f.write("\n")
                            
-        # state mutation
+        # State mutation: preserve original sequence execution; add accounting.
         with open(self.state_semseed_file_path, "r") as f:
             json_data = json.load(f)
         packet_name = None
         for seqs in json_data:
-            for key,value in seqs.items():
-                
-                # print(key)
-                # print(value)
+            for key, value in seqs.items():
                 if key == "packet_name":
                     packet_name = value
-                    # print(packet_name)
                 if key == "path":
                     j += 1
-                    if j < log:
-                        continue
                     mutation_path = value.split(",")
-                    # print(self.base_path)
-                    outputs_pre = self.pre(mutation_path)
-                    if "ll_enc_req_pkt" not in mutation_path:
-                        mutation_path.extend(self.base_path[6:])
-                        for pkt in self.base_path[6:]:
-                            outputs_post = self.sul.step(pkt.replace("smp_",""))
-                            outputs_pre.append(outputs_post)
-                        self.post()
-                    else:
-                        outputs_post = None
-                        self.post()
-                    
-                    print("--------------mutations------------------")
-                    mutations = ",".join(f"({item.replace('smp_','')})" for item in mutation_path)
-                    print(mutations)
-                    print("--------------outputs------------------")
-                    fuzz_result = ",".join(f"({item})" for item in outputs_pre)
-                    print(fuzz_result)
-                    print("--------------packet_name------------------")
-                    print(packet_name)
-                    with open(self.output_file_path, 'a') as f:
-                        json.dump({
-                            "base_path": mutations,
-                            "outputs": fuzz_result,
-                            "mutation": packet_name,
-                            "fuzz_result": None,
-                            "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
-                            "log": j
-                        }, f)
-                        f.write("\n")
+                    def record_state(status, reason, transmission="unknown", error=None):
+                        return append_execution_event(
+                            events_path, candidate_index=j, branch="state",
+                            pairing_type=self.pairing_type, pairing_step=None,
+                            mutation={"packet_name": packet_name, "path": value},
+                            status=status, reason=reason,
+                            transmission=transmission, error=error)
+                    if j < log:
+                        record_state("excluded_by_resume", "before_resume_index", "not_attempted")
+                        continue
+                    try:
+                        outputs_pre = self.pre(mutation_path)
+                        if "ll_enc_req_pkt" not in mutation_path:
+                            mutation_path.extend(self.base_path[6:])
+                            for pkt in self.base_path[6:]:
+                                outputs_post = self.sul.step(pkt.replace("smp_", ""))
+                                outputs_pre.append(outputs_post)
+                            self.post()
+                        else:
+                            outputs_post = None
+                            self.post()
+                        print("--------------mutations------------------")
+                        mutations = ",".join(f"({item.replace('smp_','')})" for item in mutation_path)
+                        print(mutations)
+                        print("--------------outputs------------------")
+                        fuzz_result = ",".join(f"({item})" for item in outputs_pre)
+                        print(fuzz_result)
+                        print("--------------packet_name------------------")
+                        print(packet_name)
+                        with open(self.output_file_path, "a") as f:
+                            json.dump({
+                                "base_path": mutations,
+                                "outputs": fuzz_result,
+                                "mutation": packet_name,
+                                "fuzz_result": None,
+                                "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
+                                "log": j
+                            }, f)
+                            f.write("\n")
+                        record_state("executed", "result_recorded", "attempted")
+                    except KeyboardInterrupt:
+                        record_state("interrupted", "operator_or_timeout_interrupt", "unknown")
+                        raise
+                    except Exception as exc:
+                        # We cannot infer which state-step packets were aired.
+                        record_state("failed", "execution_exception", "unknown", error=exc)
+                        raise
 
     def fuzz_connect(self):
         # 写入output_file_path

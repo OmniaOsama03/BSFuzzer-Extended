@@ -1,30 +1,27 @@
 {
-    "llm": {
-        "field_model_provider": "grok",
-        "field_model": "grok-3",
-        "state_model_provider": "grok",
-        "state_model": "grok-3",
-        "base_model_provider": "grok",
-        "base_model": "grok-3",
-        "temperature": 1
-    },
-    
-    "faiss_index_path": {
-      "smp_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/smp/",
-      "l2cap_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/l2cap/",
-      "att_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/att/",
-      "ll_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/ll/"
-      
-    },
-    "sem_info": {
-      "sem_info_file_path": "${PROJECT_ROOT}/data/sem_seed/merged.xml"
-    },
-
-    "semresult": {
-      "seed_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/semfuzz_output.json",
-      "field_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_field.json",
-      "state_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_state.json",
-      "answer_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result.json"
-    }
+  "llm": {
+    "field_model_provider": "openai",
+    "field_model": "gpt-4.1-mini",
+    "state_model_provider": "openai",
+    "state_model": "gpt-4.1-mini",
+    "base_model_provider": "openai",
+    "base_model": "gpt-4.1-mini",
+    "temperature": 1,
+    "embedding_model": "text-embedding-3-small"
+  },
+  "faiss_index_path": {
+    "smp_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/smp/",
+    "l2cap_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/l2cap/",
+    "att_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/att/",
+    "ll_faiss_index_path": "${PROJECT_ROOT}/data/vector_db/ll/"
+  },
+  "sem_info": {
+    "sem_info_file_path": "${PROJECT_ROOT}/data/sem_seed/merged.xml"
+  },
+  "semresult": {
+    "seed_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/semfuzz_output.json",
+    "field_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_field.json",
+    "state_validation_rule_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result_state.json",
+    "answer_result_file_path": "${PROJECT_ROOT}/result/log_file/Test/answer_result.json"
+  }
 }
- 
