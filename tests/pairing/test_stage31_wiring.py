@@ -60,7 +60,9 @@ class WiringTests(unittest.TestCase):
 
     def test_passkey_state_mutations_not_silently_replayed(self):
         body=ast.get_source_segment(self.fuzz_src, method(self.fuzz_tree, "Fuzz_Session", "fuzz"))
-        self.assertIn('passkey_state_mutations_pending_stage3_3',body)
+        self.assertNotIn('passkey_state_mutations_pending_stage3_3',body)
+        self.assertIn('return self._fuzz_integrated_passkey(campaign)',body)
+        self.assertIn('requires a validated integrated manifest',body)
 
 if __name__=='__main__':
     unittest.main()

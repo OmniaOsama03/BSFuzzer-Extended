@@ -99,22 +99,63 @@ def _write_event(file, event):
 
 
 def _run_case(command, private_log):
-    """Preserve exact PROBE_RESULT of THIS subprocess; do not glob old runs."""
+    """Stream an interactive child immediately; preserve its exact result path.
+
+    Stage 3.3.8b launches an interactive Passkey Entry probe as a subprocess.
+    Its input('Enter the 6-digit passkey ...') prompt contains no newline.
+    The inherited `for line in process.stdout` reader therefore hid the prompt,
+    leaving the operator unaware that the probe was waiting for input.
+
+    Forward *available bytes*, not complete lines. PYTHONUNBUFFERED keeps the
+    child's writes prompt-visible. This changes ONLY terminal/log forwarding;
+    it never supplies a passkey, edits a mutation, retries a packet or alters
+    Bluetooth/cryptographic state. Standard input remains the operator's TTY.
+    """
+    import codecs
     lines=[]
+    pending=''
+    # No newline added to prompt; preserve output exactly as emitted.
+    env=os.environ.copy()
+    env['PYTHONUNBUFFERED']='1'
     with open(private_log,'w',encoding='utf-8') as f:
         os.chmod(private_log,0o600)
-        process=subprocess.Popen(command,cwd=str(ROOT),env=os.environ.copy(),
-                                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                                 text=True,bufsize=1)
-        try:
-            for line in process.stdout:
-                print(line,end='',flush=True)
-                f.write(line)
+        process=subprocess.Popen(command,cwd=str(ROOT),env=env,
+                                 stdin=None,stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT,bufsize=0)
+        decoder=codecs.getincrementaldecoder('utf-8')(errors='replace')
+
+        def forward(text):
+            nonlocal pending
+            if not text:
+                return
+            print(text,end='',flush=True)
+            f.write(text)
+            f.flush()
+            pending += text
+            while '\n' in pending:
+                line,pending=pending.split('\n',1)
                 lines.append(line.strip())
+
+        try:
+            while True:
+                data=process.stdout.read(4096)
+                if not data:
+                    break
+                forward(decoder.decode(data))
+            forward(decoder.decode(b'',final=True))
+            if pending:
+                lines.append(pending.strip())
         except BaseException:
-            process.terminate()
-            process.wait(timeout=10)
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
             raise
+        finally:
+            process.stdout.close()
         returncode=process.wait()
     paths=[line[len('PROBE_RESULT='):] for line in lines if line.startswith('PROBE_RESULT=')]
     if len(paths)!=1:

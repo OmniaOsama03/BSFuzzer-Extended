@@ -277,7 +277,7 @@ class TestCampaignManifest(unittest.TestCase):
     def test_missing_result_marker_is_fatal_not_wrong_latest_result(self):
         with patch.object(campaign.subprocess,'Popen') as P:
             process=P.return_value
-            process.stdout=['Nothing but a misleading prior result\n']
+            process.stdout=__import__('io').BytesIO(b'Nothing but a misleading prior result\n')
             process.wait.return_value=0
             with self.assertRaises(campaign.CampaignError):
                 campaign._run_case(['echo','test'],Path(self.temp.name)/'log.txt')

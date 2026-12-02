@@ -4,6 +4,18 @@ import sys as _root_sys
 _root_sys.path.insert(0, str(_RootPath(__file__).resolve().parents[1]))
 from project_paths import project_path
 
+# Stage 3.3.8: route explicit Passkey campaigns through BSFuzzer's MAIN entrypoint
+# before any legacy Bluetooth driver or LLM is instantiated. The inherited
+# Just Works path remains unchanged. Stage 3.3.8b --live reaches the REAL
+# Fuzz_Session.fuzz() through the reviewed campaign runner (no new BLE stack).
+if '--passkey-integrated' in _root_sys.argv[1:]:
+    if _root_sys.argv[1:].count('--passkey-integrated') != 1:
+        raise SystemExit('STOP: exactly one --passkey-integrated flag required')
+    from scripts.run_stage338_integrated import main as _run_passkey_integrated
+    raise SystemExit(_run_passkey_integrated([
+        arg for arg in _root_sys.argv[1:] if arg != '--passkey-integrated'
+    ]))
+
 import resource
 import os
 import sys
@@ -57,6 +69,14 @@ block_packet_add=config.fuzz["block_packet_add"]
 output_file_path = config.fuzz["output_file_path"]
 fuzz_config_path = project_path("config/semfuzz_config.json")
 
+
+# Fail closed instead of quietly executing the obsolete Stage 3.1 Passkey
+# field-only loop. This is a deliberate change to the default sc_passkey
+# entrypoint, NOT a change to original Just Works/LE SC behavior.
+if pairing_type == 'sc_passkey':
+    raise SystemExit('STOP: legacy Passkey prefix fuzz loop is incomplete. '
+                     'Use python srcs/ble_fuzzing.py --passkey-integrated '
+                     '--plan/--live --manifest ... --plan-dir ... --max-cases N')
 
 # Use one serial connection for discovery and subsequent fuzzing.
 driver = NRF52Dongle(port_name=port_name, logs_pcap=logs_pcap, pcap_filename=pcap_filename)

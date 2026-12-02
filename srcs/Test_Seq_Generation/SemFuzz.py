@@ -28,7 +28,21 @@ import re
 
 
 class Fuzz_Session:
-    def __init__(self, sul:Bluetooth_SUL, logger_handle = None, config_file = None, block_packet = None, block_packet_truncated = None, block_packet_add = None, output_file_path = None, pairing_type = None, resume_from = 99):
+    def __init__(self, sul:Bluetooth_SUL, logger_handle = None, config_file = None, block_packet = None, block_packet_truncated = None, block_packet_add = None, output_file_path = None, pairing_type = None, resume_from = 99, passkey_campaign=None):
+        # Stage 3.3.8b: explicitly opted-in Passkey campaign is an execution
+        # mode of the REAL Fuzz_Session.fuzz() loop. Cases are dispatched to
+        # the existing reviewed packet/crypto executors; this constructor must
+        # NOT create an LLM, a serial driver, or a legacy Passkey SUL.
+        self.passkey_campaign = passkey_campaign
+        if passkey_campaign is not None:
+            if pairing_type != "sc_passkey" or sul is not None or config_file is not None:
+                raise ValueError("Integrated Passkey requires sc_passkey, sul=None, config_file=None")
+            if type(passkey_campaign) is not dict:
+                raise ValueError("Integrated Passkey requires an explicit validated campaign dict")
+            self.sul = None
+            self.pairing_type = "sc_passkey"
+            self.output_file_path = None  # campaign uses a private evidence directory
+            return
         self.sul = sul
         self.resume_from = resume_from
         self.logger = logging.getLogger(logger_handle)
@@ -89,13 +103,19 @@ class Fuzz_Session:
             raise ValueError("pairing_type must be legency, sc or sc_passkey")
 
     def fuzz(self):
-        """Execute inherited mutations with explicit per-candidate accounting.
+        """Run the explicitly selected Passkey campaign or inherited loop.
 
-        An unavailable XML field width is NOT replaced with an inferred width;
-        those candidate attempts are recorded as skipped, then processing
-        continues. This preserves BSFuzzer's original mutation dataset.
-        Runtime/transport exceptions are recorded and re-raised, not hidden.
+        For legacy modes, retain per-candidate accounting and existing XML
+        width validation; Passkey without an explicit reviewed manifest blocks.
         """
+        # The integrated Passkey execution is owned by Fuzz_Session, not an
+        # alternate CLI loop. The old Just Works / sc / legency branches below
+        # remain byte-for-byte equivalent. No unreviewed fallback to Stage3.1.
+        campaign = getattr(self, "passkey_campaign", None)
+        if campaign is not None:
+            return self._fuzz_integrated_passkey(campaign)
+        if self.pairing_type == "sc_passkey":
+            raise RuntimeError("sc_passkey requires a validated integrated manifest; legacy mutation loop is blocked")
         log = self.resume_from
         j = 0
         events_path = str(self.output_file_path) + ".execution.jsonl"
@@ -390,13 +410,9 @@ class Fuzz_Session:
                     if j < log:
                         record_state("excluded_by_resume", "before_resume_index", "not_attempted")
                         continue
-                    if self.pairing_type == "sc_passkey":
-                        # Stage 3.1 supports field injection into a canonical
-                        # prefix only. Original arbitrary state paths may be
-                        # intentionally noncanonical; Stage 3.3 must design
-                        # their handling explicitly. Never transmit them now.
-                        record_state("skipped", "passkey_state_mutations_pending_stage3_3", "not_attempted")
-                        continue
+                    # sc_passkey is dispatched to the explicit integrated
+                    # campaign ABOVE, with reviewed early-state paths; legacy
+                    # state replay below is only for the inherited pairing modes.
                     try:
                         outputs_pre = self.pre(mutation_path)
                         if "ll_enc_req_pkt" not in mutation_path:
@@ -434,6 +450,165 @@ class Fuzz_Session:
                         # We cannot infer which state-step packets were aired.
                         record_state("failed", "execution_exception", "unknown", error=exc)
                         raise
+
+    def _fuzz_integrated_passkey(self, campaign):
+        """Real Fuzz_Session Passkey campaign loop, one reviewed seed per iteration.
+
+        Each case uses a fresh child BLE session and the previously verified
+        Stage3.2/3.3 cryptographic or state probe. This is intentional: the
+        legacy Fuzz_Session owns the schedule/accounting, but NOT the packet
+        crypto, oracle, or RF device. No implicit authenticated-state mapping,
+        continuation, random generation, or specification/coverage claims.
+        """
+        from datetime import datetime, timezone
+        import hashlib
+        import os
+        from pathlib import Path
+        import time as clock
+        from scripts import run_stage338_integrated as api
+
+        required = {'manifest', 'manifest_path', 'manifest_sha', 'plan_dir',
+                    'checked', 'stage_timeout', 'observe_seconds'}
+        if type(campaign) is not dict or not required <= set(campaign):
+            raise ValueError('Integrated Passkey campaign context incomplete: STOP before BLE')
+        manifest = campaign['manifest']
+        if type(manifest) is not dict or type(manifest.get('cases')) is not list:
+            raise ValueError('Integrated Passkey manifest invalid: STOP before BLE')
+        path, fresh, digest = api.load_manifest(campaign['manifest_path'])
+        if digest != campaign['manifest_sha'] or fresh != manifest:
+            raise ValueError('Manifest changed since preflight: STOP before BLE')
+        checked = api.preflight_manifest(manifest, campaign['plan_dir'])
+        if checked != campaign['checked']:
+            raise ValueError('Preflight changed since initial approval: STOP before BLE')
+        # Defensive environment verification even if invoked directly without
+        # the main CLI. SUL creation occurs only in the subprocess probe.
+        expected = {'BSFUZZ_PAIRING_TYPE': 'sc_passkey', 'BSFUZZ_PACKET_LAYER': '6',
+                    'BSFUZZ_AUTO_DISCOVER': '1', 'BSFUZZ_TARGET_NAME': 'ESP_BLE_SECURITY'}
+        for key, value in expected.items():
+            if os.environ.get(key) != value:
+                raise ValueError(f'{key} must equal {value}; STOP before BLE')
+        # No user-provided HOME override from the manifest: every result stored
+        # under its own timestamped private development directory.
+        os.umask(0o077)
+        output = Path.home() / 'bsfuzzer_verification' / (
+            'stage338b_fuzz_loop_' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+        output.mkdir(parents=True, exist_ok=False, mode=0o700)
+        sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        plan_dir = Path(campaign['plan_dir']).resolve()
+        snapshot = {
+            'kind': 'stage338b_original_Fuzz_Session_fuzz_passkey_campaign',
+            'schema_version': 1, 'entrypoint': 'srcs/ble_fuzzing.py',
+            'dispatcher': 'Fuzz_Session.fuzz',
+            'manifest_sha256': digest, 'manifest': manifest,
+            'manifest_path': str(path), 'plan_dir': str(plan_dir),
+            'plan_sha256': sha(plan_dir/'summary.json'),
+            'xml_path': os.environ.get('BSFUZZ_XML_PATH'),
+            'xml_sha256': os.environ.get('BSFUZZ_XML_SHA256'),
+            'source_sha256': {
+                str(p): sha(api.ROOT / p) for p in (
+                    'srcs/ble_fuzzing.py', 'srcs/Test_Seq_Generation/SemFuzz.py',
+                    'scripts/run_stage338_integrated.py')},
+            'preflight': checked,
+            'execution_model': 'Fuzz_Session_loop_selects_exact_manifest_cases; child_probes_own_fresh_BLE_connections',
+            'policies': {'seed_mutation': 'EXACT_ORIGINAL', 'no_crypto_repair': True,
+                         'continuation': 'EXPLICIT_TARGET_ONLY',
+                         'auth_state_mutation': 'NOT_IMPLEMENTED',
+                         'state_coverage': 'NOT_COMPUTED',
+                         'LL_header_mutation': 'NOT_IMPLEMENTED',
+                         'spec_verdict': 'NOT_EVALUATED',
+                         'RF_delivery': 'NOT_PROVEN',
+                         'LLM_oracle': 'NOT_INVOKED',
+                         'final_stochastic_campaign': 'NOT_ENABLED',
+                         'Just_Works': 'UNCHANGED'}}
+        (output/'manifest_snapshot.json').write_text(json.dumps(snapshot,indent=2)+'\n')
+        print('FUZZ_SESSION_LOOP=ACTIVE',flush=True)
+        print('FUZZ_SESSION_CLASS=Fuzz_Session',flush=True)
+        print('CAMPAIGN_DIR='+str(output),flush=True)
+        summary = {'kind': snapshot['kind'], 'manifest_sha256': digest,
+                   'total_requested': len(manifest['cases']), 'cases_started': 0,
+                   'cases_host_pass': 0, 'cases_device_identity_correlated': 0,
+                   'not_started': len(manifest['cases']), 'stopped': False,
+                   'stop_reason': None, 'coverage': 'NOT_COMPUTED',
+                   'spec_verdict': 'NOT_EVALUATED', 'air_delivery': 'NOT_PROVEN',
+                   'fuzz_session_invoked': True}
+        def write_summary():
+            summary['completed_utc'] = datetime.now(timezone.utc).isoformat()
+            (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+            print('CAMPAIGN_SUMMARY='+str(output/'summary.json'),flush=True)
+        # The host-to-device evidence is still operator pasted; its source is
+        # explicitly identified. A controller cleanup is NOT pairing success.
+        ask = campaign.get('response_input', input)
+        child = campaign.get('child_runner', api._run_case)
+        with (output/'events.jsonl').open('w',encoding='utf-8') as log:
+            for position, selected in enumerate(manifest['cases'],1):
+                event = {'case_number': position, 'selected_case': selected,
+                         'kind': selected['kind'], 'status': 'started',
+                         'started_utc': datetime.now(timezone.utc).isoformat(),
+                         'device_verdict': 'NOT_EVALUATED',
+                         'air_delivery': 'NOT_PROVEN',
+                         'coverage': 'NOT_COMPUTED'}
+                summary['cases_started'] += 1
+                summary['not_started'] -= 1
+                api._write_event(log,event)
+                try:
+                    # Re-check plan and original seed before EACH driver action,
+                    # never reconstruct or substitute mutated cryptographic bytes.
+                    selection = api.preflight_manifest({'schema_version': 2,
+                        'cases': [selected]},plan_dir)
+                    event['readiness'] = selection[0]
+                    command = api.command_for(selected, plan_dir=plan_dir,
+                            stage_timeout=campaign['stage_timeout'],
+                            observe_seconds=campaign['observe_seconds'])
+                    command = ['timeout','--foreground','--signal=INT','--kill-after=15s','240s'] + command
+                    started = clock.monotonic()
+                    exit_code, result_path = child(command,output/f'case_{position:03d}_PRIVATE.log')
+                    event.update({'probe_exit_code': exit_code,
+                                  'probe_duration_ms': round((clock.monotonic()-started)*1000,3),
+                                  'probe_result_path': str(result_path)})
+                    if exit_code != 0:
+                        raise api.IntegrationError(f'Probe exited {exit_code}; stop before next case')
+                    if selected['kind'] == 'original_state_early':
+                        host = api.review_state_run(result_path.parent)
+                    elif selected.get('continuation') == 'one_original_identity_address':
+                        host = api.review_phase3_followup(result_path.parent)
+                    else:
+                        review = api.reviewer.inspect(plan_dir)
+                        _, seeds = api.original_fields()
+                        chosen, catalog = api.selected_field(selected,verified=review,seeds=seeds)
+                        host = api.verify_saved_run(chosen,result_path.parent,catalog=catalog)
+                    if host.get('host_mechanism') != 'PASS':
+                        raise api.IntegrationError('Host evidence review failed')
+                    summary['cases_host_pass'] += 1
+                    event.update({'status':'host_pass_device_evidence_pending',
+                                  'host_review':host})
+                    api._write_event(log,event)
+                    print(f'CASE {position} HOST PASS; paste one actual ESP32 monitor event from THIS attempt.',flush=True)
+                    print('For early state sequences, controller cleanup may be the only available event.',flush=True)
+                    line = ask('ESP32 event line (not passkey; blank STOP): ')
+                    if not line.strip():
+                        raise api.IntegrationError('No ESP32 log evidence supplied')
+                    evidence = api.parse_esp32_event_line(line)
+                    verified = api.review_one(selected,result_path,evidence,plan_dir=plan_dir)
+                    event.update({'status':'host_pass_esp32_identity_correlated',
+                                  'device_identity_evidence':evidence,'review':verified})
+                    summary['cases_device_identity_correlated'] += 1
+                    api._write_event(log,event)
+                    print(f'GATE: CASE {position} HOST PASS + ESP32 IDENTITY CORRELATED; NO SPEC VERDICT',flush=True)
+                    if evidence['event_kind'] == 'controller_cleanup_only':
+                        print('NOTE: controller cleanup ≠ GATT connected, accepted mutation, or authenticated state.',flush=True)
+                except (Exception,KeyboardInterrupt) as exc:
+                    event.update({'status':'STOP',
+                                  'failure_reason':type(exc).__name__+': '+str(exc)})
+                    api._write_event(log,event)
+                    summary['stopped'] = True
+                    summary['stop_reason'] = event['failure_reason']
+                    write_summary()
+                    print('GATE: STOP; remaining cases NOT RUN: '+event['failure_reason'],flush=True)
+                    return 2
+        write_summary()
+        print('GATE: FUZZ_SESSION_CAMPAIGN_HOST_AND_ESP32_IDENTITY_CHECKS_PASSED',flush=True)
+        print('No authenticated state coverage, RF delivery, specification compliance or vulnerability claim.',flush=True)
+        return 0
 
     def fuzz_connect(self):
         # 写入output_file_path
