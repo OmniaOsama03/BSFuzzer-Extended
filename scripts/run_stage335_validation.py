@@ -4,6 +4,8 @@
 Does not implement new mutation semantics. Does not run a campaign. The only
 live action is a single invocation of the ALREADY REVIEWED Stage 3.3.4 runner,
 with a fixed original target, seed index, and (where relevant) passkey round.
+Random and DHKey Check use their original Stage 3.3.3 executor; the other
+targets use Stage 3.3.4. No target falls back to another executor.
 Do not confuse a successful probe with a specification or vulnerability verdict.
 """
 from __future__ import annotations
@@ -17,7 +19,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+STAGE333 = ROOT / 'scripts' / 'run_stage333_one_mutation.py'
 STAGE334 = ROOT / 'scripts' / 'run_stage334_probe.py'
+STAGE333_TARGETS = frozenset(('random', 'dhkey_check'))
 
 
 @dataclass(frozen=True)
@@ -80,7 +84,8 @@ def args_for(case: Case, *, plan_dir: Path, stage_timeout: float,
         raise ValueError('Planning directory missing: ' + str(plan_dir))
     if stage_timeout <= 0 or observe_seconds <= 0:
         raise ValueError('Timeouts must be positive')
-    command = [sys.executable, str(STAGE334), '--live' if live else '--plan',
+    runner = STAGE333 if case.target in STAGE333_TARGETS else STAGE334
+    command = [sys.executable, str(runner), '--live' if live else '--plan',
                '--plan-dir', str(plan_dir), '--target', case.target,
                '--seed-index', str(case.index), '--stage-timeout', str(stage_timeout),
                '--observe-seconds', str(observe_seconds)]
@@ -138,8 +143,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--list', action='store_true', help='Offline catalog, no radio')
-    mode.add_argument('--plan', action='store_true', help='Delegate ONE offline plan to reviewed Stage 3.3.4')
-    mode.add_argument('--live', action='store_true', help='Delegate ONE live case to reviewed Stage 3.3.4')
+    mode.add_argument('--plan', action='store_true', help='Delegate ONE offline plan to its original Stage 3.3.3/3.3.4 executor')
+    mode.add_argument('--live', action='store_true', help='Delegate ONE live case to its original Stage 3.3.3/3.3.4 executor')
     parser.add_argument('--case', choices=[x.name for x in CASES])
     parser.add_argument('--plan-dir', type=Path)
     parser.add_argument('--stage-timeout', type=float, default=8)
@@ -161,15 +166,16 @@ def main(argv=None):
         parser.error('--case and --plan-dir are required for --plan or --live')
     if args.live and not args.ack_one_live_case:
         parser.error('--live requires --ack-one-live-case; no hardware attempted')
-    if not STAGE334.is_file():
-        parser.error('Reviewed Stage 3.3.4 runner is absent')
+    if not STAGE334.is_file() or not STAGE333.is_file():
+        parser.error('Required reviewed Stage 3.3.3/3.3.4 runner is absent')
     case = case_by_name(args.case)
     print('CASE=' + case.name, 'TARGET=' + case.target,
           'ORIGINAL_SEED_INDEX=' + str(case.index),
           'ROUND=' + str(case.round), flush=True)
     print('PURPOSE=' + case.purpose, flush=True)
     print('INTERPRETATION_LIMIT=' + case.interpretation_limit, flush=True)
-    print('METHOD=one previously reviewed Stage3.3.4 probe; never a campaign', flush=True)
+    print('METHOD=one previously reviewed Stage 3.3.3/3.3.4 probe; never a campaign', flush=True)
+    print('RUNNER=' + ('Stage3.3.3' if case.target in STAGE333_TARGETS else 'Stage3.3.4'), flush=True)
     try:
         command = args_for(case, plan_dir=args.plan_dir, stage_timeout=args.stage_timeout,
                            observe_seconds=args.observe_seconds, live=args.live)

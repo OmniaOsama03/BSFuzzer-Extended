@@ -121,6 +121,7 @@ def plan_data(*, target, point, original, evidence, seed_file, reviewed, selecte
              planner.PREFIX, planner.DEVICE,
              ROOT/'srcs/Send_Packet/passkey_extended_probe.py',
              ROOT/'srcs/Send_Packet/passkey_phase3_probe.py',
+             ROOT/'srcs/Send_Packet/passkey_phase3_followup.py',
              ROOT/'srcs/Send_Packet/passkey_mutation_probe.py',
              ROOT/'srcs/Send_Packet/passkey_confirm_followup.py',
              ROOT/'scripts/run_stage335_validation.py',
@@ -196,9 +197,13 @@ def main(argv=None):
     parser.add_argument('--seed-index', type=int, required=True)
     parser.add_argument('--stage-timeout', type=float, default=8)
     parser.add_argument('--observe-seconds', type=float, default=8)
+    parser.add_argument('--phase3-followup-address', action='store_true',
+                        help='Opt-in: after mutated IRK, send ONE original encrypted Identity Address then stop')
     parser.add_argument('--confirm-followup-random', action='store_true',
                         help='Opt-in: after mutated Confirm and fresh peer Confirm, send ONE original Random then observe')
     args = parser.parse_args(argv)
+    if args.phase3_followup_address and args.target != PHASE3_NAME:
+        parser.error('--phase3-followup-address requires phase3_identity_irk target')
     if args.confirm_followup_random and args.target != 'confirm':
         parser.error('--confirm-followup-random is valid ONLY for target confirm')
     if args.stage_timeout <= 0 or args.observe_seconds <= 0:
@@ -221,6 +226,14 @@ def main(argv=None):
     except (ValueError, KeyError, FileNotFoundError, RuntimeError, ET.ParseError) as exc:
         parser.error(str(exc))
     plan['active_xml_precheck'] = precheck
+    if args.phase3_followup_address:
+        plan['policy']['phase3_followup_address_enabled'] = True
+        plan['policy']['post_mutation'] = ('after exactly one mutated IRK, send one original '
+                                           'encrypted Identity Address; stop; no retries or IRK repair')
+        plan['policy']['phase3_limit'] = ('one original encrypted Identity Address sent after mutated IRK; '
+                                           'no further Phase3; device acceptance not proven')
+    else:
+        plan['policy']['phase3_followup_address_enabled'] = False
     if args.confirm_followup_random:
         plan['policy']['post_mutation'] = (
             'await actual responder Confirm; then send original unmutated '
@@ -289,11 +302,17 @@ def main(argv=None):
             passkey_entry=True, auto_discover_fn=refresh,
             refresh_interval=dev.get('refresh_interval',900))
         if args.target == PHASE3_NAME:
-            session=Phase3IRKMutationSession(sul,mutation_bytes=data,
+            if args.phase3_followup_address:
+                from BSFuzz.srcs.Send_Packet.passkey_phase3_followup import Phase3IRKAddressFollowupSession
+                session_class = Phase3IRKAddressFollowupSession
+            else:
+                session_class = Phase3IRKMutationSession
+            session=session_class(sul,mutation_bytes=data,
                 stage_timeout=args.stage_timeout,
                 responder_timeout=max(12.0,args.stage_timeout), settle_seconds=0)
             trace=session.run_probe()
-            if trace['status']=='phase3_mutation_sent_host_only':
+            if trace['status'] in ('phase3_mutation_sent_host_only',
+                                   'phase3_mutation_and_address_sent_host_only'):
                 trace['observation'] = passive_encrypted_observation(sul,args.observe_seconds)
         else:
             if args.confirm_followup_random:
@@ -345,7 +364,8 @@ def main(argv=None):
                   'device_observation','error_reason'):
             print(k+':',trace.get(k),flush=True)
         print('No spec verdict, vulnerability, or air delivery claimed.',flush=True)
-    return 0 if trace['status'] in ('observation_recorded','phase3_mutation_sent_host_only') else 2
+    return 0 if trace['status'] in ('observation_recorded','phase3_mutation_sent_host_only',
+                                     'phase3_mutation_and_address_sent_host_only') else 2
 
 if __name__=='__main__':
     try:
