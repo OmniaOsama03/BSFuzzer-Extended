@@ -509,6 +509,8 @@ class Fuzz_Session:
                     'srcs/ble_fuzzing.py', 'srcs/Test_Seq_Generation/SemFuzz.py',
                     'scripts/run_stage338_integrated.py')},
             'preflight': checked,
+            'stage339_evidence_mode':campaign.get('evidence_mode','manual'),
+            'stage339_unattended':bool(campaign.get('unattended',False)),
             'execution_model': 'Fuzz_Session_loop_selects_exact_manifest_cases; child_probes_own_fresh_BLE_connections',
             'policies': {'seed_mutation': 'EXACT_ORIGINAL', 'no_crypto_repair': True,
                          'continuation': 'EXPLICIT_TARGET_ONLY',
@@ -535,6 +537,18 @@ class Fuzz_Session:
             summary['completed_utc'] = datetime.now(timezone.utc).isoformat()
             (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
             print('CAMPAIGN_SUMMARY='+str(output/'summary.json'),flush=True)
+        # Stage339: explicit evidence policy; normal/manual regression unchanged.
+        evidence_mode=campaign.get('evidence_mode','manual')
+        if evidence_mode not in ('manual','host_only','serial_file'):
+            raise ValueError('Unreviewed evidence mode before BLE')
+        serial_path=campaign.get('device_events_file')
+        if evidence_mode=='serial_file':
+            from scripts.stage339_esp32_evidence import beginning, matching_event
+            beginning(serial_path)  # verified file, no silent fallback
+        elif serial_path is not None:
+            raise ValueError('Unused device evidence file supplied')
+        summary['stage339_evidence_mode']=evidence_mode
+        summary['cases_host_pass_identity_unverified']=0
         # The host-to-device evidence is still operator pasted; its source is
         # explicitly identified. A controller cleanup is NOT pairing success.
         ask = campaign.get('response_input', input)
@@ -551,6 +565,7 @@ class Fuzz_Session:
                 summary['not_started'] -= 1
                 api._write_event(log,event)
                 try:
+                    device_offset=beginning(serial_path) if evidence_mode=='serial_file' else None
                     # Re-check plan and original seed before EACH driver action,
                     # never reconstruct or substitute mutated cryptographic bytes.
                     selection = api.preflight_manifest({'schema_version': 2,
@@ -580,8 +595,39 @@ class Fuzz_Session:
                         raise api.IntegrationError('Host evidence review failed')
                     summary['cases_host_pass'] += 1
                     event.update({'status':'host_pass_device_evidence_pending',
-                                  'host_review':host})
+                                  'host_review':host,
+                                  'probe_result_sha256':sha(result_path)})
                     api._write_event(log,event)
+                    # A multi-hour campaign must never pause for operator-pasted
+                    # evidence. Missing serial evidence stays UNKNOWN rather than
+                    # being converted into a pass/fail or Bluetooth spec verdict.
+                    if evidence_mode=='host_only':
+                        event.update({'status':'host_pass_identity_unverified',
+                                      'device_identity_evidence':None,
+                                      'device_observation':'EXTERNAL_DEVICE_LOG_PENDING'})
+                        summary['cases_host_pass_identity_unverified']+=1
+                        api._write_event(log,event)
+                        print(f'GATE: CASE {position} HOST PASS; DEVICE EVIDENCE NOT VERIFIED',flush=True)
+                        continue
+                    if evidence_mode=='serial_file':
+                        trace=json.loads(result_path.read_text())
+                        central=trace.get('central_address_for_esp32_correlation')
+                        evidence=matching_event(serial_path,device_offset,central)
+                        if evidence is None:
+                            event.update({'status':'host_pass_identity_unverified',
+                                          'device_identity_evidence':None,
+                                          'device_observation':'NO_SAME_CASE_MATCH_IN_SERIAL_LOG'})
+                            summary['cases_host_pass_identity_unverified']+=1
+                            api._write_event(log,event)
+                            print(f'GATE: CASE {position} HOST PASS; NO CORRELATED SERIAL EVIDENCE',flush=True)
+                            continue
+                        verified=api.review_one(selected,result_path,evidence,plan_dir=plan_dir)
+                        event.update({'status':'host_pass_esp32_identity_correlated',
+                                      'device_identity_evidence':evidence,'review':verified})
+                        summary['cases_device_identity_correlated']+=1
+                        api._write_event(log,event)
+                        print(f'GATE: CASE {position} HOST PASS + SERIAL FILE IDENTITY CORRELATED',flush=True)
+                        continue
                     print(f'CASE {position} HOST PASS; paste one actual ESP32 monitor event from THIS attempt.',flush=True)
                     print('For early state sequences, controller cleanup may be the only available event.',flush=True)
                     line = ask('ESP32 event line (not passkey; blank STOP): ')
@@ -606,7 +652,10 @@ class Fuzz_Session:
                     print('GATE: STOP; remaining cases NOT RUN: '+event['failure_reason'],flush=True)
                     return 2
         write_summary()
-        print('GATE: FUZZ_SESSION_CAMPAIGN_HOST_AND_ESP32_IDENTITY_CHECKS_PASSED',flush=True)
+        if evidence_mode!='manual':
+            print('GATE: FUZZ_SESSION_CAMPAIGN_HOST_CHECKS_PASSED; DEVICE EVIDENCE MAY BE UNVERIFIED',flush=True)
+        else:
+            print('GATE: FUZZ_SESSION_CAMPAIGN_HOST_AND_ESP32_IDENTITY_CHECKS_PASSED',flush=True)
         print('No authenticated state coverage, RF delivery, specification compliance or vulnerability claim.',flush=True)
         return 0
 

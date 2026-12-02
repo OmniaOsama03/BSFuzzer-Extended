@@ -182,6 +182,9 @@ def main(argv=None):
     for key, expected in needed.items():
         if os.environ.get(key) != expected:
             parser.error(f'Set {key}={expected} explicitly before --live')
+    # Stage339: explicit fixed-passkey *development* fixture; no default override.
+    from BSFuzz.srcs.Send_Packet.passkey_run_policy import provider_from_environment
+    stage339_provider = provider_from_environment()
     from BSFuzz.srcs.Config_File.Esp32 import config
     from BSFuzz.srcs.Log_Config.logger_config import configure_logger
     from BSFuzz.srcs.Send_Packet.AutoDiscovery import discover_target
@@ -233,7 +236,7 @@ def main(argv=None):
             str(output / 'key_material_PRIVATE.txt'), layers[dev['packet_layer']],
             dev['config_file'], return_handle_layer=[layers[n] for n in dev['return_handle_layer']],
             send_handle_layer=[layers[n] for n in dev['send_handle_layer']],
-            passkey_entry=True, auto_discover_fn=refresh,
+            passkey_entry=True, passkey_provider=stage339_provider, auto_discover_fn=refresh,
             refresh_interval=dev.get('refresh_interval',900))
         trace = execute_one_mutation(sul, point=point, seed_bytes=seed_bytes,
             stage_timeout=args.stage_timeout, observation_timeout=args.observe_seconds)

@@ -364,6 +364,13 @@ def main(argv=None):
                     help='Must EQUAL number of entries; never silently truncate')
     ap.add_argument('--stage-timeout',type=float,default=8.0)
     ap.add_argument('--observe-seconds',type=float,default=8.0)
+    # Stage339 unattended is explicit and records unverified device evidence
+    # instead of requesting a manual paste after each mutation.
+    ap.add_argument('--evidence-mode',choices=('manual','host_only','serial_file'),default='manual')
+    ap.add_argument('--device-events-file',type=Path,
+                    help='Append-only ESP32 serial monitor file mounted into Ubuntu')
+    ap.add_argument('--unattended',action='store_true',
+                    help='Opt-in owned fixed-passkey ESP32 development mode; no operator input')
     ap.add_argument('--ack-live-campaign',action='store_true')
     ap.add_argument('--ack-multiple-cases',action='store_true')
     args=ap.parse_args(argv)
@@ -374,6 +381,21 @@ def main(argv=None):
         if not 0 < args.stage_timeout <= 30 or not 0 < args.observe_seconds <= 30:
             raise IntegrationError('Explicit timeouts must be within (0,30]s')
         checked=preflight_manifest(manifest,args.plan_dir)
+        if args.evidence_mode == 'serial_file':
+            from stage339_esp32_evidence import beginning
+            if args.device_events_file is None:
+                raise IntegrationError('--device-events-file required for serial_file mode')
+            beginning(args.device_events_file)  # fail before BLE
+        elif args.device_events_file is not None:
+            raise IntegrationError('--device-events-file is only valid with serial_file mode')
+        if args.unattended:
+            if args.evidence_mode == 'manual':
+                raise IntegrationError('Unattended cannot require a manual ESP32 event')
+            from srcs.Send_Packet.passkey_run_policy import provider_from_environment
+            if provider_from_environment() is None:
+                raise IntegrationError('Unattended mode requires explicit fixed passkey fixture')
+        elif args.live and os.environ.get('BSFUZZ_STAGE339_UNATTENDED') == '1':
+            raise IntegrationError('Unattended fixture supplied without --unattended')
         if args.live:
             if not args.ack_live_campaign or (len(manifest['cases'])>1 and not args.ack_multiple_cases):
                 raise IntegrationError('Live execution requires --ack-live-campaign and --ack-multiple-cases for batches')
@@ -394,7 +416,8 @@ def main(argv=None):
                           'state_prerequisites':'fresh_link_only_90_eligible',
                           'crypto_repair':False,'unknown_state':'stop_no_guess',
                           'continuation':'explicit_target_specific_only',
-                          'manual_device_identity_event_between_cases':True,
+                          'manual_device_identity_event_between_cases':args.evidence_mode=='manual',
+                          'stage339_evidence_mode':args.evidence_mode,
                           'coverage':'NOT_COMPUTED','spec_verdict':'NOT_EVALUATED',
                           'baseline_JustWorks':'UNMODIFIED',
                           'final_stochastic_experiment':'NOT_AUTHORIZED'}},
@@ -410,7 +433,10 @@ def main(argv=None):
         passkey_campaign={'manifest':manifest,'manifest_path':path,
                           'manifest_sha':manifest_hash,'plan_dir':args.plan_dir,
                           'checked':checked,'stage_timeout':args.stage_timeout,
-                          'observe_seconds':args.observe_seconds})
+                          'observe_seconds':args.observe_seconds,
+                          'evidence_mode':args.evidence_mode,
+                          'device_events_file':args.device_events_file,
+                          'unattended':args.unattended})
     return session.fuzz()
 
 
