@@ -34,6 +34,7 @@ from BSFuzz.srcs.Send_Packet.passkey_phase3_probe import (
     PHASE3_TARGET, validate_irk_seed, Phase3IRKMutationSession,
 )
 from BSFuzz.srcs.Send_Packet.passkey_mutation_probe import MutationProbeError
+from BSFuzz.srcs.Send_Packet.passkey_confirm_followup import continue_confirm_with_reference_random
 from BSFuzz.srcs.Test_Seq_Generation.xml_metadata_selection import select_xml_metadata
 
 PHASE3_NAME = 'phase3_identity_irk'
@@ -121,6 +122,8 @@ def plan_data(*, target, point, original, evidence, seed_file, reviewed, selecte
              ROOT/'srcs/Send_Packet/passkey_extended_probe.py',
              ROOT/'srcs/Send_Packet/passkey_phase3_probe.py',
              ROOT/'srcs/Send_Packet/passkey_mutation_probe.py',
+             ROOT/'srcs/Send_Packet/passkey_confirm_followup.py',
+             ROOT/'scripts/run_stage335_validation.py',
              ROOT/'srcs/Send_Packet/Bluetooth_SUL.py',
              ROOT/'srcs/Send_Packet/Packet_Constuction.py',
              ROOT/'srcs/Send_Packet/BLE_SMP.py',
@@ -193,7 +196,11 @@ def main(argv=None):
     parser.add_argument('--seed-index', type=int, required=True)
     parser.add_argument('--stage-timeout', type=float, default=8)
     parser.add_argument('--observe-seconds', type=float, default=8)
+    parser.add_argument('--confirm-followup-random', action='store_true',
+                        help='Opt-in: after mutated Confirm and fresh peer Confirm, send ONE original Random then observe')
     args = parser.parse_args(argv)
+    if args.confirm_followup_random and args.target != 'confirm':
+        parser.error('--confirm-followup-random is valid ONLY for target confirm')
     if args.stage_timeout <= 0 or args.observe_seconds <= 0:
         parser.error('timeouts must be positive')
     try:
@@ -214,6 +221,13 @@ def main(argv=None):
     except (ValueError, KeyError, FileNotFoundError, RuntimeError, ET.ParseError) as exc:
         parser.error(str(exc))
     plan['active_xml_precheck'] = precheck
+    if args.confirm_followup_random:
+        plan['policy']['post_mutation'] = (
+            'await actual responder Confirm; then send original unmutated '
+            'round Random once; observe; STOP; no cryptographic repair')
+        plan['policy']['confirm_followup_random_enabled'] = True
+    else:
+        plan['policy']['confirm_followup_random_enabled'] = False
     print('STAGE 3.3.4 EXPLICIT ONE-MUTATION PLAN')
     print(json.dumps({k: plan[k] for k in ('target', 'round_1_based', 'original_mutation',
         'seed_evidence', 'active_xml_precheck', 'xml', 'policy')}, indent=2), flush=True)
@@ -282,9 +296,32 @@ def main(argv=None):
             if trace['status']=='phase3_mutation_sent_host_only':
                 trace['observation'] = passive_encrypted_observation(sul,args.observe_seconds)
         else:
-            trace=execute_early(sul,point=point,seed_bytes=data,
-                stage_timeout=args.stage_timeout,
-                observation_timeout=args.observe_seconds)
+            if args.confirm_followup_random:
+                trace=execute_early(sul,point=point,seed_bytes=data,
+                    stage_timeout=args.stage_timeout,
+                    observation_timeout=args.observe_seconds,
+                    observer=continue_confirm_with_reference_random)
+                # Obtain evidence from observer OR its in-memory partial record,
+                # which survives an exception after the Random driver send.
+                followup = (getattr(sul, 'stage335_confirm_followup_evidence', None)
+                            or trace.get('observation', {}))
+                trace['confirm_followup_evidence'] = {
+                    k: followup.get(k) for k in (
+                        'outcome', 'reference_random_transmission',
+                        'reference_random_driver_send_returned',
+                        'reference_random_sha256', 'further_smp_suffix_sent')}
+                if followup.get('reference_random_driver_send_returned'):
+                    trace['continuation'] = 'one_original_random_after_mutated_confirm'
+                elif followup.get('reference_random_transmission') == 'attempted':
+                    trace['continuation'] = 'reference_random_driver_send_attempted_result_unknown'
+                elif followup:
+                    trace['continuation'] = 'reference_random_not_attempted'
+                else:
+                    trace['continuation'] = 'followup_progress_unknown_no_evidence' 
+            else:
+                trace=execute_early(sul,point=point,seed_bytes=data,
+                    stage_timeout=args.stage_timeout,
+                    observation_timeout=args.observe_seconds)
     except KeyboardInterrupt:
         trace['status']='interrupted'
         trace['error_reason']='keyboard_interrupt'
