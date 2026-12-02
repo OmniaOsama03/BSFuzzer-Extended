@@ -23,6 +23,7 @@ from BSFuzz.srcs.Test_Seq_Generation.mutation_execution import (
     validate_field_mutation, append_execution_event
 )
 from BSFuzz.srcs.Test_Seq_Generation.xml_metadata_selection import select_xml_metadata
+from BSFuzz.srcs.Send_Packet.passkey_prefix import PasskeySetupError, replay_passkey_prefix, append_passkey_stage_event
 import re
 
 
@@ -147,12 +148,23 @@ class Fuzz_Session:
                     transmission = "not_attempted"
                     try:
                         outputs_pre = self.pre(self.base_path[:end])
+                        if self.pairing_type == "sc_passkey":
+                            append_passkey_stage_event(
+                                str(self.output_file_path) + ".passkey_stages.jsonl",
+                                candidate_index=j, prefix=self.base_path[:end],
+                                progress=getattr(self.sul, "passkey_progress", {}),
+                                status="setup_ready_for_mutation")
                         pkt = self.sul.get_packet(packet_name.replace("smp_", ""))
                         pkt.getlayer(mutation[1]).setfieldval(mutation[2], preflight.value_bytes)
                         transmission = "attempted"
                         result = self.sul.packet_send_received_fuzz(pkt)
                         outputs_pre.append(result[1])
-                        if end == len(self.base_path) - 1:
+                        if self.pairing_type == "sc_passkey":
+                            # No unchecked suffix after an intentionally
+                            # mutated authentication message. Stage 3.3 will
+                            # handle state-aware continuation separately.
+                            self.post()
+                        elif end == len(self.base_path) - 1:
                             outputs_post = None
                             self.post()
                         else:
@@ -187,6 +199,17 @@ class Fuzz_Session:
                             }, f)
                             f.write("\n")
                         record("executed", "result_recorded", transmission=transmission)
+                    except PasskeySetupError as exc:
+                        # The target mutation has NOT been sent. This is a
+                        # prerequisite failure, not a Bluetooth verdict.
+                        record("skipped", f"passkey_setup_{exc.reason}", error=exc)
+                        append_passkey_stage_event(
+                            str(self.output_file_path) + ".passkey_stages.jsonl",
+                            candidate_index=j, prefix=self.base_path[:end],
+                            progress=getattr(self.sul, "passkey_progress", {}),
+                            status="setup_failed", reason=exc.reason)
+                        self.post()
+                        continue
                     except KeyboardInterrupt:
                         record("interrupted", "operator_or_timeout_interrupt", transmission=transmission)
                         raise
@@ -366,6 +389,13 @@ class Fuzz_Session:
                             transmission=transmission, error=error)
                     if j < log:
                         record_state("excluded_by_resume", "before_resume_index", "not_attempted")
+                        continue
+                    if self.pairing_type == "sc_passkey":
+                        # Stage 3.1 supports field injection into a canonical
+                        # prefix only. Original arbitrary state paths may be
+                        # intentionally noncanonical; Stage 3.3 must design
+                        # their handling explicitly. Never transmit them now.
+                        record_state("skipped", "passkey_state_mutations_pending_stage3_3", "not_attempted")
                         continue
                     try:
                         outputs_pre = self.pre(mutation_path)
@@ -561,6 +591,8 @@ class Fuzz_Session:
    
 
     def pre(self, path):
+        if self.pairing_type == "sc_passkey":
+            return replay_passkey_prefix(self.sul, path, self.base_sc_passkey)
         self.sul.pre()
         outputs_list = []
         if len(path) != 0:

@@ -111,8 +111,17 @@ class Bluetooth_SUL(SUL):
             self.advertiser_address, self.rat = address, rat
             self.last_discovery = time.monotonic()
             print("Updated target address:", address, "rat:", rat)
-        rand_hex_str = hex(random.getrandbits(48))[2:].zfill(12)
-        self.master_address = ':'.join(a+b for a,b in zip(rand_hex_str[::2], rand_hex_str[1::2]))
+        if self.passkey_entry and int(self.iat) == 1:
+            # Distribute the CENTRAL's stable static-random identity address.
+            # Reuse within one SUL lifetime, including reconnects; never
+            # alter the original Just Works address-generation path.
+            from BSFuzz.srcs.Send_Packet.passkey_complete import generate_static_random_identity
+            if not getattr(self, "_passkey_static_identity", None):
+                self._passkey_static_identity = generate_static_random_identity()
+            self.master_address = self._passkey_static_identity
+        else:
+            rand_hex_str = hex(random.getrandbits(48))[2:].zfill(12)
+            self.master_address = ':'.join(a+b for a,b in zip(rand_hex_str[::2], rand_hex_str[1::2]))
         # self.master_address = "77:14:61:2f:15:25"
         print("Master Address: ", self.master_address)
         if self.rat == 1 and self.device_name and self.device_found == False:
@@ -537,7 +546,9 @@ class Bluetooth_SUL(SUL):
             # # pkt.show2()
             # self.packet_send_received_control(send_pkt=pkt,connect_min_attempts = 20,connect_max_attempts = 100)
         elif self.packet_layer == 'test_sc_pkts' and self.passkey_entry:
-            self.pre_sc_passkey()
+            # Stage 3.1: connect only. Fuzz_Session replays the exact
+            # unmutated prerequisite prefix ONCE before injecting a mutation.
+            pass
         elif self.packet_layer == 'test_sc_pkts':
             pkt_list = self.packet_process.read_pre_packet(self.config_file,self.config.items("att_pkts")[0][0].split("_")[0])
             # pkt_list = self.packet_process.read_pre_packet(self.config_file,"2635005285")
@@ -672,7 +683,9 @@ class Bluetooth_SUL(SUL):
             # # pkt.show2()
             # self.packet_send_received_control(send_pkt=pkt,connect_min_attempts = 20,connect_max_attempts = 100)
         elif self.packet_layer == 'test_sc_pkts' and self.passkey_entry:
-            self.pre_sc_passkey()
+            # Stage 3.1: connect only. Fuzz_Session replays the exact
+            # unmutated prerequisite prefix ONCE before injecting a mutation.
+            pass
         elif self.packet_layer == 'test_sc_pkts':
             pkt_list = self.packet_process.read_pre_packet(self.config_file,self.config.items("att_pkts")[0][0].split("_")[0])
             # pkt_list = self.packet_process.read_pre_packet(self.config_file,"2635005285")
@@ -716,6 +729,20 @@ class Bluetooth_SUL(SUL):
              
             # self.driver.send(self.packet_construction.get_pkt('scan_req'))
         print("-----------------Pre End-----------------")
+
+    def run_full_passkey_pairing(self, *, stage_timeout=8.0, responder_timeout=12.0,
+                                 settle_seconds=8.0):
+        """Perform one UNMUTATED authenticated SC Passkey reference attempt.
+
+        Stage 3.2 uses the actual SUL packet, crypto, and radio paths, but
+        never pretends a host-observed Phase 3 implies ESP32 bonding success.
+        Stage 3.3 will handle mid-protocol mutations and suffix replay.
+        """
+        from BSFuzz.srcs.Send_Packet.passkey_complete import FullPasskeySession
+        return FullPasskeySession(
+            self, stage_timeout=stage_timeout, responder_timeout=responder_timeout,
+            settle_seconds=settle_seconds
+        ).run()
 
     def pre_sc_passkey(self):
         """BSFuzzer-Extended: LE Secure Connections Passkey Entry pre-pairing (packet_layer 6).
@@ -799,7 +826,13 @@ class Bluetooth_SUL(SUL):
 
             pkt_dict = self.packet_process.read_config_packet(self.config_file,section)
 
-            pkt = self.packet_construction.get_pkt(input_symbol,pkt_dict)
+            # For Passkey Entry, replay the same negotiated KeyboardOnly
+            # request used when constructing a mutated request. The generic
+            # SM_Pairing_Request template has a different IO capability.
+            if self.passkey_entry and input_symbol == "pairing_request_pkt":
+                pkt = self.get_packet(input_symbol)
+            else:
+                pkt = self.packet_construction.get_pkt(input_symbol,pkt_dict)
             # pkt.show2()
             # print(type(pkt))
             received_data = self.packet_send_received_control(pkt,log=True)
@@ -867,7 +900,18 @@ class Bluetooth_SUL(SUL):
 
         pkt = self.packet_construction.get_pkt(pkt_name,pkt_dict)
 
-
+        if self.passkey_entry and pkt_name == "pairing_request_pkt" and pkt is not None:
+            # Match the original extension's KeyboardOnly request, including
+            # the original key-distribution masks; do not use the generic
+            # SM_Pairing_Request template during prefix replay or mutation.
+            req = pkt.getlayer("SM_Pairing_Request")
+            req.iocap = 0x02
+            req.oob = 0x00
+            req.authentication = 0x2d
+            req.max_key_size = 0x10
+            req.initiator_key_distribution = 0x0f
+            req.responder_key_distribution = 0x0f
+            self.packet_construction.sm.set_preq(raw(pkt.getlayer("SM_Hdr")))
         return pkt
     def found_device(self,device_name:str):
         start_time = time.time()

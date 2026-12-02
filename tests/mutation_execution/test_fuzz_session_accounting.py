@@ -25,6 +25,10 @@ def _read_module(name, path):
 
 
 m = _read_module('mutation_execution_for_fuzz_ast', ROOT / 'srcs/Test_Seq_Generation/mutation_execution.py')
+# Stage 3.1 introduced an exception handler in Fuzz_Session.fuzz().
+# This AST test deliberately compiles only the class, without module imports.
+# Supply the real exception class to the synthetic namespace.
+passkey = _read_module('passkey_prefix_for_fuzz_ast', ROOT / 'srcs/Send_Packet/passkey_prefix.py')
 
 
 class DummyPacket:
@@ -74,6 +78,7 @@ def class_under_test(xml_widths):
         'PacketDescriptionGenerator': XML,
         'validate_field_mutation': m.validate_field_mutation,
         'append_execution_event': m.append_execution_event,
+        'PasskeySetupError': passkey.PasskeySetupError,
         'logging': logging,
         'json': json,
         'time': time,
