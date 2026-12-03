@@ -144,6 +144,7 @@ class StageOneTests(unittest.TestCase):
     def test_exact_same_selected_records_for_both(self):
         args=self.args()
         args.mode='both'
+        args.allow_unapproved_diagnostic=True
         args.oracle_rules=self.d/'approved'; args.oracle_rules.mkdir()
         fake_calls=[]
         def fake_oracle(argv):

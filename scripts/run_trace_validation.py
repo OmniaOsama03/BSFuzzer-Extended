@@ -78,6 +78,8 @@ def parser():
     p.add_argument("--agent-timeout-seconds", type=int, default=90,
                    help="Agent execution-time limit; does not replace process-level timeout")
     p.add_argument("--live", action="store_true", help="Explicitly authorize paid model calls")
+    p.add_argument("--allow-unapproved-diagnostic", action="store_true",
+                   help="Permit empty/rejected rule sets for development diagnostics only")
     p.add_argument("--dry-run", action="store_true", help="Inspect selection without writing or model calls")
     return p
 
@@ -123,6 +125,12 @@ def run(args, llm_evaluator=None, oracle_main=None):
     if args.dry_run:
         print("DRY RUN: no files or model calls")
         return None
+    strict_rules = not args.allow_unapproved_diagnostic
+    if args.mode in ("deterministic", "both") and strict_rules:
+        from Oracle.rules import load_rules
+        loaded = load_rules(args.oracle_rules)
+        if not loaded.admitted or loaded.rejected:
+            raise ValueError("Strict rule-set gate failed: empty or rejected rules")
     out = args.out_dir.resolve()
     out.mkdir(parents=True, exist_ok=False)
     # The two validators receive precisely the same subset, with original source line mapping.
@@ -161,6 +169,7 @@ def run(args, llm_evaluator=None, oracle_main=None):
         "reference_files": {}, "dependency_versions": {
             pkg: version_or_none(pkg) for pkg in
             ("langchain-classic", "langchain-openai", "langchain-community", "faiss-cpu")},
+        "strict_oracle_rule_gate": strict_rules if args.mode in ("deterministic", "both") else None,
         "independent_ground_truth": "not_provided",
         "fairness_of_validator_evidence": "not_established; audit before accuracy evaluation",
         "methodological_status": "development_smoke_test_not_final_evaluation",
@@ -197,8 +206,11 @@ def run(args, llm_evaluator=None, oracle_main=None):
         if args.mode in ("deterministic", "both"):
             if oracle_main is None:
                 from Oracle.cli import main as oracle_main
-            ret = oracle_main(["--rules", str(args.oracle_rules), "--semfuzz", str(subset),
-                               "--evidence-type", "recorded", "--out", str(out / "oracle_verdicts.jsonl")])
+            oracle_args = ["--rules", str(args.oracle_rules), "--semfuzz", str(subset),
+                               "--evidence-type", "recorded", "--out", str(out / "oracle_verdicts.jsonl")]
+            if strict_rules:
+                oracle_args.append("--require-approved-rules")
+            ret = oracle_main(oracle_args)
             if ret not in (None, 0):
                 raise RuntimeError(f"Oracle CLI exited with code {ret}")
         if args.mode in ("llm", "both"):

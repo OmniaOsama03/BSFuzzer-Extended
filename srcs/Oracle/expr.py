@@ -143,6 +143,8 @@ def evaluate_condition(cond, ctx):
         return _eval_order(body, ctx)
     if kind == "count":
         return _eval_count(body, ctx)
+    if kind == "observed_received_field":
+        return _eval_observed_received_field(body, ctx)
     if kind == "received_field":
         return _eval_received_field(body, ctx)
     raise EvalError("unknown condition kind %r" % kind)
@@ -302,3 +304,30 @@ def _eval_count(body, ctx):
     if op == "==" and seen > want_i:
         return FALSE, ev, []
     return UNKNOWN, [], ["count of %s undetermined: observation window not complete" % pkt]
+
+
+def _eval_observed_received_field(body, ctx):
+    """Check one explicitly identified recorded RX event, not a whole window.
+
+    Position is zero-based in the step's received list (not an on-air index).
+    Missing or mismatched event identity cannot establish a field verdict.
+    """
+    steps = ctx.select(body["at"])
+    if steps is None or len(steps) != 1:
+        return UNKNOWN, [], ["single step unavailable"]
+    step = steps[0]
+    pos = body["position"]
+    details = step.get("received_details", [])
+    if pos >= len(step["received"]) or pos >= len(details):
+        return UNKNOWN, [], ["recorded response occurrence unavailable"]
+    detail = details[pos]
+    if norm_packet(detail["packet"]) != norm_packet(body["packet"]):
+        return UNKNOWN, [], ["recorded response occurrence has a different packet type"]
+    if body["field"] not in detail["fields"]:
+        return UNKNOWN, [], ["recorded response field unavailable"]
+    value = detail["fields"][body["field"]]
+    evidence = ctx.step_evidence(step, "observed_received_field")
+    evidence.update({"received_position": pos, "packet": detail["packet"],
+                     "field": body["field"], "observed_value": value,
+                     "details_source": detail["source"]})
+    return (TRUE if compare(value, body["op"], body["value"]) else FALSE), [evidence], []

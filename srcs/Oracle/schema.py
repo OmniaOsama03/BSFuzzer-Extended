@@ -28,6 +28,7 @@ _CONDITION_KINDS = {
     "mutation": {"kind", "packet", "layer", "field", "op", "value"},
     "received": {"packet", "at"},
     "received_field": {"packet", "field", "op", "value", "at"},
+    "observed_received_field": {"packet", "field", "op", "value", "at", "position"},
     "no_response": {"at"},
     "order": {"sequence", "at", "mode"},
     "configured_pairing": {"value"},
@@ -107,11 +108,17 @@ def validate_condition(cond, path="condition"):
     elif kind == "received":
         if not _is_str(body.get("packet")):
             errors.append("%s.packet must be a non-empty string" % sub)
-    elif kind == "received_field":
+    elif kind in ("received_field", "observed_received_field"):
         for k in ("packet", "field"):
             if not _is_str(body.get(k)):
                 errors.append("%s.%s must be a non-empty string" % (sub, k))
         _check_op_value(body, sub, errors, required=True)
+        if kind == "observed_received_field":
+            if type(body.get("position")) is not int or body["position"] < 0:
+                errors.append("%s.position must be a nonnegative integer" % sub)
+            at = body.get("at")
+            if not (type(at) is int and at >= 0 or at == "mutated_step"):
+                errors.append("%s.at must select one explicit step" % sub)
     elif kind == "configured_pairing":
         if body.get("value") not in ("legency", "sc", "sc_passkey"):
             errors.append("%s.value must be a known configured pairing type" % sub)
@@ -230,7 +237,7 @@ def validate_trace(trace):
         if not isinstance(s, dict):
             errors.append("%s must be an object" % p)
             continue
-        if s.get("index") != i:
+        if type(s.get("index")) is not int or s["index"] != i:
             errors.append("%s.index must equal %d" % (p, i))
         if not _is_str(s.get("sent")):
             errors.append("%s.sent must be a non-empty string" % p)
@@ -272,4 +279,6 @@ def validate_trace(trace):
             if st is not None and (isinstance(st, bool) or not isinstance(st, int)
                                    or not 0 <= st < len(steps)):
                 errors.append("mutation.step must be null or a valid step index")
+            elif st is not None and isinstance(steps[st], dict) and mut.get("packet") != steps[st].get("sent"):
+                errors.append("mutation.step must identify the named sent packet")
     return errors
