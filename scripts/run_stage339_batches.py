@@ -14,6 +14,8 @@ from datetime import datetime,timezone
 import hashlib
 import json
 import os
+import signal
+import threading
 from pathlib import Path
 import subprocess
 import sys
@@ -24,9 +26,110 @@ sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
 from stage339_experiment_planner import FIXED_SEEDS, MAX_BATCH, digest
 from srcs.Send_Packet.passkey_run_policy import provider_from_environment
 from stage339_esp32_evidence import beginning
+from review_stage339_unattended import review as review_unattended
 
 
 class Stage339BatchError(ValueError):pass
+
+
+def bounded_child(command, log_path, *, deadline, cwd=ROOT, env=None,
+                  grace_seconds=15.0, echo=True):
+    """Execute a whole batch under an absolute monotonic deadline.
+
+    A batch may contain multiple cases. If its deadline expires, interrupt the
+    complete child process group, then kill it after the explicit grace period.
+    Never treat a timed-out batch as completed. This does not restart a case or
+    alter any packet, seed, response, or mutation. Ubuntu/Linux is required.
+    """
+    if os.name != 'posix':
+        raise Stage339BatchError('Runtime enforcement requires POSIX process groups')
+    remaining = deadline-time.monotonic()
+    if remaining <= 0:
+        return {'returncode': None, 'timed_out': True, 'started': False,
+                'grace_seconds': grace_seconds}
+    errors = []
+    with Path(log_path).open('wb') as log:
+        process = subprocess.Popen(command, cwd=cwd,
+            env=os.environ.copy() if env is None else env,
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, bufsize=0, start_new_session=True)
+        def stream():
+            try:
+                while True:
+                    data=os.read(process.stdout.fileno(),4096)
+                    if not data:break
+                    log.write(data)
+                    log.flush()
+                    if echo:
+                        sys.stdout.buffer.write(data)
+                        sys.stdout.buffer.flush()
+            except (OSError, ValueError) as exc:
+                errors.append(str(exc))
+        reader=threading.Thread(target=stream, daemon=True)
+        reader.start()
+        timed_out=False
+        def signal_group(sig):
+            try:os.killpg(process.pid,sig)
+            except ProcessLookupError:pass
+        try:
+            try:
+                process.wait(timeout=max(0.001,deadline-time.monotonic()))
+            except subprocess.TimeoutExpired:
+                timed_out=True
+                signal_group(signal.SIGINT)
+                try:process.wait(timeout=grace_seconds)
+                except subprocess.TimeoutExpired:
+                    signal_group(signal.SIGKILL)
+                    process.wait()
+        except BaseException:
+            signal_group(signal.SIGKILL)
+            process.wait()
+            raise
+        finally:
+            reader.join(timeout=2.0)
+            if reader.is_alive():
+                # The parent exited but a descendant may still hold stdout.
+                # Never count this as successful complete batch execution.
+                errors.append('batch output pipe was still open after child exited')
+                signal_group(signal.SIGKILL)
+                reader.join(timeout=2.0)
+                if reader.is_alive():
+                    errors.append('batch output pipe did not close after group kill')
+            process.stdout.close()
+        if errors:
+            raise Stage339BatchError('Unable to capture complete child output: '+ '; '.join(errors))
+        return {'returncode': process.returncode, 'timed_out': timed_out,
+                'started': True, 'grace_seconds': grace_seconds}
+
+
+
+def verified_batch_summary(log_path, *, expected_cases, evidence_mode,
+                           require_device_identity=False):
+    """Never count exit(0) alone as completed experimental evidence.
+
+    Review the existing campaign's immutable manifest and per-case event
+    accounting before crediting the batch. Identity evidence is optional ONLY
+    when the operator explicitly leaves require_device_identity disabled.
+    """
+    lines=Path(log_path).read_bytes().decode('utf-8',errors='replace').splitlines()
+    names=[x.split('=',1)[1].strip() for x in lines if x.startswith('CAMPAIGN_DIR=')]
+    if len(names)!=1 or not names[0]:
+        raise Stage339BatchError('Expected exactly one CAMPAIGN_DIR in child output')
+    directory=Path(names[0]).expanduser().resolve()
+    allowed=Path.home().resolve()/'bsfuzzer_verification'
+    if allowed not in directory.parents:
+        raise Stage339BatchError('Campaign directory outside expected private evidence root')
+    evidence=review_unattended(directory)
+    if evidence['evidence_mode']!=evidence_mode or evidence['requested']!=expected_cases:
+        raise Stage339BatchError('Batch evidence mode/count differs from selected manifest')
+    if evidence['stopped'] or evidence['not_started'] or evidence['started']!=expected_cases or evidence['host_pass']!=expected_cases:
+        raise Stage339BatchError('Incomplete or stopped child campaign; no completion credit')
+    if require_device_identity and evidence['device_identity_correlated']!=expected_cases:
+        raise Stage339BatchError('Device identity unverified in strict evidence mode; no completion credit')
+    return {'campaign_dir':str(directory), 'review_gate':evidence['gate'],
+            'host_pass_cases':evidence['host_pass'],
+            'device_identity_correlated_cases':evidence['device_identity_correlated'],
+            'identity_unverified_cases':evidence['identity_unverified']}
 
 
 def inspect_schedule(directory):
@@ -71,6 +174,8 @@ def main(argv=None):
     p.add_argument('--max-runtime-seconds',required=True,type=int)
     p.add_argument('--ack-owned-device',action='store_true')
     p.add_argument('--ack-unattended',action='store_true')
+    p.add_argument('--require-device-identity',action='store_true',
+                   help='Explicit strict mode: stop if any case lacks same-run ESP32 identity correlation')
     args=p.parse_args(argv)
     try:
         summary,plan,batches=inspect_schedule(args.schedule_dir)
@@ -82,6 +187,8 @@ def main(argv=None):
             beginning(args.device_events_file)
         elif args.device_events_file is not None:
             raise Stage339BatchError('Unused device log path supplied')
+        if args.require_device_identity and args.evidence_mode!='serial_file':
+            raise Stage339BatchError('--require-device-identity requires serial_file evidence')
         if args.mode=='live':
             if not args.ack_owned_device or not args.ack_unattended:
                 raise Stage339BatchError('Live operation requires BOTH acknowledgements')
@@ -104,8 +211,12 @@ def main(argv=None):
     for batch in batches:
         plan_cmd=command_base+['--plan','--manifest',str(batch),'--plan-dir',str(plan),
             '--max-cases',str(len(json.loads(batch.read_text())['cases']))]
-        result=subprocess.run(plan_cmd,cwd=ROOT,env=os.environ.copy(),
-                              capture_output=True,text=True,check=False)
+        try:
+            result=subprocess.run(plan_cmd,cwd=ROOT,env=os.environ.copy(),
+                                  capture_output=True,text=True,check=False,timeout=240)
+        except subprocess.TimeoutExpired:
+            print('GATE: STOP / OFFLINE PREFLIGHT TIMEOUT: '+batch.name,file=sys.stderr)
+            return 2
         if result.returncode!=0 or 'GATE: READY OFFLINE' not in result.stdout:
             print('GATE: STOP / OFFLINE BATCH PREFLIGHT FAILED: '+batch.name,file=sys.stderr)
             print(result.stdout[-1000:],file=sys.stderr)
@@ -121,9 +232,18 @@ def main(argv=None):
          'completed_batches':0,'planned_cases':summary['case_budget'],
          'experiment_seed':summary['seed'],'time_limit_seconds':args.max_runtime_seconds,
          'runs':[],'status':'running','device_evidence_mode':args.evidence_mode,
-         'final_comparison_authorized':False}
+         'final_comparison_authorized':False,
+         'started_utc':datetime.now(timezone.utc).isoformat(),
+         'final_equal_budget_comparison_verified':False,
+         'require_device_identity':args.require_device_identity,
+         'runtime_policy':'absolute_monotonic_deadline_including_running_child_no_hidden_retries',
+         'time_limit_start':'after_all_offline_preflights'}
     def save():
         run['elapsed_seconds']=round(time.monotonic()-started,3)
+        run['recorded_utc']=datetime.now(timezone.utc).isoformat()
+        run['verified_completed_cases']=sum(r.get('host_pass_cases',0) for r in run['runs'] if r.get('completed'))
+        run['device_identity_correlated_cases']=sum(r.get('device_identity_correlated_cases',0) for r in run['runs'] if r.get('completed'))
+        run['identity_unverified_cases']=sum(r.get('identity_unverified_cases',0) for r in run['runs'] if r.get('completed'))
         (output/'batch_summary.json').write_text(json.dumps(run,indent=2)+'\n')
     save();print('RUN_DIR='+str(output),flush=True)
     for index,batch in enumerate(batches,1):
@@ -138,37 +258,54 @@ def main(argv=None):
         if args.device_events_file:
             cmd+=['--device-events-file',str(args.device_events_file.resolve())]
         print('BATCH '+str(index)+'/'+str(len(batches))+' START; '+str(count)+' cases',flush=True)
-        with (output/f'batch_{index:03d}_PRIVATE.log').open('wb') as log:
-            process=subprocess.Popen(cmd,cwd=ROOT,env=os.environ.copy(),
-                                     stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
-                                     stderr=subprocess.STDOUT,bufsize=0)
-            # Do NOT silently time-limit an individual probe to arbitrary lower
-            # than its existing 240s timeout; reserve enough time for full batch.
-            try:
-                while True:
-                    chunk=process.stdout.read(4096)
-                    if not chunk:break
-                    log.write(chunk);log.flush()
-                    sys.stdout.buffer.write(chunk);sys.stdout.buffer.flush()
-            except BaseException:
-                process.terminate()
-                try:process.wait(timeout=15)
-                except subprocess.TimeoutExpired:process.kill();process.wait()
-                raise
-            finally:process.stdout.close()
-            code=process.wait()
-        run['runs'].append({'batch':index,'manifest':str(batch),'returncode':code})
-        if code!=0:
+        # Deadline applies INSIDE every batch, not just between batches.
+        # No automatic replay, no partial-batch success, no fabricated case count.
+        child_log=output/f'batch_{index:03d}_PRIVATE.log'
+        try:
+            result=bounded_child(cmd,child_log,
+                                 deadline=started+args.max_runtime_seconds)
+        except KeyboardInterrupt:
+            run['runs'].append({'batch':index,'manifest':str(batch),
+                                'returncode':None,'completed':False,
+                                'execution_error':'operator_interrupt'})
+            run['status']='operator_interrupted_during_batch';save()
+            print('GATE: INTERRUPTED; later batches NOT STARTED; BATCH_SUMMARY='+str(output/'batch_summary.json'))
+            return 130
+        except (OSError,Stage339BatchError) as exc:
+            run['runs'].append({'batch':index,'manifest':str(batch),
+                                'returncode':None,'execution_error':str(exc),
+                                'completed':False})
+            run['status']='stopped_on_batch_execution_error';save()
+            print('GATE: STOP; batch execution/capture error; BATCH_SUMMARY='+str(output/'batch_summary.json'))
+            return 2
+        row={'batch':index,'manifest':str(batch),**result,'completed':False}
+        run['runs'].append(row)
+        if result['timed_out']:
+            run['status']='time_budget_reached_during_batch';save()
+            print('GATE: TIME LIMIT; partial batch NOT credited; BATCH_SUMMARY='+str(output/'batch_summary.json'))
+            return 3
+        if result['returncode']!=0:
             run['status']='stopped_on_batch_failure';save()
             print('GATE: STOP; no later batches run; BATCH_SUMMARY='+str(output/'batch_summary.json'))
             return 2
+        try:
+            reviewed=verified_batch_summary(child_log, expected_cases=count,
+                          evidence_mode=args.evidence_mode,
+                          require_device_identity=args.require_device_identity)
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            row['evidence_error']=str(exc)
+            run['status']='stopped_on_unverified_batch_evidence';save()
+            print('GATE: STOP; child success not supported by case records; BATCH_SUMMARY='+str(output/'batch_summary.json'))
+            return 2
+        row.update(reviewed)
+        row['completed']=True
         run['completed_batches']+=1
         save()
     else:
-        run['status']='all_scheduled_batches_executed_host_only'
+        run['status']='all_scheduled_batches_completed_under_selected_evidence_policy'
     save()
     print('BATCH_SUMMARY='+str(output/'batch_summary.json'))
     print('No BLE spec verdict, RF delivery, equal baseline budget or final coverage claimed.')
-    return 0 if run['status']=='all_scheduled_batches_executed_host_only' else 3
+    return 0 if run['status']=='all_scheduled_batches_completed_under_selected_evidence_policy' else 3
 
 if __name__=='__main__':sys.exit(main())
