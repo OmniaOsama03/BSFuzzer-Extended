@@ -29,11 +29,17 @@ def main(argv=None):
     ap.add_argument("--line", type=int, help="evaluate only this 1-based line")
     ap.add_argument("--evidence-type", required=True, choices=EVIDENCE_TYPES)
     ap.add_argument("--out", help="output JSONL file (default: stdout)")
+    ap.add_argument("--require-approved-rules", action="store_true",
+                    help="Refuse empty or partially rejected rule sets")
     args = ap.parse_args(argv)
 
     loaded = load_rules(args.rules)
     for rej in loaded.rejected:
         sys.stderr.write("rule rejected: %s: %s\n" % (rej["file"], "; ".join(rej["reasons"])))
+
+    if args.require_approved_rules and (not loaded.admitted or loaded.rejected):
+        sys.stderr.write("Strict rule-set gate failed: empty or rejected rules\n")
+        return 2
 
     source_name = os.path.basename(args.semfuzz)
     out = io.open(args.out, "w", encoding="utf-8", newline="\n") if args.out else sys.stdout

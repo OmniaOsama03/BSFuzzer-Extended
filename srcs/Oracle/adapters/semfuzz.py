@@ -74,7 +74,10 @@ def _safe_response_details(fuzz_result, received):
         for line in fuzz_result[match.end():end].splitlines():
             m = _SCALAR_FIELD.fullmatch(line)
             if m and m.group(1) in _SAFE_FIELDS:
-                fields[m.group(1)] = int(m.group(2), 16 if m.group(2).lower().startswith("0x") else 10)
+                value = int(m.group(2), 16 if m.group(2).lower().startswith("0x") else 10)
+                if m.group(1) in fields and fields[m.group(1)] != value:
+                    return None  # contradictory diagnostic report
+                fields[m.group(1)] = value
         details.append({"packet": reported, "fields": fields, "source": "fuzz_result"})
     return details
 
@@ -119,7 +122,7 @@ def _parse_mutation(raw, sent, mutation_step=None):
         # identifiable individual "mutated step" in the old saved format.
         # The target packet might also be absent (e.g., removed from the path).
         if mutation_step is not None:
-            if isinstance(mutation_step, bool) or mutation_step not in candidates:
+            if type(mutation_step) is not int or mutation_step not in candidates:
                 raise TraceError("mutation_step %r does not point at %r"
                                  % (mutation_step, mutation["packet"]))
             mutation["step"] = mutation_step
@@ -130,7 +133,7 @@ def _parse_mutation(raw, sent, mutation_step=None):
         raise TraceError("mutated packet %r not in base_path" % mutation["packet"])
     if mutation_step is not None:
         # newer SemFuzz records name the mutated step explicitly (BSFuzzer-Extended)
-        if isinstance(mutation_step, bool) or mutation_step not in candidates:
+        if type(mutation_step) is not int or mutation_step not in candidates:
             raise TraceError("mutation_step %r does not point at %r"
                              % (mutation_step, mutation["packet"]))
         mutation["step"] = mutation_step

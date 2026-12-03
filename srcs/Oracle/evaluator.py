@@ -33,14 +33,15 @@ def _rule_result(rule, ctx):
     rid = rule["rule_id"]
     res = {"rule_id": rid, "verdict": INCONCLUSIVE, "evidence": [], "notes": [], "errors": []}
     try:
-        for i, cond in enumerate(rule["preconditions"]):
-            value, _, notes = evaluate_condition(cond, ctx)
+        preconditions = rule["preconditions"]
+        if preconditions:
+            value, _, notes = evaluate_condition({"all": preconditions}, ctx)
             if value == FALSE:
                 res["verdict"] = NOT_APPLICABLE
-                res["notes"].append("precondition %d is FALSE" % i)
+                res["notes"].append("conjunctive preconditions are FALSE")
                 return res
             if value == UNKNOWN:
-                res["notes"] += ["precondition %d is UNKNOWN" % i] + notes
+                res["notes"] += ["conjunctive preconditions are UNKNOWN"] + notes
                 return res
         for i, cond in enumerate(rule["required_events"]):
             value, _, notes = evaluate_condition(cond, ctx)
@@ -126,7 +127,7 @@ def evaluate(trace, rules, evidence_type="synthetic", ruleset=None):
     for rule in rules:
         problems = check_rule(rule)   # defence in depth: loader already filters
         if problems:
-            errors.append("rule %s refused: %s" % (rule.get("rule_id"), "; ".join(problems)))
+            errors.append("rule %s refused: %s" % ((rule.get("rule_id") if isinstance(rule, dict) else None), "; ".join(problems)))
         else:
             usable.append(rule)
     usable.sort(key=lambda r: r["rule_id"])

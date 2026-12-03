@@ -29,7 +29,8 @@ _CONDITION_KINDS = {
     "received": {"packet", "at"},
     "received_field": {"packet", "field", "op", "value", "at"},
     "no_response": {"at"},
-    "order": {"sequence", "at"},
+    "order": {"sequence", "at", "mode"},
+    "configured_pairing": {"value"},
     "count": {"received", "at", "op", "value"},
 }
 
@@ -111,7 +112,12 @@ def validate_condition(cond, path="condition"):
             if not _is_str(body.get(k)):
                 errors.append("%s.%s must be a non-empty string" % (sub, k))
         _check_op_value(body, sub, errors, required=True)
+    elif kind == "configured_pairing":
+        if body.get("value") not in ("legency", "sc", "sc_passkey"):
+            errors.append("%s.value must be a known configured pairing type" % sub)
     elif kind == "order":
+        if body.get("mode", "first_observed") not in ("first_observed", "exists"):
+            errors.append("%s.mode must be first_observed or exists" % sub)
         seq = body.get("sequence")
         if not (isinstance(seq, list) and len(seq) == 2 and all(_is_str(s) for s in seq)):
             errors.append("%s.sequence must be a list of two packet names" % sub)
@@ -213,6 +219,8 @@ def validate_trace(trace):
     src = trace.get("source")
     if not isinstance(src, dict) or not _is_str(src.get("file")):
         errors.append("source.file must be a non-empty string")
+    if "metadata" in trace and not isinstance(trace["metadata"], dict):
+        errors.append("metadata must be an object")
     steps = trace.get("steps")
     if not isinstance(steps, list):
         errors.append("steps must be a list")

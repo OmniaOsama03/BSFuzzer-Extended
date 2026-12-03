@@ -128,6 +128,11 @@ def evaluate_condition(cond, ctx):
         flipped = {TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[value]
         return flipped, evidence, notes
 
+    if kind == "configured_pairing":
+        actual = ctx.trace.get("metadata", {}).get("pairing_type")
+        if actual not in ("legency", "sc", "sc_passkey"):
+            return UNKNOWN, [], ["configured pairing method unavailable"]
+        return (TRUE if actual == body["value"] else FALSE), [], []
     if kind == "mutation":
         return _eval_mutation(body, ctx)
     if kind == "received":
@@ -195,28 +200,27 @@ def _eval_received_field(body, ctx):
     steps = ctx.select(body.get("at"))
     if steps is None:
         return UNKNOWN, [], ["step selection unavailable"]
-    saw_packet = False
-    saw_value = False
+    missing_value = False
     for step in steps:
         details = step.get("received_details")
         for i, name in enumerate(step["received"]):
             if norm_packet(name) != pkt:
                 continue
-            saw_packet = True
             detail = details[i] if isinstance(details, list) and i < len(details) else None
             if not isinstance(detail, dict) or norm_packet(detail.get("packet", "")) != pkt:
+                missing_value = True
                 continue
             fields = detail.get("fields", {})
             if not isinstance(fields, dict) or body["field"] not in fields:
+                missing_value = True
                 continue
-            saw_value = True
             value = fields[body["field"]]
             if compare(value, body["op"], body["value"]):
                 evidence = ctx.step_evidence(step, "received_field:%s.%s" % (pkt, body["field"]))
                 evidence["observed_value"] = value
                 evidence["details_source"] = detail.get("source")
                 return TRUE, [evidence], []
-    if _all_complete(steps) and (not saw_packet or saw_value):
+    if _all_complete(steps) and not missing_value:
         # Only a complete observation window can exclude a future match.
         # If the packet was seen but the requested field was never recorded,
         # even a complete window cannot resolve the value.
@@ -247,6 +251,19 @@ def _eval_order(body, ctx):
     for s in steps:
         for pos, name in enumerate(s["received"]):
             events.append((s["index"], pos, norm_packet(name), s))
+    # Legacy default compares first recorded occurrences. The explicit
+    # existential mode checks distinct observed events, not round pairing.
+    if body.get("mode", "first_observed") == "exists":
+        earlier = None
+        for event in events:
+            if event[2] == second and earlier is not None:
+                return TRUE, [ctx.step_evidence(earlier[3], "order:" + first),
+                              ctx.step_evidence(event[3], "order:" + second)], []
+            if event[2] == first and earlier is None:
+                earlier = event
+        if _all_complete(steps):
+            return FALSE, [], []
+        return UNKNOWN, [], ["no ordered pair established in incomplete observation"]
     i1 = next((k for k, e in enumerate(events) if e[2] == first), None)
     i2 = next((k for k, e in enumerate(events) if e[2] == second), None)
     if i1 is not None and i2 is not None:
