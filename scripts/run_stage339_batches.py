@@ -174,6 +174,8 @@ def main(argv=None):
     p.add_argument('--max-runtime-seconds',required=True,type=int)
     p.add_argument('--ack-owned-device',action='store_true')
     p.add_argument('--ack-unattended',action='store_true')
+    p.add_argument('--preflight-report',type=Path,
+                   help='Exact Stage3.3.12 receipt; skip only redundant OUTER preflight after hash verification')
     p.add_argument('--require-device-identity',action='store_true',
                    help='Explicit strict mode: stop if any case lacks same-run ESP32 identity correlation')
     args=p.parse_args(argv)
@@ -182,9 +184,10 @@ def main(argv=None):
         if type(args.max_runtime_seconds) is not int or not 1<=args.max_runtime_seconds<=18_000:
             raise Stage339BatchError('Explicit runtime must be 1..18000 seconds')
         if args.evidence_mode=='serial_file':
-            if args.device_events_file is None:
-                raise Stage339BatchError('Append-only shared device log required')
-            beginning(args.device_events_file)
+            if args.mode=='live':
+                if args.device_events_file is None:
+                    raise Stage339BatchError('Append-only shared device log required')
+                beginning(args.device_events_file)
         elif args.device_events_file is not None:
             raise Stage339BatchError('Unused device log path supplied')
         if args.require_device_identity and args.evidence_mode!='serial_file':
@@ -201,28 +204,41 @@ def main(argv=None):
     except (OSError,ValueError,TypeError,KeyError) as exc:
         print('GATE: STOP BEFORE BLE: '+str(exc),file=sys.stderr)
         return 2
+    preflight_receipt=None
+    if args.preflight_report is not None:
+        try:
+            from scripts.stage3312_preflight import validate_receipt
+            preflight_receipt=validate_receipt(args.schedule_dir,args.preflight_report)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            print('GATE: STOP / STALE OR INCOMPLETE FULL PREFLIGHT RECEIPT: '+str(exc),file=sys.stderr)
+            return 2
     print('STAGE339 UNATTENDED DEVELOPMENT BATCH DRIVER')
     print('SCHEDULE_SEED=',summary['seed'],'CASE_BUDGET=',summary['case_budget'],
           'BATCHES=',len(batches),'EVIDENCE_MODE=',args.evidence_mode,flush=True)
     command_base=[sys.executable,str(ROOT/'srcs/ble_fuzzing.py'),
                   '--passkey-integrated']
-    # Preflight ALL scheduled batches before the first transmit. Never quietly
-    # exclude a failed batch or refill the budget with another mutation.
-    for batch in batches:
-        plan_cmd=command_base+['--plan','--manifest',str(batch),'--plan-dir',str(plan),
-            '--max-cases',str(len(json.loads(batch.read_text())['cases']))]
-        try:
-            result=subprocess.run(plan_cmd,cwd=ROOT,env=os.environ.copy(),
-                                  capture_output=True,text=True,check=False,timeout=240)
-        except subprocess.TimeoutExpired:
-            print('GATE: STOP / OFFLINE PREFLIGHT TIMEOUT: '+batch.name,file=sys.stderr)
-            return 2
-        if result.returncode!=0 or 'GATE: READY OFFLINE' not in result.stdout:
-            print('GATE: STOP / OFFLINE BATCH PREFLIGHT FAILED: '+batch.name,file=sys.stderr)
-            print(result.stdout[-1000:],file=sys.stderr)
-            print(result.stderr[-500:],file=sys.stderr)
-            return 2
-    print('GATE: ALL '+str(len(batches))+' BATCHES PREFLIGHTED; NO BLE',flush=True)
+    # An exact complete Stage3312 receipt avoids repeating the OUTER 38-batch
+    # subprocess preflight. Each child still checks its cases on the real path.
+    # Without a receipt, retain the original ALL-batch live preflight behavior.
+    if preflight_receipt is not None:
+        print('GATE: COMPLETE OFFLINE EXECUTOR PREFLIGHT RECEIPT HASH VERIFIED; '
+              'NO BLE; ALL '+str(len(batches))+' BATCHES VERIFIED',flush=True)
+    else:
+        for batch in batches:
+            plan_cmd=command_base+['--plan','--manifest',str(batch),'--plan-dir',str(plan),
+                '--max-cases',str(len(json.loads(batch.read_text())['cases']))]
+            try:
+                result=subprocess.run(plan_cmd,cwd=ROOT,env=os.environ.copy(),
+                                      capture_output=True,text=True,check=False,timeout=240)
+            except subprocess.TimeoutExpired:
+                print('GATE: STOP / OFFLINE PREFLIGHT TIMEOUT: '+batch.name,file=sys.stderr)
+                return 2
+            if result.returncode!=0 or 'GATE: READY OFFLINE' not in result.stdout:
+                print('GATE: STOP / OFFLINE BATCH PREFLIGHT FAILED: '+batch.name,file=sys.stderr)
+                print(result.stdout[-1000:],file=sys.stderr)
+                print(result.stderr[-500:],file=sys.stderr)
+                return 2
+        print('GATE: ALL '+str(len(batches))+' BATCHES PREFLIGHTED; NO BLE',flush=True)
     if args.mode=='plan':return 0
     started=time.monotonic()
     os.umask(0o077)
@@ -237,14 +253,34 @@ def main(argv=None):
          'final_equal_budget_comparison_verified':False,
          'require_device_identity':args.require_device_identity,
          'runtime_policy':'absolute_monotonic_deadline_including_running_child_no_hidden_retries',
-         'time_limit_start':'after_all_offline_preflights'}
+         'time_limit_start':'after_all_offline_preflights',
+         'preflight_source':'verified_stage3312_full_receipt' if preflight_receipt else 'fresh_outer_batch_preflight',
+         'preflight_receipt_sha256':preflight_receipt['receipt_sha256'] if preflight_receipt else None,
+         'schedule_sha256':digest(Path(args.schedule_dir)/'schedule.json'),
+         'plan_summary_sha256':digest(plan/'summary.json'),
+         'experiment_scope':'ESP32_sc_passkey_development_only',
+         'mutation_selection_policy':'exact_original_seed_values; five_declared_scheduler_seeds; no_replacement',
+         'unsupported_original_state_sequences':260,
+         'authenticated_original_state_replay_authorized':0,
+         'pairing_reference_model':summary['reference_model'],
+         'source_fingerprint':preflight_receipt['frozen_inputs']['source_fingerprint'] if preflight_receipt else None,
+         'dongle_port':os.environ.get('BSFUZZ_PORT'),
+         'target_name':os.environ.get('BSFUZZ_TARGET_NAME'),
+         'device_events_file':str(args.device_events_file.resolve()) if args.device_events_file else None}
     def save():
         run['elapsed_seconds']=round(time.monotonic()-started,3)
         run['recorded_utc']=datetime.now(timezone.utc).isoformat()
         run['verified_completed_cases']=sum(r.get('host_pass_cases',0) for r in run['runs'] if r.get('completed'))
         run['device_identity_correlated_cases']=sum(r.get('device_identity_correlated_cases',0) for r in run['runs'] if r.get('completed'))
         run['identity_unverified_cases']=sum(r.get('identity_unverified_cases',0) for r in run['runs'] if r.get('completed'))
-        (output/'batch_summary.json').write_text(json.dumps(run,indent=2)+'\n')
+        # Atomic summary replacement: an interruption never turns partially
+        # written JSON into an apparently valid completed run.
+        target=output/'batch_summary.json'
+        temporary=output/'batch_summary.json.tmp'
+        with temporary.open('w') as f:
+            json.dump(run,f,indent=2)
+            f.write('\n');f.flush();os.fsync(f.fileno())
+        temporary.replace(target)
     save();print('RUN_DIR='+str(output),flush=True)
     for index,batch in enumerate(batches,1):
         elapsed=time.monotonic()-started
@@ -278,7 +314,8 @@ def main(argv=None):
             run['status']='stopped_on_batch_execution_error';save()
             print('GATE: STOP; batch execution/capture error; BATCH_SUMMARY='+str(output/'batch_summary.json'))
             return 2
-        row={'batch':index,'manifest':str(batch),**result,'completed':False}
+        row={'batch':index,'manifest':str(batch),**result,'completed':False,
+             'child_stdout_sha256':digest(child_log) if child_log.is_file() else None}
         run['runs'].append(row)
         if result['timed_out']:
             run['status']='time_budget_reached_during_batch';save()
