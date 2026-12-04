@@ -122,6 +122,14 @@ def evaluate(trace, rules, evidence_type="synthetic", ruleset=None):
         return error_report(_test_id(trace), ["invalid trace: " + e for e in trace_errors],
                             evidence_type, ruleset)
 
+    # Campaign projections contain partial host observations. Do not silently
+    # apply legacy verdict rules to them before the evidence/rule contract is
+    # reviewed. Individual predicates remain available for offline diagnostics.
+    if trace.get("source", {}).get("kind") == "campaign_probe":
+        return error_report(_test_id(trace),
+                            ["campaign projection is development-only; rule evidence contract not approved"],
+                            evidence_type, ruleset)
+
     errors = []
     usable = []
     for rule in rules:

@@ -264,8 +264,14 @@ def validate_trace(trace):
                         for k, v in fields.items()
                     ):
                         errors.append("%s.fields must map names to integers" % dp)
-                    if detail.get("source") != "fuzz_result":
-                        errors.append("%s.source must be fuzz_result" % dp)
+                    source = detail.get("source")
+                    if source == "campaign_protocol_event":
+                        if not isinstance(src, dict) or src.get("kind") != "campaign_probe":
+                            errors.append("%s campaign detail requires campaign_probe source" % dp)
+                        if type(detail.get("frame_position")) is not int or detail["frame_position"] < 0 or detail.get("direction") != "host_rx":
+                            errors.append("%s invalid campaign frame provenance" % dp)
+                    elif source != "fuzz_result":
+                        errors.append("%s.source must be fuzz_result or campaign_protocol_event" % dp)
     mut = trace.get("mutation")
     if mut is not None:
         if not isinstance(mut, dict):
