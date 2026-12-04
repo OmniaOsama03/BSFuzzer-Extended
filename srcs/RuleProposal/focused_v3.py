@@ -87,6 +87,7 @@ def prepare(ident, reference, focus):
             'exceptions. An invalid tester input is not itself a DUT violation. Missing '
             'observations are not confirmed absence. Do not require success after a permitted '
             'abort. Quote an exact substring of the focused passage, not the annotation. '
+            'Use an empty JSON array [] for permitted_alternatives when no alternatives are identified; never an empty string. This does not prove the absence of alternatives. '
             'Use the diagram annotation for arrow direction, order and repetition when present; '
             'it is an AI-assisted transcription, not a verbatim quote. If the requirement '
             'cannot be interpreted faithfully, return {"no_rule":"reason"}. For structured_facts, '
@@ -198,6 +199,12 @@ def attempt(job, model, llm, out):
         semantic = call(job['semantic_messages'], 'semantic_raw')
         if abstains(semantic):
             return dict(result, outcome='no_rule', reason=semantic['no_rule'], gate='semantic_abstention')
+        # Preserve raw generation in semantic_raw. Normalize only the exact
+        # observed formatting defect from the third pilot; never coerce nonempty
+        # strings or treat an empty array as proof that no exceptions exist.
+        if isinstance(semantic, dict) and semantic.get('permitted_alternatives') == '':
+            semantic = dict(semantic, permitted_alternatives=[])
+            result['format_normalization'] = 'permitted_alternatives: empty string to empty array; alternatives still require review'
         errors = semantic_errors(semantic, job)
         if errors:
             return dict(result, outcome='rejected', errors=errors, gate='semantic_checks')

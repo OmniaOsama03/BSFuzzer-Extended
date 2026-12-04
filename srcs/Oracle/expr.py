@@ -344,4 +344,12 @@ def _eval_observed_received_field(body, ctx):
     evidence.update({"received_position": pos, "packet": detail["packet"],
                      "field": body["field"], "observed_value": value,
                      "details_source": detail["source"]})
+    if "mask" in body:
+        # A mask is explicitly an octet bit-field operation. Never mask a corrupt
+        # or out-of-width recorded value into a seemingly valid one.
+        if type(value) is not int or not 0 <= value <= 255:
+            return UNKNOWN, [], ["masked comparison requires a recorded octet"]
+        evidence["mask"] = body["mask"]
+        value = value & body["mask"]
+        evidence["masked_value"] = value
     return (TRUE if compare(value, body["op"], body["value"]) else FALSE), [evidence], []

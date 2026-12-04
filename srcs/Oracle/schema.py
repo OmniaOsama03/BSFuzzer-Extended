@@ -30,7 +30,7 @@ _CONDITION_KINDS = {
     "mutation": {"kind", "packet", "layer", "field", "op", "value"},
     "received": {"packet", "at"},
     "received_field": {"packet", "field", "op", "value", "at"},
-    "observed_received_field": {"packet", "field", "op", "value", "at", "position"},
+    "observed_received_field": {"packet", "field", "op", "value", "at", "position", "mask"},
     "no_response": {"at"},
     "order": {"sequence", "at", "mode"},
     "configured_pairing": {"value"},
@@ -119,6 +119,8 @@ def validate_condition(cond, path="condition"):
                 errors.append("%s.%s must be a non-empty string" % (sub, k))
         _check_op_value(body, sub, errors, required=True)
         if kind == "observed_received_field":
+            if "mask" in body and (type(body["mask"]) is not int or not 1 <= body["mask"] <= 255):
+                errors.append("%s.mask must be a nonzero integer octet mask" % sub)
             position = body.get("position")
             at = body.get("at")
             if position == "unique_matching":

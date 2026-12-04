@@ -1,0 +1,2671 @@
+{
+  "catalogue_format": "stage42-round1-1.0",
+  "generation": {
+    "generated_by": "ChatGPT GPT-6.2",
+    "date": "2026-12-04",
+    "method": "interactive AI-assisted source-grounded construction; no new paid generation calls",
+    "source_pilot_artifacts": [
+      {
+        "filename": "Stage42_Pilot_Results.zip",
+        "sha256": "988ee3d44b4be35cf3c7d21d2a2e29ffdde3f8cbae1a0377691f3fa236aa7f6b"
+      },
+      {
+        "filename": "Stage42b_Pilot_Results.zip",
+        "sha256": "0a28eda2fd8e0522c8397d7bd7967b3c3e778485a53fe5846b2a42cafca85491"
+      },
+      {
+        "filename": "Stage42c_Pilot_Results.zip",
+        "sha256": "a7c2091eef1b2402d2bc0b53ee1946c45806f03f3505ae4238962406b2ffcf8b"
+      }
+    ],
+    "limitations": [
+      "Historical Core 5.0 snapshot; applicable errata and target support remain to be independently verified.",
+      "Round 1 source-anchor checks and visual inspections do not establish independent semantic approval.",
+      "The rule catalogue contains semantic requirements and scoped executable drafts, not a frozen final ruleset.",
+      "None of the candidate rules is approved or authorized for final campaign grading."
+    ]
+  },
+  "scope": "Owned ESP32 LE Secure Connections responder, Just Works and Passkey Entry; conditional negotiation/failure and directly relevant LL encryption behavior. No unrelated ATT/GATT or third-party targets.",
+  "source_files": [
+    {
+      "path": "data/V5.0/SMP.txt",
+      "hash_mode": "utf8_normalized_newlines",
+      "sha256": "84428c607346d8fabf275716781e4fc3a7b5ca5d29392362dd373e7ee9d795e0"
+    },
+    {
+      "path": "data/V5.0/LL.txt",
+      "hash_mode": "utf8_normalized_newlines",
+      "sha256": "0471e052f529bce8c0eb4dac37aee33df13b3efa9f6cdd215b1bb0e02ca1aa80"
+    },
+    {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "hash_mode": "raw_bytes",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8"
+    },
+    {
+      "path": "data/Core_v5.0_LL.pdf",
+      "hash_mode": "raw_bytes",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-R1-001",
+      "rule_id": "RULE-R1-001",
+      "title": "Responder maximum key size",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "The maximum key size shall be in the range 7 to 16 octets."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "LE DUT Pairing Response is observed.",
+      "trigger": "The DUT advertises its maximum encryption key size.",
+      "required_behavior": "Advertise a value from 7 through 16 inclusive.",
+      "violation": "Observed value outside the defined range.",
+      "required_evidence": "One attributable response and decoded maximum key size.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "P01",
+      "execution_status": "observed_field_draft",
+      "overlap_group": null,
+      "blocked_reason": null,
+      "prior_pilot_target": "P01"
+    },
+    {
+      "requirement_id": "REQ-R1-002",
+      "rule_id": null,
+      "title": "Insufficient negotiated key size",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.4",
+        "page": 2311,
+        "source": "data/V5.0/SMP.txt:L1029-L1052",
+        "text": "Both the initiating and responding devices shall check that the resultant encryption key size is not smaller than the minimum key size parameter for that device and if it is, the device shall send the Pairing Failed command with error code \"Encryption Key Size\"."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 23,
+        "printed_page": 2311,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+      "applicability": "LE pairing with known DUT minimum and both advertised maximum sizes.",
+      "trigger": "Negotiated size is below the DUT minimum.",
+      "required_behavior": "Reject pairing with Pairing Failed reason Encryption Key Size (0x06, Table 3.7).",
+      "violation": "A contradictory acceptance or incorrect mandatory rejection is established in the same procedure, accounting for other failure causes.",
+      "required_evidence": "Both actual maximum sizes, DUT minimum, received failure reason, transaction linkage and outcome.",
+      "permitted_alternatives_or_exceptions": [
+        "Other independently established failure causes must be reviewed before grading the required reason."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Both actual maximum sizes, DUT minimum, received failure reason, transaction linkage and outcome.",
+      "prior_pilot_target": "P02"
+    },
+    {
+      "requirement_id": "REQ-R1-003",
+      "rule_id": null,
+      "title": "Secure Connections selection",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "If both devices support LE Secure Connections pairing, then LE Secure Connections pairing shall be used, otherwise LE Legacy pairing shall be used."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "Both peers support SC and LE pairing proceeds.",
+      "trigger": "Pairing method is selected.",
+      "required_behavior": "Select LE Secure Connections, not Legacy.",
+      "violation": "Verified Legacy selection despite mutual SC support.",
+      "required_evidence": "Both support indications, actual selected method and same session.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Both support indications, actual selected method and same session.",
+      "prior_pilot_target": "P03"
+    },
+    {
+      "requirement_id": "REQ-R1-004",
+      "rule_id": "RULE-R1-004",
+      "title": "Responder public key exchange order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.1",
+        "page": 2318,
+        "source": "data/V5.0/SMP.txt:L1493-L1532",
+        "text": "Pairing is initiated by the initiating device sending its public key to the receiving device (phase 1a). The responding device replies with its own public key (phase 1b)"
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 30,
+        "printed_page": 2318,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "2ba7b785987ffd4df4a129061502dbe1b85a54e7c3ba861c3cedee82f075b548",
+      "applicability": "SC pairing, DUT responder.",
+      "trigger": "DUT public key is observed.",
+      "required_behavior": "Its logical public key transmission follows the initiator public key exchange event in the same session.",
+      "violation": "DUT public key occurs before the initiator public key in complete logical history.",
+      "required_evidence": "Verified role, SC method, bidirectional distinct public key events, session and completeness when excluding a predecessor.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "P04",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null,
+      "prior_pilot_target": "P04"
+    },
+    {
+      "requirement_id": "REQ-R1-005",
+      "rule_id": "RULE-R1-005",
+      "title": "Passkey responder Confirm order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 33,
+        "printed_page": 2321,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry, DUT responder, selected logical round.",
+      "trigger": "DUT Confirm is observed in that round.",
+      "required_behavior": "Responder Confirm follows initiator Confirm (Figure 2.4 steps 5 and 6).",
+      "violation": "DUT Confirm precedes or lacks its initiator predecessor in complete logical history.",
+      "required_evidence": "Verified method, role, round, direction, distinct Confirm events, complete history for negative conclusions; Figure 2.4.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "P05",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null,
+      "prior_pilot_target": "P05"
+    },
+    {
+      "requirement_id": "REQ-R1-006",
+      "rule_id": "RULE-R1-006",
+      "title": "Passkey responder Random order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 33,
+        "printed_page": 2321,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry, DUT responder, selected logical round.",
+      "trigger": "DUT Random is observed in that round.",
+      "required_behavior": "Responder Random follows responder Confirm and initiator Random in that round (steps 6 through 8); separate check of Confirm validity is R008.",
+      "violation": "Either required predecessor is demonstrably absent or later in complete logical history.",
+      "required_evidence": "Distinct, directed logical events, session and round, method, complete history when excluding a predecessor; Figure 2.4.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "P06",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null,
+      "prior_pilot_target": "P06"
+    },
+    {
+      "requirement_id": "REQ-R1-007",
+      "rule_id": "RULE-R1-007",
+      "title": "Twenty rounds before Stage 2",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "Steps 3 through 8 are repeated k times for a k-bit Passkey — e.g., k=20 for a 6-digit Passkey (999999=0xF423F)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 33,
+        "printed_page": 2321,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry with six-digit passkey and verified 20-bit procedure.",
+      "trigger": "DUT advances into Authentication Stage 2.",
+      "required_behavior": "Complete 20 distinct authentication rounds before progression.",
+      "violation": "Verified progression with fewer than 20 completed rounds in complete history; permitted early abort is not a violation.",
+      "required_evidence": "Passkey length, actual method, verified round completion checkpoints, progression event, complete history for negative verdict.",
+      "permitted_alternatives_or_exceptions": [
+        "Permitted early abort; no Stage 2 progression means this scoped progression rule cannot establish a violation."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "P07",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null,
+      "prior_pilot_target": "P07"
+    },
+    {
+      "requirement_id": "REQ-R1-008",
+      "rule_id": null,
+      "title": "Abort after responder Confirm mismatch",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "or else the first party will then abort the protocol, after which no more bits of the Passkey are revealed."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 34,
+        "printed_page": 2322,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry, DUT responder, Figure 2.4 step 7a.",
+      "trigger": "Independent verification establishes mismatch of received initiator commitment in the relevant round.",
+      "required_behavior": "Abort; no further authentication progression in that attempt.",
+      "violation": "Verified continuation despite the established mismatch.",
+      "required_evidence": "Cryptographically established mismatch, round and session, DUT abort or contradictory continuation; Figure 2.4.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Cryptographically established mismatch, round and session, DUT abort or contradictory continuation; Figure 2.4.",
+      "prior_pilot_target": "P08"
+    },
+    {
+      "requirement_id": "REQ-R1-009",
+      "rule_id": null,
+      "title": "Restart phase following pairing failure",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.5",
+        "page": 2346,
+        "source": "data/V5.0/SMP.txt:L2830-L2935",
+        "text": "Any subsequent pairing procedure shall restart from the Pairing Feature Exchange phase."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 58,
+        "printed_page": 2346,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+      "applicability": "An earlier pairing procedure has stopped and a later procedure actually starts.",
+      "trigger": "DUT participates in the later pairing attempt.",
+      "required_behavior": "Restart at Pairing Feature Exchange.",
+      "violation": "Verified later attempt bypasses feature exchange; no new attempt is required.",
+      "required_evidence": "Failure, separate session boundaries, subsequent attempt and complete prefix.",
+      "permitted_alternatives_or_exceptions": [
+        "A subsequent pairing procedure is optional."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Failure, separate session boundaries, subsequent attempt and complete prefix.",
+      "prior_pilot_target": "P09"
+    },
+    {
+      "requirement_id": "REQ-R1-010",
+      "rule_id": null,
+      "title": "Initial encryption start without LTK",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "If the Host does not provide a Long Term Key, either because the event to the Host was masked out or if the Host indicates that a key is not available, the slave shall either send an LL_REJECT_IND with the ErrorCode set to PIN or key Missing (0x06) or an LL_REJECT_EXT_IND PDU with the RejectOpcode set to \"LL_ENC_REQ\" and the ErrorCode set to PIN or key Missing (0x06)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 133,
+        "printed_page": 2665,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave, initial encryption start, encryption supported, not after encryption pause.",
+      "trigger": "Host does not provide an LTK.",
+      "required_behavior": "Send either specified reject form with PIN or Key Missing; preserve the reject opcode for extended form.",
+      "violation": "Established contradictory progression or incorrect mandatory rejection in the applicable procedure.",
+      "required_evidence": "Host key availability, procedure history, received LL reject fields and outcome.",
+      "permitted_alternatives_or_exceptions": [
+        "LL_REJECT_IND with PIN or Key Missing.",
+        "LL_REJECT_EXT_IND identifying LL_ENC_REQ with PIN or Key Missing.",
+        "After Pause Encryption Procedure, the separate termination requirement R065 applies instead."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "LL-key-missing-conditional-branches",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Host key availability, procedure history, received LL reject fields and outcome.",
+      "prior_pilot_target": "P10"
+    },
+    {
+      "requirement_id": "REQ-R1-011",
+      "rule_id": "RULE-R1-011",
+      "title": "Responder IO capability encoding",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "Table 3.4 defines the values which are used when exchanging IO capabilities (see Section 2.3.2)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 54,
+        "printed_page": 2342,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Table 3.4",
+          "printed_pages": [
+            2340
+          ],
+          "pdf_pages_1_based": [
+            52
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "Observed LE DUT Pairing Response using Core 5.0; not BR/EDR.",
+      "trigger": "DUT advertises IO capability.",
+      "required_behavior": "Use a defined Table 3.4 value 0 through 4; this checks encoding only.",
+      "violation": "Observed reserved value 5 through 255.",
+      "required_evidence": "Attributable response, decoded IO capability, LE transport; Table 3.4 on p2340.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "io_enum",
+      "execution_status": "observed_field_draft",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-012",
+      "rule_id": "RULE-R1-012",
+      "title": "Responder OOB data flag encoding",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "Table 3.5 defines the values which are used when indicating whether OOB authentication data is available (see Section 2.3.3)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 54,
+        "printed_page": 2342,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Table 3.5",
+          "printed_pages": [
+            2340
+          ],
+          "pdf_pages_1_based": [
+            52
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "Observed LE DUT Pairing Response using Core 5.0; not BR/EDR.",
+      "trigger": "DUT advertises OOB data flag.",
+      "required_behavior": "Use a defined Table 3.5 encoding 0 or 1; not a claim about actual OOB availability.",
+      "violation": "Observed reserved value 2 through 255.",
+      "required_evidence": "Attributable response, decoded OOB flag, LE transport; Table 3.5 on p2340.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "oob_enum",
+      "execution_status": "observed_field_draft",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-013",
+      "rule_id": "RULE-R1-013",
+      "title": "Pairing Failed defined reason encoding",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.5",
+        "page": 2346,
+        "source": "data/V5.0/SMP.txt:L2830-L2935",
+        "text": "The Reason field indicates why the pairing failed. The reason codes are defined in Table 3.7."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 58,
+        "printed_page": 2346,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Table 3.7",
+          "printed_pages": [
+            2346,
+            2347
+          ],
+          "pdf_pages_1_based": [
+            58,
+            59
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+      "applicability": "Observed LE DUT Pairing Failed under Core 5.0.",
+      "trigger": "DUT transmits a failure reason.",
+      "required_behavior": "Use a defined Table 3.7 code 0x01 through 0x0E; this does not certify reason applicability.",
+      "violation": "Observed reserved code 0 or 0x0F through 0xFF.",
+      "required_evidence": "Attributable failure packet and decoded reason; Table 3.7 pp2346–2347.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "reason_enum",
+      "execution_status": "observed_field_draft",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-014",
+      "rule_id": "RULE-R1-014",
+      "title": "Responder bonding flag encoding",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "The Bonding_Flags field is a 2-bit field that indicates the type of bonding being requested by the responding device as defined in Table 3.6."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 3.3 and Table 3.6",
+          "printed_pages": [
+            2341
+          ],
+          "pdf_pages_1_based": [
+            53
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "LE DUT Pairing Response.",
+      "trigger": "DUT advertises bonding flags.",
+      "required_behavior": "Use a defined Table 3.6 value 00 or 01.",
+      "violation": "Observed reserved bonding flag encoding 10 or 11.",
+      "required_evidence": "Decoded AuthReq low two bits, Table 3.6, LE response attribution.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "bond_enum",
+      "execution_status": "observed_field_draft",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-015",
+      "rule_id": null,
+      "title": "Responder MITM bit reflects request",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "The MITM field is a 1-bit flag that is set to one if the device is requesting MITM protection, otherwise it shall be set to 0."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "LE DUT Pairing Response with independent knowledge of requested security policy.",
+      "trigger": "DUT advertises AuthReq.",
+      "required_behavior": "MITM bit matches whether DUT requests MITM protection.",
+      "violation": "Bit contradicts independently established request.",
+      "required_evidence": "Actual policy/request and decoded MITM bit; do not use configured pairing as substitute.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual policy/request and decoded MITM bit; do not use configured pairing as substitute."
+    },
+    {
+      "requirement_id": "REQ-R1-016",
+      "rule_id": null,
+      "title": "Responder SC support flag",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "If LE Secure Connections pairing is supported by the device, then the SC field shall be set to 1, otherwise it shall be set to 0."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "LE DUT Pairing Response; independently established SC support.",
+      "trigger": "DUT advertises SC bit.",
+      "required_behavior": "Set SC bit according to device support.",
+      "violation": "Bit contradicts independently established support.",
+      "required_evidence": "Device support evidence, decoded response SC bit.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Device support evidence, decoded response SC bit."
+    },
+    {
+      "requirement_id": "REQ-R1-017",
+      "rule_id": null,
+      "title": "OOB flag reflects available peer authentication data",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.3",
+        "page": 2311,
+        "source": "data/V5.0/SMP.txt:L1016-L1028",
+        "text": "The OOB data flag shall be set if a device has the peer device's out of band authentication data."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 23,
+        "printed_page": 2311,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "841c3c202142214a3465ff20dc67ac59928176f5ce1de5a3ff49f2080423430c",
+      "applicability": "LE DUT with peer OOB data independently known available.",
+      "trigger": "DUT advertises OOB flag.",
+      "required_behavior": "Set OOB flag to indicate available peer authentication data.",
+      "violation": "Observed flag unset despite established availability.",
+      "required_evidence": "OOB data availability and response field.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: OOB data availability and response field."
+    },
+    {
+      "requirement_id": "REQ-R1-018",
+      "rule_id": null,
+      "title": "Negotiated encryption key size equals smaller maximum",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.4",
+        "page": 2311,
+        "source": "data/V5.0/SMP.txt:L1029-L1052",
+        "text": "The smaller value of the initiating and responding devices maximum encryption key length parameters shall be used as the encryption key size."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 23,
+        "printed_page": 2311,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+      "applicability": "Applicable LE pairing with valid exchanged maxima and successful key negotiation.",
+      "trigger": "Key size is selected.",
+      "required_behavior": "Use the smaller advertised maximum.",
+      "violation": "Independently verified selected size differs from minimum of maxima.",
+      "required_evidence": "Both maxima and actual negotiated size.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Both maxima and actual negotiated size."
+    },
+    {
+      "requirement_id": "REQ-R1-019",
+      "rule_id": null,
+      "title": "Reduce generated key to agreed length",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.4",
+        "page": 2311,
+        "source": "data/V5.0/SMP.txt:L1029-L1052",
+        "text": "If a key has an encryption key size that is less than 16 octets (128 bits), it shall be created by masking the appropriate MSBs of the generated key to provide a resulting key that has the agreed encryption key size."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 23,
+        "printed_page": 2311,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+      "applicability": "Applicable generated key with negotiated size below 16, after any specified BR/EDR derivation (outside current LE scope).",
+      "trigger": "Key is prepared for storage, distribution or use.",
+      "required_behavior": "Mask the appropriate most significant bits to meet agreed size.",
+      "violation": "Established nonzero bits beyond agreed size in the key at point of use/storage/distribution.",
+      "required_evidence": "Negotiated size and trustworthy non-secret diagnostic confirmation of masking; no need to collect key material in results.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated size and trustworthy non-secret diagnostic confirmation of masking; no need to collect key material in results."
+    },
+    {
+      "requirement_id": "REQ-R1-020",
+      "rule_id": null,
+      "title": "Invalid SMP parameters handling",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3",
+        "page": 2308,
+        "source": "data/V5.0/SMP.txt:L885-L917",
+        "text": "If the device receives a command with invalid parameters, it shall respond with Pairing Failed command with the error code \"Invalid Parameters.\""
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 20,
+        "printed_page": 2308,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "7c6661b7448af473f8439adb61efb2940e8449f0f7faf3a27c51ad91be87aabe",
+      "applicability": "SMP command in applicable procedure; invalid parameters independently established; distinguish reserved opcode handling in 3.3 and other specific rules.",
+      "trigger": "DUT receives command with invalid parameters.",
+      "required_behavior": "Send Pairing Failed Invalid Parameters (0x0A, Table 3.7) as applicable.",
+      "violation": "Contradictory acceptance or established incorrect mandatory response; do not infer receipt from host TX.",
+      "required_evidence": "Verified command receipt, invalidity, applicable clause, response and reason.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified command receipt, invalidity, applicable clause, response and reason."
+    },
+    {
+      "requirement_id": "REQ-R1-021",
+      "rule_id": null,
+      "title": "Responder feature exchange ordering",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "This command is used by the responding device to complete the Pairing Feature Exchange after it has received a Pairing Request command from the initiating device, if the responding device allows pairing."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 54,
+        "printed_page": 2342,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "LE DUT responder.",
+      "trigger": "Observed DUT Pairing Response.",
+      "required_behavior": "Response follows actual receipt of initiator Pairing Request in same attempt.",
+      "violation": "Response demonstrably precedes request or occurs without it in complete history.",
+      "required_evidence": "Directed request/response logical events and session boundaries.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Directed request/response logical events and session boundaries."
+    },
+    {
+      "requirement_id": "REQ-R1-022",
+      "rule_id": null,
+      "title": "Just Works selection without MITM or OOB",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.1",
+        "page": 2312,
+        "source": "data/V5.0/SMP.txt:L1072-L1364",
+        "text": "If both devices have not set the MITM option in the Authentication Requirements Flags, then the IO capabilities shall be ignored and the Just Works association model shall be used."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 24,
+        "printed_page": 2312,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "868b012471cd1f90d5b525c887ecbaf66010410d7a8d4b0f20cea64400c02ceb",
+      "applicability": "LE SC pairing, neither MITM bit set and no OOB authentication data on either side; OOB exception preserved.",
+      "trigger": "Association model is selected.",
+      "required_behavior": "Use Just Works irrespective of IO capability.",
+      "violation": "Verified other association model under these conditions.",
+      "required_evidence": "Both MITM and OOB fields and actual selected method.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Both MITM and OOB fields and actual selected method."
+    },
+    {
+      "requirement_id": "REQ-R1-023",
+      "rule_id": null,
+      "title": "Keypress notifications only relevant to Passkey",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.2",
+        "page": 2342,
+        "source": "data/V5.0/SMP.txt:L2644-L2735",
+        "text": "The keypress field is a 1-bit flag that is used only in the Passkey Entry protocol and is ignored in other protocols."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 55,
+        "printed_page": 2343,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+      "applicability": "DUT using Just Works, peer keypress flag known.",
+      "trigger": "Keypress flag is processed.",
+      "required_behavior": "Ignore flag for this association model.",
+      "violation": "Verified inappropriate keypress-driven behavior in non-Passkey procedure.",
+      "required_evidence": "Actual method, flag values and relevant behavior; no inference from mere packet absence.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual method, flag values and relevant behavior; no inference from mere packet absence."
+    },
+    {
+      "requirement_id": "REQ-R1-024",
+      "rule_id": "RULE-R1-024",
+      "title": "Just Works responder Confirm after public keys",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.2",
+        "page": 2319,
+        "source": "data/V5.0/SMP.txt:L1541-L1622",
+        "text": "Following this the responding device then computes a commitment to the two public keys that have been exchanged and its own nonce value (step 3c)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 32,
+        "printed_page": 2320,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.3",
+          "printed_pages": [
+            2319
+          ],
+          "pdf_pages_1_based": [
+            31
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+      "applicability": "SC Just Works, DUT responder, one pairing session.",
+      "trigger": "DUT sends Stage 1 Confirm (Figure 2.3 step 4).",
+      "required_behavior": "Both public keys have been exchanged before the observed responder Confirm.",
+      "violation": "Confirmed responder Confirm without required earlier public key event in complete logical history.",
+      "required_evidence": "Verified roles/method, both directed public key events and responder Confirm, session, complete history for negative verdict.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "jw_confirm",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-025",
+      "rule_id": "RULE-R1-025",
+      "title": "Just Works responder Random order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.2",
+        "page": 2319,
+        "source": "data/V5.0/SMP.txt:L1541-L1622",
+        "text": "The initiating and responding devices then exchange their respective nonce values (steps 5 and 6) and the initiating device confirms the commitment (step 6a)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 32,
+        "printed_page": 2320,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.3",
+          "printed_pages": [
+            2319
+          ],
+          "pdf_pages_1_based": [
+            31
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+      "applicability": "SC Just Works, DUT responder, one pairing session.",
+      "trigger": "DUT sends Stage 1 Random (Figure 2.3 step 6).",
+      "required_behavior": "Responder Confirm and initiator Random precede DUT Random; this checks order only.",
+      "violation": "Any required predecessor is proven absent or later in complete logical history.",
+      "required_evidence": "Directed distinct Confirm and Random events, session, method, role, complete history when excluding predecessor; Figure 2.3.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "jw_random",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-026",
+      "rule_id": null,
+      "title": "Fresh Just Works authentication nonce",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.2",
+        "page": 2319,
+        "source": "data/V5.0/SMP.txt:L1541-L1622",
+        "text": "This value is used to prevent replay attacks and must be freshly generated with each instantiation of the pairing protocol."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 31,
+        "printed_page": 2319,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+      "applicability": "SC Just Works, DUT responder.",
+      "trigger": "New pairing instantiation.",
+      "required_behavior": "Generate a fresh nonce for that instantiation.",
+      "violation": "Independent evidence of reuse rather than fresh generation; repeated observed value alone is not proof of implementation fault.",
+      "required_evidence": "Distinct attempts, nonce generation provenance, received nonce; do not infer freshness from inequality alone.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Distinct attempts, nonce generation provenance, received nonce; do not infer freshness from inequality alone."
+    },
+    {
+      "requirement_id": "REQ-R1-027",
+      "rule_id": null,
+      "title": "No numeric confirmation display in Just Works",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.2",
+        "page": 2319,
+        "source": "data/V5.0/SMP.txt:L1541-L1622",
+        "text": "When Just Works is used, the commitment checks (steps 7a and 7b) are not performed and the user is not shown the 6-digit values."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 32,
+        "printed_page": 2320,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+      "applicability": "Actual SC Just Works.",
+      "trigger": "Association model reaches user interaction portion.",
+      "required_behavior": "Do not perform numeric comparison or show its six-digit confirmation values.",
+      "violation": "Verified numeric comparison stage/display in Just Works.",
+      "required_evidence": "Actual method and device UI or instrumentation; not mere absence of SMP packet.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual method and device UI or instrumentation; not mere absence of SMP packet."
+    },
+    {
+      "requirement_id": "REQ-R1-028",
+      "rule_id": null,
+      "title": "New nonce selection each Passkey round",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 33,
+        "printed_page": 2321,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry, DUT responder.",
+      "trigger": "A new distinct authentication round starts.",
+      "required_behavior": "Select new round nonce; no claim that all values mathematically must differ.",
+      "violation": "Established failure to select a new nonce for that round.",
+      "required_evidence": "Verified distinct rounds and nonce generation diagnostics; Figure 2.4.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified distinct rounds and nonce generation diagnostics; Figure 2.4."
+    },
+    {
+      "requirement_id": "REQ-R1-029",
+      "rule_id": null,
+      "title": "Responder Passkey commitment computation",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "In Steps 3-8, each side commits to each bit of the Passkey, using a long nonce (128 bits)"
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 33,
+        "printed_page": 2321,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.4",
+          "printed_pages": [
+            2321
+          ],
+          "pdf_pages_1_based": [
+            33
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC Passkey Entry, DUT responder, selected round.",
+      "trigger": "DUT supplies responder commitment.",
+      "required_behavior": "Commitment follows Figure 2.4 responder calculation for that round.",
+      "violation": "Independently computed commitment contradicts observed DUT value with established inputs and correct encoding.",
+      "required_evidence": "Round, both public keys, nonce, authorized lab passkey context and independent calculation; do not export secrets.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Round, both public keys, nonce, authorized lab passkey context and independent calculation; do not export secrets."
+    },
+    {
+      "requirement_id": "REQ-R1-030",
+      "rule_id": null,
+      "title": "Use final-round nonces for Stage 2",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.3",
+        "page": 2321,
+        "source": "data/V5.0/SMP.txt:L1628-L1698",
+        "text": "At the end of this stage, Na is set to Na20 and Nb is set to Nb20 for use in Authentication Stage 2."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 34,
+        "printed_page": 2322,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+      "applicability": "SC six-digit Passkey Entry; all 20 rounds completed and Stage 2 proceeds.",
+      "trigger": "Stage 2 consumes authentication nonces.",
+      "required_behavior": "Use the last completed round nonces.",
+      "violation": "Independent verification establishes use of non-final-round nonce inputs.",
+      "required_evidence": "Verified round/session, Stage 2 input provenance or independent cryptographic diagnostic.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified round/session, Stage 2 input provenance or independent cryptographic diagnostic."
+    },
+    {
+      "requirement_id": "REQ-R1-031",
+      "rule_id": "RULE-R1-031",
+      "title": "Responder DHKey Check order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.5",
+        "page": 2325,
+        "source": "data/V5.0/SMP.txt:L1797-L1839",
+        "text": "The initiating device then transmits its confirmation value, which is checked by the responding device (step 11)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 37,
+        "printed_page": 2325,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.6",
+          "printed_pages": [
+            2325
+          ],
+          "pdf_pages_1_based": [
+            37
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "efac53713692eac4921ed1e22991f8f791a02676b8d4f72df01d33caa5744b98",
+      "applicability": "SC Just Works or Passkey Entry, DUT responder, Authentication Stage 2.",
+      "trigger": "DUT transmits its DHKey Check (Figure 2.6 step 12).",
+      "required_behavior": "Initiator DHKey Check precedes the responder DHKey Check; check success is a separate requirement.",
+      "violation": "Verified responder DHKey Check occurs without earlier initiator check in complete logical history.",
+      "required_evidence": "Directed distinct DHKey Check events, SC method, session, complete history when excluding predecessor; Figure 2.6.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "dhkey_order",
+      "execution_status": "synthetic_logical_evidence_only",
+      "overlap_group": null,
+      "blocked_reason": null
+    },
+    {
+      "requirement_id": "REQ-R1-032",
+      "rule_id": null,
+      "title": "Abort after failed initiator DHKey Check",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.5.6.5",
+        "page": 2325,
+        "source": "data/V5.0/SMP.txt:L1797-L1839",
+        "text": "If this check fails, it indicates that the initiating device has not confirmed the pairing, and the protocol must be aborted."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 37,
+        "printed_page": 2325,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+        "visual_support": {
+          "reference": "Figure 2.6",
+          "printed_pages": [
+            2325
+          ],
+          "pdf_pages_1_based": [
+            37
+          ],
+          "review": "AI-assisted visual inspection during Round 1; independent review pending"
+        }
+      },
+      "clause_text_sha256": "efac53713692eac4921ed1e22991f8f791a02676b8d4f72df01d33caa5744b98",
+      "applicability": "SC Stage 2, DUT responder.",
+      "trigger": "Initiator DHKey Check is independently established to fail verification.",
+      "required_behavior": "Abort the current pairing attempt.",
+      "violation": "Verified continuation into successful authentication despite failed check.",
+      "required_evidence": "Independent validation of failure, actual Stage 2 state and outcome; 3.5.5 Table 3.7 for reason interpretation.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Independent validation of failure, actual Stage 2 state and outcome; 3.5.5 Table 3.7 for reason interpretation."
+    },
+    {
+      "requirement_id": "REQ-R1-033",
+      "rule_id": null,
+      "title": "End current pairing on Pairing Failed",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.5",
+        "page": 2346,
+        "source": "data/V5.0/SMP.txt:L2830-L2935",
+        "text": "This is used when there has been a failure during pairing and reports that the pairing procedure has been stopped and no further communication for the current pairing procedure is to occur."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 58,
+        "printed_page": 2346,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+      "applicability": "LE pairing attempt with attributable Pairing Failed sent or received and established receipt if peer sent it.",
+      "trigger": "Current procedure is reported stopped.",
+      "required_behavior": "No further communication for the same pairing procedure; distinguish LL traffic and later separate attempts.",
+      "violation": "Verified continuation of same pairing procedure following failure.",
+      "required_evidence": "Failure event, receipt, attempt boundaries, logical continuation or complete termination evidence.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Failure event, receipt, attempt boundaries, logical continuation or complete termination evidence."
+    },
+    {
+      "requirement_id": "REQ-R1-034",
+      "rule_id": null,
+      "title": "Reserved SMP opcode ignored",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.3",
+        "page": 2338,
+        "source": "data/V5.0/SMP.txt:L2387-L2468",
+        "text": "If a packet is received with a Code that is reserved for future use it shall be ignored."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 50,
+        "printed_page": 2338,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "899e775f3f60a88cc1c09a5fec07297802da0c52d21ae53bcb437b89da5cf693",
+      "applicability": "LE DUT supporting pairing, independently established reserved opcode under 5.0, valid lower-layer delivery.",
+      "trigger": "DUT receives that reserved-code packet.",
+      "required_behavior": "Ignore that packet rather than processing it as a defined command.",
+      "violation": "Verified processing/response attributable to reserved command contrary to required ignore behavior.",
+      "required_evidence": "Actual opcode receipt, causal response attribution, sufficient observation; empty host receive is not proof of ignore.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual opcode receipt, causal response attribution, sufficient observation; empty host receive is not proof of ignore."
+    },
+    {
+      "requirement_id": "REQ-R1-035",
+      "rule_id": null,
+      "title": "Reset timer on Security Request",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "Upon transmission of the Security Request command or reception of the Security Request command, the Security Manager Timer shall be reset and restarted."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE SMP procedure with actual Security Request transmission or receipt.",
+      "trigger": "Security Request event.",
+      "required_behavior": "Reset and restart Security Manager Timer.",
+      "violation": "Independent timer evidence contradicts required reset/restart.",
+      "required_evidence": "Timer instrumentation and command event timing.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Timer instrumentation and command event timing."
+    },
+    {
+      "requirement_id": "REQ-R1-036",
+      "rule_id": null,
+      "title": "Start timer on Pairing Request",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "Upon transmission of the Pairing Request command or reception of the Pairing Request command, the Security Manager Timer shall be reset and started."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE SMP procedure with actual Pairing Request transmission or receipt.",
+      "trigger": "Pairing Request event.",
+      "required_behavior": "Reset and start Security Manager Timer.",
+      "violation": "Independent timer evidence contradicts required reset/start.",
+      "required_evidence": "Timer instrumentation and actual command event timing.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Timer instrumentation and actual command event timing."
+    },
+    {
+      "requirement_id": "REQ-R1-037",
+      "rule_id": null,
+      "title": "Reset timer when SMP command queued",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "The Security Manager Timer shall be reset when an L2CAP SMP command is queued for transmission."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE SMP procedure with actual local queue event.",
+      "trigger": "SMP command queued for transmission.",
+      "required_behavior": "Reset timer.",
+      "violation": "Independent timer evidence establishes missing reset.",
+      "required_evidence": "Queue event and timer instrumentation, not merely host TX timestamp.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Queue event and timer instrumentation, not merely host TX timestamp."
+    },
+    {
+      "requirement_id": "REQ-R1-038",
+      "rule_id": null,
+      "title": "Stop timer on pairing completion",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "When a Pairing process completes, the Security Manager Timer shall be stopped."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE pairing.",
+      "trigger": "Pairing completes.",
+      "required_behavior": "Stop Security Manager Timer.",
+      "violation": "Independent instrumentation shows timer remains active in completed procedure.",
+      "required_evidence": "Verified completion and timer state.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified completion and timer state."
+    },
+    {
+      "requirement_id": "REQ-R1-039",
+      "rule_id": null,
+      "title": "Fail procedure at SMP timeout",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "If the Security Manager Timer reaches 30 seconds, the procedure shall be considered to have failed, and the local higher layer shall be notified."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE SMP procedure; timer reset conditions taken into account.",
+      "trigger": "Actual Security Manager Timer reaches 30 seconds.",
+      "required_behavior": "Mark procedure failed and notify higher layer.",
+      "violation": "Established procedure continues as successful or required local notification omitted despite complete internal evidence.",
+      "required_evidence": "Real timer state, reset history, completion/abort and higher-layer notification.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Real timer state, reset history, completion/abort and higher-layer notification."
+    },
+    {
+      "requirement_id": "REQ-R1-040",
+      "rule_id": null,
+      "title": "No further SMP on timed-out link",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "No further SMP commands shall be sent over the L2CAP Security Manager Channel."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "LE SMP procedure has actually timed out as defined in preceding sentence.",
+      "trigger": "Timer reaches 30 seconds and procedure fails.",
+      "required_behavior": "Do not send further SMP commands over that security manager channel on the timed-out link.",
+      "violation": "Verified subsequent DUT SMP transmission on same timed-out link.",
+      "required_evidence": "Actual SMP timeout, link identity, directed SMP events; not generic host receive timeout.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual SMP timeout, link identity, directed SMP events; not generic host receive timeout."
+    },
+    {
+      "requirement_id": "REQ-R1-041",
+      "rule_id": null,
+      "title": "New physical link after SMP timeout",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.4",
+        "page": 2339,
+        "source": "data/V5.0/SMP.txt:L2469-L2484",
+        "text": "A new Pairing process shall only be performed when a new physical link has been established."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 51,
+        "printed_page": 2339,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+      "applicability": "Earlier SMP timeout, DUT attempts another pairing.",
+      "trigger": "New pairing procedure is performed.",
+      "required_behavior": "A new physical link has been established first.",
+      "violation": "Verified new pairing on the original timed-out physical link.",
+      "required_evidence": "Timeout evidence, old/new physical link identity, pairing attempt boundaries.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Timeout evidence, old/new physical link identity, pairing attempt boundaries."
+    },
+    {
+      "requirement_id": "REQ-R1-042",
+      "rule_id": null,
+      "title": "Waiting interval after failed pairing",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.6",
+        "page": 2326,
+        "source": "data/V5.0/SMP.txt:L1857-L1885",
+        "text": "When a pairing procedure fails a waiting interval shall pass before the verifier will initiate a new Pairing Request command or Security Request command to the same claimant, or before it will respond to a Pairing Request command or Security Request command initiated by a device claiming the same identity as the failed device."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 38,
+        "printed_page": 2326,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "34957fd4598e004fcd6db60d50a76f035441a4937c9f6fa187b27a7718f48f87",
+      "applicability": "DUT verifier following pairing failure with established same claimant identity.",
+      "trigger": "DUT participates in another applicable request.",
+      "required_behavior": "Respect implementation's required waiting interval; full source also covers responses to same identity.",
+      "violation": "Verified acceptance or initiation before the established interval expires.",
+      "required_evidence": "Failure and claimant identity, timing, implementation interval, actual request/response; no invented interval.",
+      "permitted_alternatives_or_exceptions": [
+        "Interval length is implementation-specific; do not invent a threshold."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Failure and claimant identity, timing, implementation interval, actual request/response; no invented interval."
+    },
+    {
+      "requirement_id": "REQ-R1-043",
+      "rule_id": null,
+      "title": "Increase waiting interval after subsequent failures",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.3.6",
+        "page": 2326,
+        "source": "data/V5.0/SMP.txt:L1857-L1885",
+        "text": "For each subsequent failure, the waiting interval shall be increased exponentially."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 38,
+        "printed_page": 2326,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "34957fd4598e004fcd6db60d50a76f035441a4937c9f6fa187b27a7718f48f87",
+      "applicability": "Repeated failed attempts by same claimant, before implementation cap if applicable.",
+      "trigger": "Subsequent failure.",
+      "required_behavior": "Increase waiting interval exponentially, preserving the permitted cap and decrease behavior in source.",
+      "violation": "Verified violation of specified growth in applicable regime.",
+      "required_evidence": "Failure/identity history, actual interval values, cap and implementation policy.",
+      "permitted_alternatives_or_exceptions": [
+        "Implementation may limit the waiting interval to a maximum; decrease behavior in the same clause must be considered."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Failure/identity history, actual interval values, cap and implementation policy."
+    },
+    {
+      "requirement_id": "REQ-R1-044",
+      "rule_id": null,
+      "title": "No new Security Request during pairing or encryption",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.6",
+        "page": 2335,
+        "source": "data/V5.0/SMP.txt:L2270-L2340",
+        "text": "The slave shall not send the Security Request command if the pairing procedure is in progress, or if the encryption procedure is in progress."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 47,
+        "printed_page": 2335,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+      "applicability": "LE DUT slave, actual pairing or encryption procedure in progress.",
+      "trigger": "DUT sends Security Request.",
+      "required_behavior": "Do not issue Security Request in that active procedure.",
+      "violation": "Verified DUT Security Request during active procedure.",
+      "required_evidence": "Actual procedure state and attributable event timing.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual procedure state and attributable event timing."
+    },
+    {
+      "requirement_id": "REQ-R1-045",
+      "rule_id": null,
+      "title": "Security Request MITM capability prerequisite",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.6",
+        "page": 2335,
+        "source": "data/V5.0/SMP.txt:L2270-L2340",
+        "text": "A security property of MITM protection required shall only be set if the slave's IO capabilities would allow the Passkey Entry association model to be used or out of band authentication data is available."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 47,
+        "printed_page": 2335,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+      "applicability": "DUT slave, Security Request, capabilities and OOB availability established.",
+      "trigger": "DUT sets MITM requirement.",
+      "required_behavior": "At least one specified prerequisite holds.",
+      "violation": "MITM requirement observed while both prerequisites demonstrably false.",
+      "required_evidence": "AuthReq bit, IO capability evidence, OOB availability and role.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: AuthReq bit, IO capability evidence, OOB availability and role."
+    },
+    {
+      "requirement_id": "REQ-R1-046",
+      "rule_id": null,
+      "title": "Check pairing request meets requested security",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.6",
+        "page": 2335,
+        "source": "data/V5.0/SMP.txt:L2270-L2340",
+        "text": "The slave shall check that any Pairing Request command received from the master after sending a Security Request command contains Authentication Requirements that meet the requested security properties."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 47,
+        "printed_page": 2335,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+      "applicability": "DUT slave previously sent Security Request in current context.",
+      "trigger": "DUT receives subsequent Pairing Request.",
+      "required_behavior": "Check that requested security properties are met.",
+      "violation": "Independent evidence establishes skipped check or acceptance despite unmet properties, with exceptions reviewed.",
+      "required_evidence": "Security Request and Pairing Request fields, actual receipt and security-policy check evidence.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Security Request and Pairing Request fields, actual receipt and security-policy check evidence."
+    },
+    {
+      "requirement_id": "REQ-R1-047",
+      "rule_id": null,
+      "title": "Check existing security after non-Just Works request",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.6",
+        "page": 2335,
+        "source": "data/V5.0/SMP.txt:L2270-L2340",
+        "text": "If the slave requests a security property that is not Just Works and receives an encryption procedure request after sending a Security Request command then it shall check that any existing Security Information is of sufficient security properties."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 47,
+        "printed_page": 2335,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+      "applicability": "DUT slave requested security other than Just Works.",
+      "trigger": "Encryption request is received following Security Request.",
+      "required_behavior": "Check existing security information suffices.",
+      "violation": "Verified use of insufficient security information without required check.",
+      "required_evidence": "Requested properties, link/request history, stored security properties and check result.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Requested properties, link/request history, stored security properties and check result."
+    },
+    {
+      "requirement_id": "REQ-R1-048",
+      "rule_id": null,
+      "title": "Responder cannot add initiator key distribution flags",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "The slave shall not set to one any flag in the Initiator Key Distribution / Generation or Responder Key Distribution / Generation field of the Pairing Response command that the master has set to zero in the Initiator Key Distribution / Generation and Responder Key Distribution / Generation fields of the Pairing Request command."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 64,
+        "printed_page": 2352,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "LE feature exchange, DUT responder.",
+      "trigger": "DUT advertises initiator key distribution/generation field.",
+      "required_behavior": "Response initiator flags are a subset of request initiator flags.",
+      "violation": "Any applicable response flag set that was zero in request counterpart.",
+      "required_evidence": "Actual received request and attributable response field, bit comparison, same exchange.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual received request and attributable response field, bit comparison, same exchange."
+    },
+    {
+      "requirement_id": "REQ-R1-049",
+      "rule_id": null,
+      "title": "Responder cannot add responder key distribution flags",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "The slave shall not set to one any flag in the Initiator Key Distribution / Generation or Responder Key Distribution / Generation field of the Pairing Response command that the master has set to zero in the Initiator Key Distribution / Generation and Responder Key Distribution / Generation fields of the Pairing Request command."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 64,
+        "printed_page": 2352,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "LE feature exchange, DUT responder.",
+      "trigger": "DUT advertises responder key distribution/generation field.",
+      "required_behavior": "Response responder flags are a subset of request responder flags.",
+      "violation": "Any applicable response flag set that was zero in request counterpart.",
+      "required_evidence": "Actual received request and attributable response field, bit comparison, same exchange.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual received request and attributable response field, bit comparison, same exchange."
+    },
+    {
+      "requirement_id": "REQ-R1-050",
+      "rule_id": null,
+      "title": "SC EDIV and Rand zero and not distributed",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "EDIV and Rand shall be set to zero and shall not be distributed."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 63,
+        "printed_page": 2351,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "Actual SC pairing on LE transport.",
+      "trigger": "DUT handles encryption-key distribution flag.",
+      "required_behavior": "Ignore EncKey; set EDIV/Rand zero and do not distribute them in SMP.",
+      "violation": "Verified nonzero EDIV/Rand for that procedure or prohibited distribution.",
+      "required_evidence": "Negotiated method, key-distribution context, decoded values/messages, direction.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated method, key-distribution context, decoded values/messages, direction."
+    },
+    {
+      "requirement_id": "REQ-R1-051",
+      "rule_id": null,
+      "title": "Identity key distribution command order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "IdKey is a 1-bit field that is set to one to indicate that the device shall distribute IRK using the Identity Information command followed by its public device or static random address using Identity Address Information."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 63,
+        "printed_page": 2351,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "Applicable negotiated identity key distribution proceeds, DUT is distributing device.",
+      "trigger": "DUT sends Identity Address Information for negotiated identity key distribution.",
+      "required_behavior": "Identity Information precedes Identity Address Information in same distribution sequence.",
+      "violation": "Verified missing or later identity information predecessor in complete history.",
+      "required_evidence": "Negotiated IdKey flags, decrypted logical messages and ordering in same distribution phase.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-order",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated IdKey flags, decrypted logical messages and ordering in same distribution phase."
+    },
+    {
+      "requirement_id": "REQ-R1-052",
+      "rule_id": null,
+      "title": "Signing key uses Signing Information",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "SignKey is a 1-bit field that is set to one to indicate that the device shall distribute CSRK using the Signing Information command."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 63,
+        "printed_page": 2351,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "Applicable negotiated signing-key distribution, DUT distributing device, successful distribution proceeds.",
+      "trigger": "CSRK is distributed.",
+      "required_behavior": "Use Signing Information command for CSRK.",
+      "violation": "Verified distribution by wrong command, or completed required distribution without required command in complete history.",
+      "required_evidence": "Negotiated flags, decoded distribution messages, completion evidence.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated flags, decoded distribution messages, completion evidence."
+    },
+    {
+      "requirement_id": "REQ-R1-053",
+      "rule_id": null,
+      "title": "SC key distribution role order",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "When using LE Secure Connections, the keys shall be distributed in the following order:"
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 64,
+        "printed_page": 2352,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "SC key distribution proceeds; only negotiated keys are applicable.",
+      "trigger": "DUT participates in Phase 3 distribution.",
+      "required_behavior": "Follow listed sequence: responder IRK, identity address, CSRK; then initiator IRK, identity address, CSRK, omitting non-distributed keys.",
+      "violation": "Proven out-of-order distribution among actually negotiated messages; no failure for optional omitted keys.",
+      "required_evidence": "Negotiated flags, decrypted directed logical events, role and complete history; full list in clause.",
+      "permitted_alternatives_or_exceptions": [
+        "Omit non-negotiated keys."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-order",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated flags, decrypted directed logical events, role and complete history; full list in clause."
+    },
+    {
+      "requirement_id": "REQ-R1-054",
+      "rule_id": null,
+      "title": "Do not send command for undistributed key",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.1",
+        "page": 2350,
+        "source": "data/V5.0/SMP.txt:L3033-L3210",
+        "text": "If a key is not being distributed then the command to distribute that key shall not be sent."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 64,
+        "printed_page": 2352,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+      "applicability": "Actual key-distribution phase and relevant key not negotiated/distributed.",
+      "trigger": "DUT sends a key distribution command.",
+      "required_behavior": "Only send command for a key being distributed.",
+      "violation": "Verified command for non-distributed key.",
+      "required_evidence": "Negotiated flags, actual phase, decoded command and attribution.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Negotiated flags, actual phase, decoded command and attribution."
+    },
+    {
+      "requirement_id": "REQ-R1-055",
+      "rule_id": null,
+      "title": "SC encryption precedes key distribution",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.3.2",
+        "page": 2332,
+        "source": "data/V5.0/SMP.txt:L2127-L2144",
+        "text": "The link shall be encrypted or re-encrypted using LTK generated in Phase 2 (see Section 2.4.4.1) before any keys are distributed."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 44,
+        "printed_page": 2332,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+      "applicability": "SC pairing and Phase 3 actually proceeds.",
+      "trigger": "DUT distributes a key.",
+      "required_behavior": "Link already encrypted or re-encrypted using that pairing's Phase 2 LTK.",
+      "violation": "Verified key distribution before required encryption or under wrong established key context.",
+      "required_evidence": "Actual encryption state, generated-key context and decrypted distribution event.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-encryption",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual encryption state, generated-key context and decrypted distribution event."
+    },
+    {
+      "requirement_id": "REQ-R1-056",
+      "rule_id": null,
+      "title": "Distributed keys inherit LTK security properties",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.3.2",
+        "page": 2332,
+        "source": "data/V5.0/SMP.txt:L2127-L2144",
+        "text": "The security properties of the distributed keys shall be set to the security properties of the LTK that was used to distribute them."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 44,
+        "printed_page": 2332,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+      "applicability": "SC distributed keys under an established LTK.",
+      "trigger": "DUT assigns security properties to distributed keys.",
+      "required_behavior": "Use security properties of LTK used for distribution.",
+      "violation": "Verified inconsistent security metadata, e.g. labeling unauthenticated LTK-derived context as authenticated.",
+      "required_evidence": "LTK security properties, stored distributed-key metadata, device instrumentation.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: LTK security properties, stored distributed-key metadata, device instrumentation."
+    },
+    {
+      "requirement_id": "REQ-R1-057",
+      "rule_id": null,
+      "title": "Validate identity address only after reconnection",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "2.4.3.2",
+        "page": 2332,
+        "source": "data/V5.0/SMP.txt:L2127-L2144",
+        "text": "The BD_ADDR that is received in the Identity Address Information command shall only be considered valid once a reconnection has occurred using the BD_ADDR and LTK generated during that pairing."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 44,
+        "printed_page": 2332,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+      "applicability": "SC DUT receiving peer identity address in Phase 3.",
+      "trigger": "DUT considers received identity address valid.",
+      "required_behavior": "Only consider valid after the specified reconnection.",
+      "violation": "Verified premature trust of received identity address.",
+      "required_evidence": "Received address, pairing-specific LTK identity, reconnection and security database state.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Received address, pairing-specific LTK identity, reconnection and security database state."
+    },
+    {
+      "requirement_id": "REQ-R1-058",
+      "rule_id": null,
+      "title": "Identity Information requires generated-key encryption",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.4",
+        "page": 2353,
+        "source": "data/V5.0/SMP.txt:L3267-L3291",
+        "text": "The Identity Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 66,
+        "printed_page": 2354,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "87fdb3cee6b91c70311dcbc3a202b5c5425038fcbeda60b84fc7fabd7cbedc8d",
+      "applicability": "LE applicable identity distribution; DUT transmits Identity Information.",
+      "trigger": "Identity Information sent.",
+      "required_behavior": "Use link encrypted/re-encrypted with generated key.",
+      "violation": "Verified command sent without required encryption context.",
+      "required_evidence": "Decrypted command attribution and independently established encryption/key context.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-encryption",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Decrypted command attribution and independently established encryption/key context."
+    },
+    {
+      "requirement_id": "REQ-R1-059",
+      "rule_id": null,
+      "title": "Identity Address Information requires generated-key encryption",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.5",
+        "page": 2355,
+        "source": "data/V5.0/SMP.txt:L3297-L3324",
+        "text": "The Identity Address Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 67,
+        "printed_page": 2355,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "1a552eddf005f2c9ff327a7cf09afd740fecab7b2bf6a6353c9ea91bdbe4e0ee",
+      "applicability": "LE applicable identity distribution; DUT transmits Identity Address Information.",
+      "trigger": "Identity Address Information sent.",
+      "required_behavior": "Use link encrypted/re-encrypted with generated key.",
+      "violation": "Verified command sent without required encryption context.",
+      "required_evidence": "Decrypted command attribution and independently established encryption/key context.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-encryption",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Decrypted command attribution and independently established encryption/key context."
+    },
+    {
+      "requirement_id": "REQ-R1-060",
+      "rule_id": null,
+      "title": "Identity address type matches public address",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.5",
+        "page": 2355,
+        "source": "data/V5.0/SMP.txt:L3297-L3324",
+        "text": "If BD_ADDR is a public device address, then AddrType shall be set to 0x00."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 67,
+        "printed_page": 2355,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "1a552eddf005f2c9ff327a7cf09afd740fecab7b2bf6a6353c9ea91bdbe4e0ee",
+      "applicability": "DUT distributing a known public identity address.",
+      "trigger": "Identity Address Information sent.",
+      "required_behavior": "AddrType 0x00.",
+      "violation": "Decoded AddrType differs from 0x00 for independently established public identity address.",
+      "required_evidence": "Decoded address and type, independent identity address classification.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Decoded address and type, independent identity address classification."
+    },
+    {
+      "requirement_id": "REQ-R1-061",
+      "rule_id": null,
+      "title": "Identity address type matches static random address",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.5",
+        "page": 2355,
+        "source": "data/V5.0/SMP.txt:L3297-L3324",
+        "text": "If BD_ADDR is a static random device address then AddrType shall be set to 0x01."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 67,
+        "printed_page": 2355,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "1a552eddf005f2c9ff327a7cf09afd740fecab7b2bf6a6353c9ea91bdbe4e0ee",
+      "applicability": "DUT distributing known static random identity address.",
+      "trigger": "Identity Address Information sent.",
+      "required_behavior": "AddrType 0x01.",
+      "violation": "Decoded AddrType differs from 0x01 for independently established static random address.",
+      "required_evidence": "Decoded address and type, independent identity address classification.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Decoded address and type, independent identity address classification."
+    },
+    {
+      "requirement_id": "REQ-R1-062",
+      "rule_id": null,
+      "title": "Signing Information requires generated-key encryption",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.6.6",
+        "page": 2356,
+        "source": "data/V5.0/SMP.txt:L3330-L3358",
+        "text": "The Signing Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 68,
+        "printed_page": 2356,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "9f3d8b264ff9d4696699c0a654924c02b850288b9fe70d312643240a9c47c081",
+      "applicability": "LE applicable signing key distribution.",
+      "trigger": "DUT sends Signing Information.",
+      "required_behavior": "Use link encrypted/re-encrypted with generated key.",
+      "violation": "Verified command sent without required encryption context.",
+      "required_evidence": "Decrypted command attribution, encryption and generated-key context.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "SC-key-distribution-encryption",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Decrypted command attribution, encryption and generated-key context."
+    },
+    {
+      "requirement_id": "REQ-R1-063",
+      "rule_id": null,
+      "title": "Public key PDU only in Secure Connections",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.6",
+        "page": 2348,
+        "source": "data/V5.0/SMP.txt:L2941-L2974",
+        "text": "This PDU is only used for Secure Connections."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 60,
+        "printed_page": 2348,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "4119f62f7c1d5e961d073e39a4df9dcfd4422b861cb1c8abd0169222b20939ba",
+      "applicability": "Pairing method is independently established as not SC.",
+      "trigger": "DUT sends Pairing Public Key PDU.",
+      "required_behavior": "Do not use SC Public Key PDU in non-SC procedure.",
+      "violation": "Verified DUT Public Key transmission in non-SC procedure.",
+      "required_evidence": "Actual selected procedure, directed PDU, attempt identity; not configured method.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual selected procedure, directed PDU, attempt identity; not configured method."
+    },
+    {
+      "requirement_id": "REQ-R1-064",
+      "rule_id": null,
+      "title": "DHKey Check PDU only in LE Secure Connections",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 3, Part H",
+        "clause": "3.5.7",
+        "page": 2348,
+        "source": "data/V5.0/SMP.txt:L2975-L2992",
+        "text": "This PDU is only used for LE Secure Connections."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_SMP.pdf",
+        "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+        "pdf_page_1_based": 60,
+        "printed_page": 2348,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "559d509389558303fc832d3ad249075120c94a3f3310e362f7f369f92c2c8a09",
+      "applicability": "Pairing method is independently established as not LE SC.",
+      "trigger": "DUT sends DHKey Check PDU.",
+      "required_behavior": "Do not use LE SC DHKey Check in non-SC procedure.",
+      "violation": "Verified DUT DHKey Check in non-SC procedure.",
+      "required_evidence": "Actual selected procedure, directed PDU, attempt identity.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual selected procedure, directed PDU, attempt identity."
+    },
+    {
+      "requirement_id": "REQ-R1-065",
+      "rule_id": null,
+      "title": "Missing LTK after encryption pause",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "If this procedure is being performed after a Pause Encryption Procedure, and the Host does not provide a Long Term Key, the slave shall perform the Termination Procedure with the error code PIN or key Missing (0x06)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 133,
+        "printed_page": 2665,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave, encryption start after Pause Encryption Procedure.",
+      "trigger": "Host does not provide LTK.",
+      "required_behavior": "Perform termination with PIN or Key Missing.",
+      "violation": "Established contradictory behavior under these specific conditions.",
+      "required_evidence": "Verified prior pause, Host key unavailability, termination event and error code.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": "LL-key-missing-conditional-branches",
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified prior pause, Host key unavailability, termination event and error code."
+    },
+    {
+      "requirement_id": "REQ-R1-066",
+      "rule_id": null,
+      "title": "Encryption Response on supported encryption start",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "The Link Layer of the slave shall then send an LL_ENC_RSP PDU."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 133,
+        "printed_page": 2665,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave supports encryption and receives LL_ENC_REQ; earlier current Data Channel PDU acknowledgment prerequisites satisfied.",
+      "trigger": "Applicable encryption start reaches response point.",
+      "required_behavior": "Send LL_ENC_RSP.",
+      "violation": "Proven failure of required response in complete applicable procedure, excluding unrelated allowed termination.",
+      "required_evidence": "Actual receipt, feature support, acknowledgment prerequisites, LL response and procedure history.",
+      "permitted_alternatives_or_exceptions": [
+        "Review independent permitted termination and unrelated procedure failures before assigning FAIL."
+      ],
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual receipt, feature support, acknowledgment prerequisites, LL response and procedure history."
+    },
+    {
+      "requirement_id": "REQ-R1-067",
+      "rule_id": null,
+      "title": "Responder Start Encryption Request after key calculation",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "After sessionKey has been calculated, the Link Layer of the slave shall send an LL_START_ENC_REQ PDU."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave, applicable encryption start with Host-provided LTK.",
+      "trigger": "Session key calculation completes.",
+      "required_behavior": "Send LL_START_ENC_REQ.",
+      "violation": "Established omission or contrary progression in fully evidenced procedure.",
+      "required_evidence": "Host key availability, independently established key-calculation checkpoint, directed LL events.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Host key availability, independently established key-calculation checkpoint, directed LL events."
+    },
+    {
+      "requirement_id": "REQ-R1-068",
+      "rule_id": null,
+      "title": "Start Encryption Request unencrypted",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "This packet shall be sent unencrypted, and the Link Layer shall be set up to receive an encrypted packet in response."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave in applicable encryption start, packet is LL_START_ENC_REQ from previous sentence.",
+      "trigger": "DUT sends LL_START_ENC_REQ.",
+      "required_behavior": "Transmit it unencrypted; this candidate checks wire encryption state only.",
+      "violation": "Verified encrypted LL_START_ENC_REQ in applicable start procedure.",
+      "required_evidence": "LL packet type, actual wire encryption status and procedure identity.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: LL packet type, actual wire encryption status and procedure identity."
+    },
+    {
+      "requirement_id": "REQ-R1-069",
+      "rule_id": null,
+      "title": "Responder Start Encryption Response encrypted",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "When the Link Layer of the slave receives an LL_START_ENC_RSP PDU it shall transmit an LL_START_ENC_RSP PDU. This packet shall be sent encrypted."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT slave, applicable start handshake, initiator response actually received.",
+      "trigger": "DUT sends its Start Encryption Response.",
+      "required_behavior": "Send LL_START_ENC_RSP encrypted.",
+      "violation": "Verified responder response transmitted unencrypted, or mandatory response omitted with sufficient applicable evidence.",
+      "required_evidence": "Directed handshake messages, actual receipt, encryption status, procedure history.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Directed handshake messages, actual receipt, encryption status, procedure history."
+    },
+    {
+      "requirement_id": "REQ-R1-070",
+      "rule_id": null,
+      "title": "Host notified of completed encryption",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "The Link Layers shall notify the Hosts that the connection is encrypted."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "Applicable LL encryption procedure succeeds.",
+      "trigger": "Connection becomes encrypted per handshake.",
+      "required_behavior": "Notify Host.",
+      "violation": "Complete internal evidence shows missing required notification.",
+      "required_evidence": "Actual encrypted completion and Host notification trace, not host TX alone.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual encrypted completion and Host notification trace, not host TX alone."
+    },
+    {
+      "requirement_id": "REQ-R1-071",
+      "rule_id": null,
+      "title": "Unexpected data channel PDU during encryption start",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "If at any time during the encryption start procedure, the Link Layer of the master or the slave receives an unexpected Data Channel PDU from the peer Link Layer, it shall immediately exit the Connection State, and shall transition to the Standby State."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "DUT in active LL encryption start, PDU independently established unexpected in applicable step.",
+      "trigger": "DUT receives unexpected Data Channel PDU.",
+      "required_behavior": "Exit Connection State and enter Standby; subsequent source requires Host disconnection notification with MIC failure.",
+      "violation": "Verified continuation in Connection State contrary to mandatory transition; distinguish expected and permitted PDUs.",
+      "required_evidence": "Actual receipt, procedure phase, independent state/transition evidence and allowed-PDU context.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Actual receipt, procedure phase, independent state/transition evidence and allowed-PDU context."
+    },
+    {
+      "requirement_id": "REQ-R1-072",
+      "rule_id": null,
+      "title": "Host MIC failure notification after unexpected encryption-start PDU",
+      "status": "pending_review",
+      "spec": {
+        "version": "5.0",
+        "volume_part": "Vol 6, Part B",
+        "clause": "5.1.3.1",
+        "page": 2664,
+        "source": "data/V5.0/LL.txt:L6996-L7119",
+        "text": "The Host shall be notified that the link has been disconnected with the error code Connection Terminated Due to MIC Failure (0x3D)."
+      },
+      "pdf_reference": {
+        "path": "data/Core_v5.0_LL.pdf",
+        "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+        "pdf_page_1_based": 134,
+        "printed_page": 2666,
+        "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+      },
+      "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+      "applicability": "Applicable unexpected-PDU case of preceding sentence during encryption start.",
+      "trigger": "DUT performs required disconnection following unexpected PDU.",
+      "required_behavior": "Host is notified of disconnection with specified code.",
+      "violation": "Complete Host evidence establishes wrong or missing notification for applicable transition.",
+      "required_evidence": "Verified unexpected PDU receipt, active procedure, disconnection and Host event code.",
+      "permitted_alternatives_or_exceptions": null,
+      "missing_evidence": "INCONCLUSIVE when applicability, trigger or required evidence cannot be established. Do not infer DUT behavior from tester intent or host silence.",
+      "not_applicable": "Only when the applicability condition is established false; a missing observation alone is not proof.",
+      "contract": "blocked",
+      "execution_status": "blocked_no_executable_contract",
+      "overlap_group": null,
+      "blocked_reason": "No reviewed executable contract and verified trace mapping for: Verified unexpected PDU receipt, active procedure, disconnection and Host event code."
+    }
+  ]
+}

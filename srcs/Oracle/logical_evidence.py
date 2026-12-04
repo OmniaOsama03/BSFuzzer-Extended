@@ -19,7 +19,7 @@ import re
 METHODS = ('sc_passkey', 'sc_just_works', 'sc_numeric_comparison', 'sc_oob', 'legacy')
 ROLES = ('initiator', 'responder')
 DIRECTIONS = ('initiator_to_responder', 'responder_to_initiator', 'checkpoint')
-PACKETS = ('pairing_public_key_pkt', 'pairing_confirm_pkt', 'pairing_random_pkt')
+PACKETS = ('pairing_public_key_pkt', 'pairing_confirm_pkt', 'pairing_random_pkt', 'pairing_dhkey_check_pkt')
 CHECKPOINTS = ('round_complete', 'authentication_stage2')
 KINDS = PACKETS + CHECKPOINTS
 
@@ -80,7 +80,7 @@ def validate_logical_evidence(data):
             errors.append(p + ' invalid checkpoint direction')
         if rnd is not None and not _round(rnd):
             errors.append(p + ' invalid round')
-        if kind in ('pairing_public_key_pkt', 'authentication_stage2') and rnd is not None:
+        if kind in ('pairing_public_key_pkt', 'pairing_dhkey_check_pkt', 'authentication_stage2') and rnd is not None:
             errors.append(p + ' session event must not have a round')
         if kind == 'round_complete':
             if not _round(rnd) or rnd in round_completions:
@@ -107,7 +107,7 @@ def condition_errors(kind, body):
                 'passkey_bits' in body and not _round(body['passkey_bits'])):
             return ['logical_context unknown role or method']
     elif kind == 'logical_order':
-        if set(body) != {'first', 'second', 'scope'} or body['scope'] not in ('session', 'selected_round'):
+        if set(body) != {'first', 'second', 'scope'} or body['scope'] not in ('session', 'selected_round', 'jw_exchange', 'sc_stage2_exchange'):
             return ['logical_order requires first, second and valid scope']
         for side in ('first', 'second'):
             selector = body[side]
@@ -119,6 +119,10 @@ def condition_errors(kind, body):
                 return ['session-scoped order currently supports public key exchange only']
             if body['scope'] == 'selected_round' and selector['kind'] not in ('pairing_confirm_pkt', 'pairing_random_pkt'):
                 return ['round-scoped order requires Confirm or Random']
+            if body['scope'] == 'jw_exchange' and selector['kind'] not in ('pairing_public_key_pkt', 'pairing_confirm_pkt', 'pairing_random_pkt'):
+                return ['Just Works order requires Public Key, Confirm or Random']
+            if body['scope'] == 'sc_stage2_exchange' and selector['kind'] != 'pairing_dhkey_check_pkt':
+                return ['Stage 2 order requires DHKey Check']
         if body['first'] == body['second']:
             return ['logical_order selectors must differ']
     elif kind == 'logical_rounds_before_stage2':
@@ -145,6 +149,17 @@ def evaluate_logical(kind, body, ctx):
         return TRUE, [dict(ev, context_ref=data['context_ref'])], []
     events = data['events']
     if kind == 'logical_order':
+        # These are new explicit scopes; the existing session and selected-round
+        # semantics are unchanged. Neither configured pairing nor host TX proves
+        # the required logical context.
+        if body['scope'] == 'jw_exchange':
+            if data['negotiated_method'] != 'sc_just_works':
+                return UNKNOWN, [], ['Just Works logical context not established']
+            if any(event['kind'] in ('pairing_confirm_pkt', 'pairing_random_pkt') and
+                   event['round'] is not None for event in events):
+                return UNKNOWN, [], ['round-tagged messages conflict with Just Works single exchange']
+        if body['scope'] == 'sc_stage2_exchange' and data['negotiated_method'] not in ('sc_just_works', 'sc_passkey'):
+            return UNKNOWN, [], ['in-scope SC logical context not established']
         rnd = data['selected_round'] if body['scope'] == 'selected_round' else None
         if body['scope'] == 'selected_round' and rnd is None:
             return UNKNOWN, [], ['logical round not selected']
