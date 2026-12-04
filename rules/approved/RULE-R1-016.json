@@ -1,0 +1,233 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-016",
+  "requirement_id": "REQ-R1-016",
+  "title": "Responder SC support flag",
+  "description": "SC capability independent of advertisement.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.2",
+    "page": 2342,
+    "source": "data/V5.0/SMP.txt:L2644-L2735",
+    "text": "If LE Secure Connections pairing is supported by the device, then the SC field shall be set to 1, otherwise it shall be set to 0.",
+    "quote_page": 2343,
+    "reviewed_citation_notes": [
+      "spec.page 2342 is the clause start page; the quoted text is on printed page 2343 (PDF page 55). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_seen"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "any": [
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "dut_sc"
+                },
+                "op": "eq",
+                "right": {
+                  "const": true
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "bitand": [
+                    {
+                      "fact": "response_auth"
+                    },
+                    {
+                      "const": 8
+                    }
+                  ]
+                },
+                "op": "eq",
+                "right": {
+                  "const": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "dut_sc"
+                },
+                "op": "eq",
+                "right": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "bitand": [
+                    {
+                      "fact": "response_auth"
+                    },
+                    {
+                      "const": 8
+                    }
+                  ]
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "any": [
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "dut_sc"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "bitand": [
+                      {
+                        "fact": "response_auth"
+                      },
+                      {
+                        "const": 8
+                      }
+                    ]
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 8
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "dut_sc"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": false
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "bitand": [
+                      {
+                        "fact": "response_auth"
+                      },
+                      {
+                        "const": 8
+                      }
+                    ]
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "47b714a84159a85afa217f8d97dae2caa3225dbbf72fc85a068334e5ca77ca8a",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

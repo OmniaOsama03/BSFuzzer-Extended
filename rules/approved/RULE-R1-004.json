@@ -1,0 +1,114 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-004",
+  "requirement_id": "REQ-R1-004",
+  "title": "Responder public key exchange order",
+  "description": "SC pairing, DUT responder. Its logical public key transmission follows the initiator public key exchange event in the same session. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.1",
+    "page": 2318,
+    "source": "data/V5.0/SMP.txt:L1493-L1532",
+    "text": "Pairing is initiated by the initiating device sending its public key to the receiving device (phase 1a). The responding device replies with its own public key (phase 1b)",
+    "quote_page": 2318
+  },
+  "preconditions": [
+    {
+      "logical_context": {
+        "dut_role": "responder"
+      }
+    },
+    {
+      "any": [
+        {
+          "logical_context": {
+            "negotiated_method": "sc_passkey"
+          }
+        },
+        {
+          "logical_context": {
+            "negotiated_method": "sc_just_works"
+          }
+        },
+        {
+          "logical_context": {
+            "negotiated_method": "sc_numeric_comparison"
+          }
+        },
+        {
+          "logical_context": {
+            "negotiated_method": "sc_oob"
+          }
+        }
+      ]
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "logical_order": {
+        "first": {
+          "kind": "pairing_public_key_pkt",
+          "direction": "initiator_to_responder"
+        },
+        "second": {
+          "kind": "pairing_public_key_pkt",
+          "direction": "responder_to_initiator"
+        },
+        "scope": "session"
+      }
+    },
+    "fail": {
+      "not": {
+        "logical_order": {
+          "first": {
+            "kind": "pairing_public_key_pkt",
+            "direction": "initiator_to_responder"
+          },
+          "second": {
+            "kind": "pairing_public_key_pkt",
+            "direction": "responder_to_initiator"
+          },
+          "scope": "session"
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-004",
+    "clause_text_sha256": "2ba7b785987ffd4df4a129061502dbe1b85a54e7c3ba861c3cedee82f075b548",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 30,
+      "printed_page": 2318,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "evidence_status": "synthetic_logical_evidence_only",
+    "source_check": "source anchor checked; independent semantic approval pending",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "c2b1c46d5b894862bcfb10b10a4881c534961eeca093f7aa36517be6cd19392b",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

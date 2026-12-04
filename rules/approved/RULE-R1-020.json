@@ -1,0 +1,153 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-020",
+  "requirement_id": "REQ-R1-020",
+  "title": "Invalid SMP parameters handling",
+  "description": "Scope requires actual receipt and independent invalid-parameter classification, excluding specific alternatives and reserved code handling. Special alternatives must be independently excluded; see fact dictionary.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3",
+    "page": 2308,
+    "source": "data/V5.0/SMP.txt:L885-L917",
+    "text": "If the device receives a command with invalid parameters, it shall respond with Pairing Failed command with the error code \"Invalid Parameters.\"",
+    "quote_page": 2308
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "invalid_command"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "invalid_parameters"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "special_cases_excluded"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "other_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "terminal"
+            },
+            "op": "eq",
+            "right": {
+              "const": "pairing_failed"
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "failure_reason"
+            },
+            "op": "eq",
+            "right": {
+              "const": 10
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "terminal"
+              },
+              "op": "eq",
+              "right": {
+                "const": "pairing_failed"
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "failure_reason"
+              },
+              "op": "eq",
+              "right": {
+                "const": 10
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 20,
+      "printed_page": 2308,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "7c6661b7448af473f8439adb61efb2940e8449f0f7faf3a27c51ad91be87aabe",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "original_sha256": "13899d84c03ede855546c9cdf53726100ffb0684975eb820d9c0f831e965de1a",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

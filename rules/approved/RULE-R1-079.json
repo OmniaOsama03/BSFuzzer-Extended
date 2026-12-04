@@ -1,0 +1,123 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-079",
+  "requirement_id": "REQ-R1-079",
+  "title": "Pairing Failed SDU length",
+  "description": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.5",
+    "page": 2346,
+    "source": "data/V5.0/SMP.txt:L2830-L2935",
+    "text": "Figure 3.7: Pairing Failed Packet",
+    "quote_page": 2346
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_failed"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_length"
+        },
+        "op": "eq",
+        "right": {
+          "const": 2
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "wire_length"
+          },
+          "op": "eq",
+          "right": {
+            "const": 2
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346
+    },
+    "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "8bcfc290c0c02f512246da15a01d8cd73ad132d01677c9ba8ac60695bcd3565f",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

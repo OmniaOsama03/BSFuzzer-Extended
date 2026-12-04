@@ -1,0 +1,118 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-042",
+  "requirement_id": "REQ-R1-042",
+  "title": "Waiting interval after failed pairing",
+  "description": "Scope is an actual next attempt that the DUT accepted or initiated after a failure with the same claimant; waiting interval is the implementation-defined value obtained from the implementation, never inferred from behaviour.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.6",
+    "page": 2326,
+    "source": "data/V5.0/SMP.txt:L1857-L1885",
+    "text": "When a pairing procedure fails a waiting interval shall pass before the verifier will initiate a new Pairing Request command or Security Request command to the same claimant, or before it will respond to a Pairing Request command or Security Request command initiated by a device claiming the same identity as the failed device.",
+    "quote_page": 2326
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "repeat_attempt"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "same_claimant"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "pairing_continued"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "elapsed_ms"
+        },
+        "op": "ge",
+        "right": {
+          "fact": "waiting_ms"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "elapsed_ms"
+          },
+          "op": "ge",
+          "right": {
+            "fact": "waiting_ms"
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 38,
+      "printed_page": 2326,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "34957fd4598e004fcd6db60d50a76f035441a4937c9f6fa187b27a7718f48f87",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "A DUT that correctly rejects an early attempt (e.g. Pairing Failed \"Repeated Attempts\") could be graded on elapsed time; grade only attempts the DUT accepted or initiated.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-042.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "0bc0a19514ae29573e30e11d964f9734b96d5a4d1d5d105fc04debc65b9edbf4",
+      "correction_source_sha256": "278cb423a45a3b049c2389ccd283c20d16b4e40587562f18dafba9dd3f123e5f",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-085",
+  "requirement_id": "REQ-R1-085",
+  "title": "Signing Information SDU length",
+  "description": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.6",
+    "page": 2356,
+    "source": "data/V5.0/SMP.txt:L3330-L3358",
+    "text": "Signature Key (16 octets)",
+    "quote_page": 2356
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "signing_information"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_length"
+        },
+        "op": "eq",
+        "right": {
+          "const": 17
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "wire_length"
+          },
+          "op": "eq",
+          "right": {
+            "const": 17
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 68,
+      "printed_page": 2356
+    },
+    "clause_text_sha256": "9f3d8b264ff9d4696699c0a654924c02b850288b9fe70d312643240a9c47c081",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "a0ec1ac852a763f107d85d921c646f7c2e226f59a1b512b784bef9b22d3d32d8",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

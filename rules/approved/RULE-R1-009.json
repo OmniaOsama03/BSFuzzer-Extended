@@ -1,0 +1,129 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-009",
+  "requirement_id": "REQ-R1-009",
+  "title": "Restart phase following pairing failure",
+  "description": "Scope explicitly follows an earlier failed pairing; graded only when the DUT continued (advanced) the new attempt. A tester restart that skips Feature Exchange and that the DUT ignores or rejects is not a DUT violation.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.5",
+    "page": 2346,
+    "source": "data/V5.0/SMP.txt:L2830-L2935",
+    "text": "Any subsequent pairing procedure shall restart from the Pairing Feature Exchange phase.",
+    "quote_page": 2346
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "restart"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "prior_pairing_failed"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "new_attempt"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "pairing_continued"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "phase"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "phase"
+          },
+          "op": "eq",
+          "right": {
+            "const": "feature_exchange"
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "Tester-initiated restarts that skip Feature Exchange were graded as DUT failures; grade only attempts the DUT actually continued.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-009.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "fa8e39b9be4eb554aa055f1acbf5541f8c90a6bf659e40f8018d580b932cf1ae",
+      "correction_source_sha256": "476140eab67dff11cc3f7896331385d1d40097dcb2e4380af86aa8c561ef55e1",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

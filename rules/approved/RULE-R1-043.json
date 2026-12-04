@@ -1,0 +1,186 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-043",
+  "requirement_id": "REQ-R1-043",
+  "title": "Increase waiting interval after subsequent failures",
+  "description": "Scoped to independently configured fixed integer-factor exponential growth and known cap, same claimant consecutive failure, no intervening decay. Does not require factor 2 or a cap for every implementation. Other growth policies are outside this contract.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.6",
+    "page": 2326,
+    "source": "data/V5.0/SMP.txt:L1857-L1885",
+    "text": "For each subsequent failure, the waiting interval shall be increased exponentially.",
+    "quote_page": 2326
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "repeat_attempt"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "same_claimant_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "no_decay"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "growth_factor"
+        },
+        "op": "gt",
+        "right": {
+          "const": 1
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "previous_wait_ms"
+        },
+        "op": "gt",
+        "right": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wait_cap_ms"
+        },
+        "op": "ge",
+        "right": {
+          "fact": "previous_wait_ms"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "next_wait_ms"
+        },
+        "op": "eq",
+        "right": {
+          "min": [
+            {
+              "mul": [
+                {
+                  "fact": "previous_wait_ms"
+                },
+                {
+                  "fact": "growth_factor"
+                }
+              ]
+            },
+            {
+              "fact": "wait_cap_ms"
+            }
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "next_wait_ms"
+          },
+          "op": "eq",
+          "right": {
+            "min": [
+              {
+                "mul": [
+                  {
+                    "fact": "previous_wait_ms"
+                  },
+                  {
+                    "fact": "growth_factor"
+                  }
+                ]
+              },
+              {
+                "fact": "wait_cap_ms"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 38,
+      "printed_page": 2326,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "34957fd4598e004fcd6db60d50a76f035441a4937c9f6fa187b27a7718f48f87",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "original_sha256": "b4ad2ad05c63197e64c50ead90972066967236b24c33b5413c509e0b012889ec",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

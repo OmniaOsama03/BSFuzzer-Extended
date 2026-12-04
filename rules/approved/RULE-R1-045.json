@@ -1,0 +1,142 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-045",
+  "requirement_id": "REQ-R1-045",
+  "title": "Security Request MITM capability prerequisite",
+  "description": "Capability is independently established, not inferred from configured association.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.4.6",
+    "page": 2335,
+    "source": "data/V5.0/SMP.txt:L2270-L2340",
+    "text": "A security property of MITM protection required shall only be set if the slave's IO capabilities would allow the Passkey Entry association model to be used or out of band authentication data is available.",
+    "quote_page": 2335
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "security_request"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "mitm_requested"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "any": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "passkey_capable"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "dut_oob"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "any": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "passkey_capable"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "dut_oob"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "3c0c858db3cdf513cb23432b2094a68e945568bde7a76c3e9f2a5a9de8326baf",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

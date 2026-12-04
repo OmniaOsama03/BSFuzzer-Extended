@@ -1,0 +1,135 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-088",
+  "requirement_id": "REQ-R1-088",
+  "title": "Configured minimum encryption key size range",
+  "description": "Actual configured minimum parameter, not advertised maximum R001. Full octet domain intentionally retained so illegal parameters can fail.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.4",
+    "page": 2311,
+    "source": "data/V5.0/SMP.txt:L1029-L1052",
+    "text": "The maximum and minimum encryption key length parameters shall be between 7 octets (56 bits) and 16 octets (128 bits)",
+    "quote_page": 2311
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_policy"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_min"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "dut_min"
+          },
+          "op": "in",
+          "right": {
+            "const": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311
+    },
+    "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "2880139e391805954263df067659db46d526a013064fae0a48851eef7c609e93",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

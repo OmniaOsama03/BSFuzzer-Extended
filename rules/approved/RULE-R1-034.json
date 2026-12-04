@@ -1,0 +1,170 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-034",
+  "requirement_id": "REQ-R1-034",
+  "title": "Reserved SMP opcode ignored",
+  "description": "Actual DUT receipt of a reserved-code SMP PDU and complete causal observation window required. Graded on protocol responses caused by this opcode only; internal dispatch is not graded. Excludes devices not supporting pairing under 3.3. Effects on an in-progress procedure are not graded (scope limitation).",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.3",
+    "page": 2338,
+    "source": "data/V5.0/SMP.txt:L2387-L2468",
+    "text": "If a packet is received with a Code that is reserved for future use it shall be ignored.",
+    "quote_page": 2338
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "reserved_command"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "pairing_supported"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "reserved_received"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "any": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "received_opcode"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "received_opcode"
+            },
+            "op": "ge",
+            "right": {
+              "const": 15
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "reserved_response_count"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "scope_complete"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "fact_compare": {
+        "left": {
+          "fact": "reserved_response_count"
+        },
+        "op": "gt",
+        "right": {
+          "const": 0
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 50,
+      "printed_page": 2338,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "899e775f3f60a88cc1c09a5fec07297802da0c52d21ae53bcb437b89da5cf693",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "\"Ignored\" is externally defined; counting internal handler dispatch over-specifies the implementation (a default handler that drops the PDU is compliant).",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-034.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "f6641b91bcf74c26cc8a7d013e1dd94fd07ad50b6ba0643c105ab623d4b733ac",
+      "correction_source_sha256": "7c095607fab4a6cce2d1435387d7e35025d49d391ee2cefa705aedfc8cf2d2ba",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

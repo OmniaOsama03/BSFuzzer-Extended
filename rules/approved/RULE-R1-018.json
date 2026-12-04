@@ -1,0 +1,159 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-018",
+  "requirement_id": "REQ-R1-018",
+  "title": "Negotiated encryption key size equals smaller maximum",
+  "description": "Negotiated size is independently observed; maxima must be valid.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.4",
+    "page": 2311,
+    "source": "data/V5.0/SMP.txt:L1029-L1052",
+    "text": "The smaller value of the initiating and responding devices maximum encryption key length parameters shall be used as the encryption key size.",
+    "quote_page": 2311
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "request_max"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_max"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "negotiated_size"
+        },
+        "op": "eq",
+        "right": {
+          "min": [
+            {
+              "fact": "request_max"
+            },
+            {
+              "fact": "response_max"
+            }
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "negotiated_size"
+          },
+          "op": "eq",
+          "right": {
+            "min": [
+              {
+                "fact": "request_max"
+              },
+              {
+                "fact": "response_max"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "original_sha256": "adfa84c1bd726c5865a4c9ae248f3a68dad2cf861d132d417fd045ee0beb21f4",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

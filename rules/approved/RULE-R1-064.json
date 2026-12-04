@@ -1,0 +1,176 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-064",
+  "requirement_id": "REQ-R1-064",
+  "title": "DHKey Check PDU only in LE Secure Connections",
+  "description": "Observed DUT DHKey Check PDU is permitted only when both the exchanged Pairing Request and Pairing Response have the SC flag set (so LE Secure Connections is mandated).",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.7",
+    "page": 2348,
+    "source": "data/V5.0/SMP.txt:L2975-L2992",
+    "text": "This PDU is only used for LE Secure Connections.",
+    "quote_page": 2348
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "dhkey_check"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "bitand": [
+                {
+                  "fact": "request_auth"
+                },
+                {
+                  "const": 8
+                }
+              ]
+            },
+            "op": "eq",
+            "right": {
+              "const": 8
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "bitand": [
+                {
+                  "fact": "response_auth"
+                },
+                {
+                  "const": 8
+                }
+              ]
+            },
+            "op": "eq",
+            "right": {
+              "const": 8
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "bitand": [
+                  {
+                    "fact": "request_auth"
+                  },
+                  {
+                    "const": 8
+                  }
+                ]
+              },
+              "op": "eq",
+              "right": {
+                "const": 8
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "bitand": [
+                  {
+                    "fact": "response_auth"
+                  },
+                  {
+                    "const": 8
+                  }
+                ]
+              },
+              "op": "eq",
+              "right": {
+                "const": 8
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "559d509389558303fc832d3ad249075120c94a3f3310e362f7f369f92c2c8a09",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "Graded against \"actual method\", which is SC whenever the DUT sends this PDU (vacuous). Grade against the SC flags actually exchanged (3.5.1/3.5.2 SC field).",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-064.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "9e13bc1695acc52f503fc12713272b75d75277159c34f0a13feb9b6d6e36dffb",
+      "correction_source_sha256": "55912ff162d30c010312cf3ecc7fbbfda11f837f3b7dbd672611bb719a8f9cab",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-007",
+  "requirement_id": "REQ-R1-007",
+  "title": "Twenty rounds before Stage 2",
+  "description": "SC Passkey Entry with six-digit passkey and verified 20-bit procedure. Complete 20 distinct authentication rounds before progression. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.3",
+    "page": 2321,
+    "source": "data/V5.0/SMP.txt:L1628-L1698",
+    "text": "Steps 3 through 8 are repeated k times for a k-bit Passkey — e.g., k=20 for a 6-digit Passkey (999999=0xF423F).",
+    "quote_page": 2321
+  },
+  "preconditions": [
+    {
+      "logical_context": {
+        "dut_role": "responder",
+        "negotiated_method": "sc_passkey",
+        "passkey_bits": 20
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "logical_rounds_before_stage2": {
+        "required": 20
+      }
+    },
+    "fail": {
+      "not": {
+        "logical_rounds_before_stage2": {
+          "required": 20
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-007",
+    "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    },
+    "evidence_status": "synthetic_logical_evidence_only",
+    "source_check": "source anchor checked; independent semantic approval pending",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "dafbd3c98898bdb17affd82588e08e1d01ffff6a8a8c6ac3d7331134f4a9023b",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

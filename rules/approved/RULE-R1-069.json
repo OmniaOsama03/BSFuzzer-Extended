@@ -1,0 +1,145 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-069",
+  "requirement_id": "REQ-R1-069",
+  "title": "Responder Start Encryption Response encrypted",
+  "description": "Resolved DUT response and actual encryption state.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 6, Part B",
+    "clause": "5.1.3.1",
+    "page": 2664,
+    "source": "data/V5.0/LL.txt:L6996-L7119",
+    "text": "When the Link Layer of the slave receives an LL_START_ENC_RSP PDU it shall transmit an LL_START_ENC_RSP PDU. This packet shall be sent encrypted.",
+    "quote_page": 2666,
+    "reviewed_citation_notes": [
+      "spec.page 2664 is the clause start page; the quoted text is on printed page 2666 (PDF page 134). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "encryption_start"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "initiator_start_rsp_received"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "ll_action"
+            },
+            "op": "eq",
+            "right": {
+              "const": "start_enc_rsp"
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "encrypted"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "ll_action"
+              },
+              "op": "eq",
+              "right": {
+                "const": "start_enc_rsp"
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "encrypted"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "343619815220a8ce67bfb87f65ba2134df6a7f3481b23bfa9923fc6d07dd1b39",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-013",
+  "requirement_id": "REQ-R1-013",
+  "title": "Pairing Failed defined reason encoding",
+  "description": "Observed LE DUT Pairing Failed under Core 5.0. Use a defined Table 3.7 code 0x01 through 0x0E; this does not certify reason applicability. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.5",
+    "page": 2346,
+    "source": "data/V5.0/SMP.txt:L2830-L2935",
+    "text": "The Reason field indicates why the pairing failed. The reason codes are defined in Table 3.7.",
+    "quote_page": 2346,
+    "reviewed_citation_notes": [
+      "Table 3.7 continues on p.2347 (0x08-0x0E); cite both pages."
+    ]
+  },
+  "preconditions": [],
+  "required_events": [
+    {
+      "all": [
+        {
+          "observed_received_field": {
+            "packet": "pairing_failed_pkt",
+            "field": "reason",
+            "at": "any",
+            "position": "unique_matching",
+            "op": ">=",
+            "value": 0
+          }
+        },
+        {
+          "observed_received_field": {
+            "packet": "pairing_failed_pkt",
+            "field": "reason",
+            "at": "any",
+            "position": "unique_matching",
+            "op": "<=",
+            "value": 255
+          }
+        }
+      ]
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "observed_received_field": {
+        "packet": "pairing_failed_pkt",
+        "field": "reason",
+        "at": "any",
+        "position": "unique_matching",
+        "op": "in",
+        "value": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    },
+    "fail": {
+      "not": {
+        "observed_received_field": {
+          "packet": "pairing_failed_pkt",
+          "field": "reason",
+          "at": "any",
+          "position": "unique_matching",
+          "op": "in",
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-013",
+    "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Table 3.7",
+        "printed_pages": [
+          2346,
+          2347
+        ],
+        "pdf_pages_1_based": [
+          58,
+          59
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    },
+    "evidence_status": "observed_field_draft",
+    "source_check": "source anchor checked; independent semantic approval pending",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "b45637c2de23f865f2b119e3d4391f0fe3d2e50ee806555cff48eff7612ecb7a",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-033",
+  "requirement_id": "REQ-R1-033",
+  "title": "End current pairing on Pairing Failed",
+  "description": "After Pairing Failed: positive evidence of further SMP in the same procedure is FAIL; absence is PASS only with an independently complete observation window.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.5",
+    "page": 2346,
+    "source": "data/V5.0/SMP.txt:L2830-L2935",
+    "text": "This is used when there has been a failure during pairing and reports that the pairing procedure has been stopped and no further communication for the current pairing procedure is to occur.",
+    "quote_page": 2346
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_terminal"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "terminal"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_failed"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "dut_smp_after_failure"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "scope_complete"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_smp_after_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "PASS asserted absence of continuation without a complete observation window. PASS now requires scope_complete; FAIL remains positive evidence only.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-033.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "22b5ec2477b9fc9aeda64f95ee4738ab873aff83ef29557f3782e5e10c174473",
+      "correction_source_sha256": "5cf21a9c2a5cddd3e8d2ac4bf0366e1cedc0c71435235da3d1068513c19b3362",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

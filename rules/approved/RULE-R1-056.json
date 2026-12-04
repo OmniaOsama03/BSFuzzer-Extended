@@ -1,0 +1,160 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-056",
+  "requirement_id": "REQ-R1-056",
+  "title": "Distributed keys inherit LTK security properties",
+  "description": "Compare independently recorded SC and MITM security properties of each distributed IRK/CSRK with the actual LTK used to protect distribution. No raw secret keys needed. Scope is the two security-property dimensions in 2.3.1.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.4.3.2",
+    "page": 2332,
+    "source": "data/V5.0/SMP.txt:L2127-L2144",
+    "text": "The security properties of the distributed keys shall be set to the security properties of the LTK that was used to distribute them.",
+    "quote_page": 2332
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "key_distributed"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "distributed_sc"
+            },
+            "op": "eq",
+            "right": {
+              "fact": "ltk_sc"
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "distributed_mitm"
+            },
+            "op": "eq",
+            "right": {
+              "fact": "ltk_mitm"
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "distributed_sc"
+              },
+              "op": "eq",
+              "right": {
+                "fact": "ltk_sc"
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "distributed_mitm"
+              },
+              "op": "eq",
+              "right": {
+                "fact": "ltk_mitm"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "original_sha256": "aa6b8c9fd842df429fac3db1f67748426fbfbe353ad02a1e65b72f948b0345f0",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

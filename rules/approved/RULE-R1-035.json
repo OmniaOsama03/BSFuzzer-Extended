@@ -1,0 +1,137 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-035",
+  "requirement_id": "REQ-R1-035",
+  "title": "Reset timer on Security Request",
+  "description": "Instrumented timer event: the Security Manager Timer was reset in response to this Security Request transmission/reception and is running.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.4",
+    "page": 2339,
+    "source": "data/V5.0/SMP.txt:L2469-L2484",
+    "text": "Upon transmission of the Security Request command or reception of the Security Request command, the Security Manager Timer shall be reset and restarted.",
+    "quote_page": 2339
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timer"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_event"
+        },
+        "op": "eq",
+        "right": {
+          "const": "security_request"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "timer_reset"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "timer_running"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "timer_reset"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "timer_running"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "Exact 0 ms snapshot makes any instrumentation latency a FAIL; spec states an event (reset/restart), not a measured value.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-035.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "5ca0775d702fcd517ce85814a031090409fe0e2b18168c42431afeeb8ffbbfa9",
+      "correction_source_sha256": "e635b2d2f1efdbea602d8f7eab443ce88c6f734e4a736000bcfc2425e031aeeb",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-040",
+  "requirement_id": "REQ-R1-040",
+  "title": "No further SMP on timed-out link",
+  "description": "Observed DUT SMP transmission on the same link after timeout is FAIL; absence is PASS only with an independently complete observation window.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.4",
+    "page": 2339,
+    "source": "data/V5.0/SMP.txt:L2469-L2484",
+    "text": "No further SMP commands shall be sent over the L2CAP Security Manager Channel.",
+    "quote_page": 2339
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timer"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_event"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timeout"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_elapsed_ms"
+        },
+        "op": "ge",
+        "right": {
+          "const": 30000
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "same_link"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "dut_smp_after_timeout"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "scope_complete"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_smp_after_timeout"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  },
+  "status": "approved",
+  "review": {
+    "history": [
+      {
+        "decision": "approved",
+        "by": "OMNIA AND SALWA",
+        "on": "2026-12-04",
+        "notes": "Human reviewer self-attested independent validation with Claude guidance; approval recorded by explicit researcher command."
+      }
+    ]
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "PASS asserted absence of SMP after timeout without a complete observation window.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-040.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "be624b2d8212b22bf53bb5291537414f839deff447a31fef6fd6322f1ace83bf",
+      "correction_source_sha256": "7e2e9a320ad67abe9e51d7a4019a1f09e7f694281a5a6a78520b1800dcc5b739",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}
