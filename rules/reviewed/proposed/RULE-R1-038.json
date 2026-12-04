@@ -1,0 +1,94 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-038",
+  "requirement_id": "REQ-R1-038",
+  "title": "Stop timer on pairing completion",
+  "description": "Internal timer snapshot on completion.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.4",
+    "page": 2339,
+    "source": "data/V5.0/SMP.txt:L2469-L2484",
+    "text": "When a Pairing process completes, the Security Manager Timer shall be stopped.",
+    "quote_page": 2339
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timer"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_event"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_complete"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_running"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "timer_running"
+          },
+          "op": "eq",
+          "right": {
+            "const": false
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "6fe6b1eb6f6712c36ef553d22a263cda91c3d23463ecdf4f281a05bd5a919636",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

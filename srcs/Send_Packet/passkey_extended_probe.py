@@ -172,6 +172,7 @@ def execute_early(sul, *, point: EarlyPoint, seed_bytes: bytes,
     old_timeout = getattr(sul, 'passkey_response_timeout_seconds', None)
     sul.passkey_strict_receive = True
     sul.passkey_response_timeout_seconds = stage_timeout
+    sul.oracle_prefix_exchange_v1 = None
     try:
         trace['stage'] = 'unmutated_prefix'
         replay_passkey_prefix(sul, point.prefix, STAGE31_PREFIX)
@@ -222,6 +223,9 @@ def execute_early(sul, *, point: EarlyPoint, seed_bytes: bytes,
         progress = getattr(sul, 'passkey_progress', {})
         trace['prefix_verified_rounds'] = progress.get('verified_rounds', trace['prefix_verified_rounds'])
         trace['prefix_receive_diagnostics'] = list(getattr(sul, 'passkey_reference_rx_stats', []))
+        prefix_exchange = getattr(sul, 'oracle_prefix_exchange_v1', None)
+        if prefix_exchange is not None:
+            trace['oracle_prefix_exchange_v1'] = prefix_exchange
         if had_strict:
             sul.passkey_strict_receive = old_strict
         else:

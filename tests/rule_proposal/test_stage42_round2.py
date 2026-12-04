@@ -14,7 +14,9 @@ CANDIDATES={int(c['requirement_id'].split('-')[-1]):c for c in catalogue()}
 @pytest.mark.parametrize('case',['pass','fail','missing','not_applicable','missing_scope'])
 def test_each_new_contract(n,case):
     scope,pre,test,base,good,bad,note=CONTRACTS[n]
-    vals={'scope':scope,**base,**(bad if case=='fail' else good)}
+    # These fixtures represent fully observed synthetic occurrences. The new
+    # absence gate needs this explicitly; separate Stage 4.6 tests remove it.
+    vals={'scope':scope,'scope_complete':True,**base,**(bad if case=='fail' else good)}
     if case=='missing':
         for key in good: vals.pop(key,None)
     if case=='not_applicable': vals['scope']='wire_pdu' if scope!='wire_pdu' else 'timer'

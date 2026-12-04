@@ -1,0 +1,219 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-002",
+  "requirement_id": "REQ-R1-002",
+  "title": "Insufficient negotiated key size",
+  "description": "Only a resolved terminal occurrence with competing failure causes independently excluded.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.4",
+    "page": 2311,
+    "source": "data/V5.0/SMP.txt:L1029-L1052",
+    "text": "Both the initiating and responding devices shall check that the resultant encryption key size is not smaller than the minimum key size parameter for that device and if it is, the device shall send the Pairing Failed command with error code \"Encryption Key Size\".",
+    "quote_page": 2311
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_terminal"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "min": [
+            {
+              "fact": "request_max"
+            },
+            {
+              "fact": "response_max"
+            }
+          ]
+        },
+        "op": "lt",
+        "right": {
+          "fact": "dut_min"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "other_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "request_max"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_max"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_min"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "terminal"
+            },
+            "op": "eq",
+            "right": {
+              "const": "pairing_failed"
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "failure_reason"
+            },
+            "op": "eq",
+            "right": {
+              "const": 6
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "terminal"
+              },
+              "op": "eq",
+              "right": {
+                "const": "pairing_failed"
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "failure_reason"
+              },
+              "op": "eq",
+              "right": {
+                "const": 6
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "original_sha256": "0c4c45b6315e66f53a57a9a05d29cce0056ff80b8963a75891d69140e3833a1c",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

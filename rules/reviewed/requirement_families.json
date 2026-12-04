@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "purpose": "Candidate overlap groups for later per-event fault deduplication. Do not merge independent violations or causally related faults automatically; no metrics are computed here.",
+  "groups": [
+    {
+      "rule_ids": [
+        48,
+        49
+      ],
+      "relationship": "same normative sentence, two distribution fields"
+    },
+    {
+      "rule_ids": [
+        94,
+        95
+      ],
+      "relationship": "two outputs of one f5 computation"
+    },
+    {
+      "rule_ids": [
+        35,
+        36
+      ],
+      "relationship": "same timer reset requirement, distinct triggers"
+    },
+    {
+      "rule_ids": [
+        26,
+        28
+      ],
+      "relationship": "nonce freshness in distinct methods"
+    },
+    {
+      "rule_ids": [
+        29,
+        93
+      ],
+      "relationship": "commitment calculation in distinct methods"
+    },
+    {
+      "rule_ids": [
+        55,
+        58,
+        59,
+        62
+      ],
+      "relationship": "potential same unencrypted distribution event"
+    },
+    {
+      "rule_ids": [
+        51,
+        53
+      ],
+      "relationship": "potential same identity ordering fault"
+    },
+    {
+      "rule_ids": [
+        74,
+        63,
+        64
+      ],
+      "relationship": "potential same SC selection fault; preserve independently evidenced faults"
+    },
+    {
+      "rule_ids": [
+        3,
+        22
+      ],
+      "relationship": "potential same legacy selection fault"
+    },
+    {
+      "rule_ids": [
+        16,
+        3
+      ],
+      "relationship": "causal overlap only; not automatic deduplication"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-091",
+  "requirement_id": "REQ-R1-091",
+  "title": "Insufficient resulting security properties require Pairing Failed",
+  "description": "Independent policy/selected-method assessment and resolved response; distinct from minimum encryption key size R002. No assumption MITM flag alone establishes insufficiency.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.1",
+    "page": 2315,
+    "source": "data/V5.0/SMP.txt:L1072-L1364",
+    "text": "If the key generation method does not result in a key that provides sufficient security properties",
+    "quote_page": 2315
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_terminal"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "key_property_insufficient"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "other_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "terminal"
+            },
+            "op": "eq",
+            "right": {
+              "const": "pairing_failed"
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "failure_reason"
+            },
+            "op": "eq",
+            "right": {
+              "const": 3
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "terminal"
+              },
+              "op": "eq",
+              "right": {
+                "const": "pairing_failed"
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "failure_reason"
+              },
+              "op": "eq",
+              "right": {
+                "const": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 27,
+      "printed_page": 2315
+    },
+    "clause_text_sha256": "868b012471cd1f90d5b525c887ecbaf66010410d7a8d4b0f20cea64400c02ceb",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "cc4525f4a6f6edeae2876a5d1ad3aca3c37258327eb5c3b186ed59f6fc9cd4a4",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

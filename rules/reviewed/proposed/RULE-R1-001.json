@@ -1,0 +1,121 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-001",
+  "requirement_id": "REQ-R1-001",
+  "title": "Responder maximum key size",
+  "description": "LE DUT Pairing Response is observed. Advertise a value from 7 through 16 inclusive. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.2",
+    "page": 2342,
+    "source": "data/V5.0/SMP.txt:L2644-L2735",
+    "text": "The maximum key size shall be in the range 7 to 16 octets.",
+    "quote_page": 2343,
+    "reviewed_citation_notes": [
+      "spec.page 2342 is the clause start page; the quoted text is on printed page 2343 (PDF page 55). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [],
+  "required_events": [
+    {
+      "all": [
+        {
+          "observed_received_field": {
+            "packet": "pairing_response_pkt",
+            "field": "max_key_size",
+            "at": "any",
+            "position": "unique_matching",
+            "op": ">=",
+            "value": 0
+          }
+        },
+        {
+          "observed_received_field": {
+            "packet": "pairing_response_pkt",
+            "field": "max_key_size",
+            "at": "any",
+            "position": "unique_matching",
+            "op": "<=",
+            "value": 255
+          }
+        }
+      ]
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "observed_received_field": {
+        "packet": "pairing_response_pkt",
+        "field": "max_key_size",
+        "at": "any",
+        "position": "unique_matching",
+        "op": "in",
+        "value": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      }
+    },
+    "fail": {
+      "not": {
+        "observed_received_field": {
+          "packet": "pairing_response_pkt",
+          "field": "max_key_size",
+          "at": "any",
+          "position": "unique_matching",
+          "op": "in",
+          "value": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-001",
+    "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "evidence_status": "observed_field_draft",
+    "source_check": "source anchor checked; independent semantic approval pending",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "2346982342df5affb793c991ab7db876c09912b7835fe22915601b083e462032",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

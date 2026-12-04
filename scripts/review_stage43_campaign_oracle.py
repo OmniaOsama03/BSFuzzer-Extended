@@ -14,6 +14,7 @@ def main(argv=None):
     source.add_argument('--latest', action='store_true')
     parser.add_argument('--rules', type=Path, required=True)
     parser.add_argument('--draft-diagnostics', action='store_true', help='explicitly diagnostic, never final verdicts')
+    parser.add_argument('--reviewed', action='store_true', help='use Stage 4.6 corrected rule contracts')
     parser.add_argument('--out', type=Path, help='exclusive new JSON report (never overwrite)')
     args = parser.parse_args(argv)
     try:
@@ -24,7 +25,7 @@ def main(argv=None):
             if not choices:
                 raise ValueError('no saved completed campaign')
             folder = choices[-1]
-        report = validate_campaign(folder, args.rules, diagnostic=args.draft_diagnostics)
+        report = validate_campaign(folder, args.rules, diagnostic=args.draft_diagnostics, reviewed=args.reviewed)
         if args.out:
             with args.out.expanduser().open('x', encoding='utf-8') as handle:
                 json.dump(report, handle, indent=2, sort_keys=True)

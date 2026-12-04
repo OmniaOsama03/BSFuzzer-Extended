@@ -1,0 +1,109 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-030",
+  "requirement_id": "REQ-R1-030",
+  "title": "Use final-round nonces for Stage 2",
+  "description": "Responder nonce identity observed at generation and use; does not assume equality of raw repeated values proves reuse.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.3",
+    "page": 2321,
+    "source": "data/V5.0/SMP.txt:L1628-L1698",
+    "text": "At the end of this stage, Na is set to Na20 and Nb is set to Nb20 for use in Authentication Stage 2.",
+    "quote_page": 2322,
+    "reviewed_citation_notes": [
+      "spec.page 2321 is the clause start page; the quoted text is on printed page 2322 (PDF page 34). Add spec.quote_page.",
+      "Quote on p.2322."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "stage2"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_passkey"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "final_nonce_id"
+        },
+        "op": "eq",
+        "right": {
+          "fact": "stage2_nonce_id"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "final_nonce_id"
+          },
+          "op": "eq",
+          "right": {
+            "fact": "stage2_nonce_id"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 34,
+      "printed_page": 2322,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "71d33effbc53ca89073cf93bf0e748a1f8c85c74b5972e996eb367c6f4554626",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

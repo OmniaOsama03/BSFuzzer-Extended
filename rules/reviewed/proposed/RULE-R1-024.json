@@ -1,0 +1,136 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-024",
+  "requirement_id": "REQ-R1-024",
+  "title": "Just Works responder Confirm after public keys",
+  "description": "SC Just Works, DUT responder, one pairing session. Both public keys have been exchanged before the observed responder Confirm. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.2",
+    "page": 2319,
+    "source": "data/V5.0/SMP.txt:L1541-L1622",
+    "text": "Following this the responding device then computes a commitment to the two public keys that have been exchanged and its own nonce value (step 3c).",
+    "quote_page": 2320,
+    "reviewed_citation_notes": [
+      "spec.page 2319 is the clause start page; the quoted text is on printed page 2320 (PDF page 32). Add spec.quote_page.",
+      "Quote is on p.2320; add Figure 2.3 steps 1-4 (p.2319, figure content)."
+    ]
+  },
+  "preconditions": [
+    {
+      "logical_context": {
+        "dut_role": "responder"
+      }
+    },
+    {
+      "logical_context": {
+        "negotiated_method": "sc_just_works"
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "logical_order": {
+            "first": {
+              "kind": "pairing_public_key_pkt",
+              "direction": "initiator_to_responder"
+            },
+            "second": {
+              "kind": "pairing_confirm_pkt",
+              "direction": "responder_to_initiator"
+            },
+            "scope": "jw_exchange"
+          }
+        },
+        {
+          "logical_order": {
+            "first": {
+              "kind": "pairing_public_key_pkt",
+              "direction": "responder_to_initiator"
+            },
+            "second": {
+              "kind": "pairing_confirm_pkt",
+              "direction": "responder_to_initiator"
+            },
+            "scope": "jw_exchange"
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "logical_order": {
+              "first": {
+                "kind": "pairing_public_key_pkt",
+                "direction": "initiator_to_responder"
+              },
+              "second": {
+                "kind": "pairing_confirm_pkt",
+                "direction": "responder_to_initiator"
+              },
+              "scope": "jw_exchange"
+            }
+          },
+          {
+            "logical_order": {
+              "first": {
+                "kind": "pairing_public_key_pkt",
+                "direction": "responder_to_initiator"
+              },
+              "second": {
+                "kind": "pairing_confirm_pkt",
+                "direction": "responder_to_initiator"
+              },
+              "scope": "jw_exchange"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-024",
+    "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 32,
+      "printed_page": 2320,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.3",
+        "printed_pages": [
+          2319
+        ],
+        "pdf_pages_1_based": [
+          31
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    },
+    "evidence_status": "synthetic_logical_evidence_only",
+    "source_check": "source anchor checked; independent semantic approval pending",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "93e961380aa1de68b6c196d328c141b20aff776ffc9d4820722372653cddc9cd",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

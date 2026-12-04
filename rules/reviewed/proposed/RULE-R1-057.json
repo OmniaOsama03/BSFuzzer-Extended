@@ -1,0 +1,123 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-057",
+  "requirement_id": "REQ-R1-057",
+  "title": "Validate identity address only after reconnection",
+  "description": "Internal identity validity decision and reconnection key/address identity independently observed.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.4.3.2",
+    "page": 2332,
+    "source": "data/V5.0/SMP.txt:L2127-L2144",
+    "text": "The BD_ADDR that is received in the Identity Address Information command shall only be considered valid once a reconnection has occurred using the BD_ADDR and LTK generated during that pairing.",
+    "quote_page": 2332
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "identity_validation"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "identity_validated"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "identity_reconnected_with_pairing_ltk"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    "fail": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "identity_reconnected_with_pairing_ltk"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "scope_complete"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "f5c49c6c29fb19f704dd6e75466441d04528d8d24884231dafb55201eee190be",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-019",
+  "requirement_id": "REQ-R1-019",
+  "title": "Reduce generated key to agreed length",
+  "description": "Mask original generated key to negotiated low bits. Synthetic key material only.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.4",
+    "page": 2311,
+    "source": "data/V5.0/SMP.txt:L1029-L1052",
+    "text": "If a key has an encryption key size that is less than 16 octets (128 bits), it shall be created by masking the appropriate MSBs of the generated key to provide a resulting key that has the agreed encryption key size.",
+    "quote_page": 2311
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_use"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "negotiated_size"
+        },
+        "op": "lt",
+        "right": {
+          "const": 16
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "used_key"
+        },
+        "op": "eq",
+        "right": {
+          "lowbits": [
+            {
+              "fact": "generated_key"
+            },
+            {
+              "fact": "negotiated_size"
+            }
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "used_key"
+          },
+          "op": "eq",
+          "right": {
+            "lowbits": [
+              {
+                "fact": "generated_key"
+              },
+              {
+                "fact": "negotiated_size"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "c82cda31570bf141ecb1307ab91f478ad9837757b1f2b31b7bd71bcbd7aeb29d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "e07e5ac3e8eafdfa8681c3bc739948016389fa14d5a9cc6de213644b490a3d1a",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

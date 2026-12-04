@@ -1,0 +1,180 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-050",
+  "requirement_id": "REQ-R1-050",
+  "title": "SC EDIV and Rand zero and not distributed",
+  "description": "SC key distribution performed by the DUT: DUT-internal EDIV and Rand are zero and the DUT does not send Master Identification. Absence of the command is PASS only with a complete Phase 3 window.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.1",
+    "page": 2350,
+    "source": "data/V5.0/SMP.txt:L3033-L3210",
+    "text": "EDIV and Rand shall be set to zero and shall not be distributed.",
+    "quote_page": 2351,
+    "reviewed_citation_notes": [
+      "spec.page 2350 is the clause start page; the quoted text is on printed page 2351 (PDF page 63). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "ediv"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "rand"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "sc_master_id_distributed"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "scope_complete"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "any": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "ediv"
+            },
+            "op": "ne",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "rand"
+            },
+            "op": "ne",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "sc_master_id_distributed"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_review_correction": {
+      "by": "Independent AI-assisted technical audit (not human verification)",
+      "on": "2026-12-04",
+      "reason": "Distribution by the tester could FAIL the DUT; PASS claimed absence of Master Identification without completeness.",
+      "supersedes_content_of": "rules/round3/proposed/RULE-R1-050.json"
+    },
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "CORRECTION_REQUIRED",
+      "original_sha256": "be757c86d94676d0a37dbcd7b08f8c288febc175b81550a073085a667c86feb2",
+      "correction_source_sha256": "90a8bcbb8b262359dfe07cbcbfa979b7ee1e9254bc030acdbd210efef3fa6f77",
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

@@ -494,6 +494,28 @@ def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
         diagnostics = probe.get("prefix_receive_diagnostics", probe.get("receive_diagnostics"))
         meta["host_checkpoints"]["prefix_receive_diagnostics"] = prefix_diagnostics(diagnostics)
         meta["host_checkpoints"]["prefix_history_reconstructed"] = False
+        if "oracle_prefix_exchange_v1" in probe:
+            # The strict host prefix can supply exact request/response bytes,
+            # not delivery, negotiated outcome, or a complete protocol history.
+            prefix_exchange = obj(probe["oracle_prefix_exchange_v1"], "prefix feature exchange")
+            need(set(prefix_exchange) == {"request", "serialized_sha256", "response"} and
+                 not target.startswith("request_"), "unexpected prefix feature exchange")
+            try:
+                prefix_fields = parse_request(prefix_exchange["request"], prefix_exchange["serialized_sha256"])
+                response = parse_record(prefix_exchange["response"])
+                need(prefix_fields is not None and response["command"] == "pairing_response" and
+                     response["full_frame_hash_rechecked"] and bool(response["fields"]) and
+                     prefix_exchange["response"]["active_access_address"] == prefix_exchange["request"]["record"]["active_access_address"],
+                     "invalid prefix feature exchange")
+            except (ValueError, TypeError, KeyError) as exc:
+                raise CampaignEvidenceError("invalid prefix exchange: " + str(exc)) from exc
+            exchanges = [d for d in (diagnostics or []) if d.get("step") == "pairing_request_pkt"]
+            need(len(exchanges) == 1 and exchanges[0].get("outcome") == "expected_received" and
+                 exchanges[0].get("observed_layers", {}).get("SM_Pairing_Response") == 1 and
+                 type(exchanges[0].get("received_frames")) is int and
+                 0 <= prefix_exchange["response"]["frame_index"] < exchanges[0]["received_frames"],
+                 "prefix exchange lacks unique recorded response")
+            meta["oracle_prefix_exchange_v1"] = prefix_exchange
         meta["host_checkpoints"]["reference_checkpoints"] = reference_checkpoints(probe.get("reference_events"))
         if target == "phase3_identity_irk":
             details = obj(probe.get("mutation_evidence"), "phase3 mutation evidence")

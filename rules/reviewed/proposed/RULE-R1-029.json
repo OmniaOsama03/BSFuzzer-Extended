@@ -1,0 +1,118 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-029",
+  "requirement_id": "REQ-R1-029",
+  "title": "Responder Passkey commitment computation",
+  "description": "Expected f4 value independently computed from complete round inputs; this rule compares values, does not implement f4.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.3",
+    "page": 2321,
+    "source": "data/V5.0/SMP.txt:L1628-L1698",
+    "text": "In Steps 3-8, each side commits to each bit of the Passkey, using a long nonce (128 bits)",
+    "quote_page": 2321,
+    "reviewed_citation_notes": [
+      "Add Figure 2.4 step 4b formula (p.2321) and f4 definition (2.2.6) as anchors."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "passkey_round"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_passkey"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "expected_commitment"
+        },
+        "op": "eq",
+        "right": {
+          "fact": "observed_commitment"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "expected_commitment"
+          },
+          "op": "eq",
+          "right": {
+            "fact": "observed_commitment"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    },
+    "clause_text_sha256": "ce456edb3698fd218bea6d31f1c9d52a8dd2f1c176bab27e0a161afe3780727d",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "c9d9df5c362cb17a26830b99532439667b3b6074eb848eeba5459f5642a56a8d",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

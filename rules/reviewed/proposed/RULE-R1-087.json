@@ -1,0 +1,132 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-087",
+  "requirement_id": "REQ-R1-087",
+  "title": "Non-SC responder responder LinkKey flag zero",
+  "description": "Specific LinkKey bit in the named response field when DUT does not support LE SC.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.1",
+    "page": 2350,
+    "source": "data/V5.0/SMP.txt:L3033-L3210",
+    "text": "Devices not supporting LE Secure Connections shall set this bit to zero and ignore it on reception.",
+    "quote_page": 2351,
+    "reviewed_citation_notes": [
+      "spec.page 2350 is the clause start page; the quoted text is on printed page 2351 (PDF page 63). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_seen"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_sc"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "bitand": [
+            {
+              "fact": "response_responder_keys"
+            },
+            {
+              "const": 8
+            }
+          ]
+        },
+        "op": "eq",
+        "right": {
+          "const": 0
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "bitand": [
+              {
+                "fact": "response_responder_keys"
+              },
+              {
+                "const": 8
+              }
+            ]
+          },
+          "op": "eq",
+          "right": {
+            "const": 0
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351
+    },
+    "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "2fac2aa022e2af6b399cfd51fc07795e79f94ab0d573afc7ce9fa614a5777fc2",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

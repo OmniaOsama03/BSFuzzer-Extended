@@ -79,6 +79,22 @@ def send_and_wait_for_passkey_response(sul, name, *, timeout_seconds):
         raise PasskeySetupError("invalid_pairing_request_packet", name)
     # Use the existing controller driver to send the frame ONCE. The standard
     # helper would also work for TX but would return on any incidental RX.
+    # Optional capture of the actual unmutated feature exchange. Do not add
+    # receives or transmissions, retain key material, or alter the prefix.
+    import os
+    capture = None
+    if name == 'pairing_request_pkt' and os.environ.get('BSFUZZ_ORACLE_RX_CAPTURE') == '1':
+        from BSFuzz.srcs.Oracle.adapters.campaign_exchange import capture_request
+        from BSFuzz.srcs.Oracle.adapters.campaign_wire import record_rx
+        from scapy.compat import raw
+        import hashlib
+        try:
+            envelope = capture_request(tx_packet, sul)
+            if envelope and envelope['record'] is not None:
+                capture = {'request': envelope,
+                           'serialized_sha256': hashlib.sha256(raw(tx_packet)).hexdigest()}
+        except Exception:
+            capture = None
     sul.driver.send(tx_packet)
     started = time.monotonic()
     deadline = started + timeout_seconds
@@ -116,6 +132,17 @@ def send_and_wait_for_passkey_response(sul, name, *, timeout_seconds):
                       "LL_TERMINATE_IND"):
             if packet.haslayer(layer):
                 seen[layer] += 1
+        # Capture the received response before the existing handler can alter
+        # any context. This is a host-side observation, not a verdict.
+        if capture is not None and packet.haslayer(expected):
+            try:
+                response = record_rx(data, packet, sul.driver, pc, received_any - 1,
+                                     int((time.monotonic() - started) * 1e9))
+                if response is not None and response['code'] == 2 and response['safe_sdu_hex'] is not None:
+                    sul.oracle_prefix_exchange_v1 = {**capture, 'response': response}
+            except Exception:
+                # Missing evidence must not influence protocol execution.
+                pass
         # Process the RX through the inherited SM/LL handlers BEFORE deciding
         # whether this response satisfies the protocol prerequisite.
         pc.receive_packet_handler(packet)
@@ -144,6 +171,7 @@ def replay_passkey_prefix(sul, prefix, canonical):
     caller, which invokes packet_send_received_fuzz separately.
     """
     prefix = verify_prefix(prefix, canonical)
+    sul.oracle_prefix_exchange_v1 = None  # never reuse an earlier connection
     sul.passkey_progress = {
         "phase": "before_connection", "verified_rounds": 0,
         "dhkey_check_verified": False, "bonding_verified": False,

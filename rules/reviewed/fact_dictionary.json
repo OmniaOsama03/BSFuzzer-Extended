@@ -1,0 +1,2398 @@
+{
+  "format": 1,
+  "scope": "Definitions for all scoped facts referenced by the 100 reviewed drafts. Synthetic observations are fixtures, not proof. Real producers remain exact artifact-backed allowlists; absent producer does not authorize caller-supplied real facts.",
+  "facts": {
+    "actual_key_size": {
+      "definition": "DUT actual LTK size used during subsequent encryption; not the number of nonzero bytes.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-098"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "addr_type": {
+      "definition": "Address Type octet in a DUT Identity Address Information command.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-060",
+        "RULE-R1-061"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "address_kind": {
+      "definition": "DUT actual identity address kind from independent configuration or instrumentation, never from AddrType being graded.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-060",
+        "RULE-R1-061"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "public",
+        "static_random"
+      ]
+    },
+    "after_pause": {
+      "definition": "Encryption-start procedure follows an observed encryption pause on the same link.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-010",
+        "RULE-R1-065"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "computed_dhkey_check": {
+      "definition": "Actual DUT f6 DHKey Check calculation result for same scoped operation, not tester expectation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-096"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "computed_ltk": {
+      "definition": "Actual DUT f5 LTK calculation result for same scoped operation, not tester expectation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-095"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "computed_mackey": {
+      "definition": "Actual DUT f5 MacKey calculation result for same scoped operation, not tester expectation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-094"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "computed_session_key": {
+      "definition": "Actual DUT AES session key calculation result for same scoped operation, not tester expectation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-101"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "confirm_matches": {
+      "definition": "Independent comparison of the initiator Confirm value with the value required by the actual received Random and round context; false is a comparison result, not absence.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-097"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "crypto_operation": {
+      "definition": "Exact scoped DUT calculation/use operation, established by instrumentation; not an operation inferred from a matching result.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-093",
+        "RULE-R1-094",
+        "RULE-R1-095",
+        "RULE-R1-096",
+        "RULE-R1-101",
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "f4_jw",
+        "f5",
+        "f6_responder",
+        "ll_session_key",
+        "ll_packet_key"
+      ]
+    },
+    "dhkey_matches": {
+      "definition": "Independent comparison of the initiator DHKey Check received by DUT against the reference for this procedure.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-032"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distributed_mitm": {
+      "definition": "Actual security DB MITM property of the distributed key.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-056"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distributed_sc": {
+      "definition": "Actual security DB SC property of the distributed key.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-056"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distribution_adjacent": {
+      "definition": "Two logical distribution messages are adjacent in the independently established distribution history.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-053"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distribution_completed": {
+      "definition": "The scoped key distribution procedure completed; not inferred merely from silence or the presence of one key message.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-051",
+        "RULE-R1-052"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distribution_distinct": {
+      "definition": "The two scoped messages are distinct logical messages, not retransmitted frames.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-053"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "distribution_first": {
+      "definition": "Role and command of first distinct observed distribution message.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-053"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "responder_identity_information",
+        "responder_identity_address_information",
+        "responder_signing_information",
+        "initiator_identity_information",
+        "initiator_identity_address_information",
+        "initiator_signing_information"
+      ]
+    },
+    "distribution_second": {
+      "definition": "Role and command of second distinct observed distribution message.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-053"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "responder_identity_information",
+        "responder_identity_address_information",
+        "responder_signing_information",
+        "initiator_identity_information",
+        "initiator_identity_address_information",
+        "initiator_signing_information"
+      ]
+    },
+    "dut_min": {
+      "definition": "DUT minimum encryption key size configuration, recorded independently of advertised or used size; an octet even if invalid.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-088"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_mitm": {
+      "definition": "DUT application security policy requests MITM; not the advertised bit being graded.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-015"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_oob": {
+      "definition": "DUT holds peer OOB authentication data; not the exchanged OOB flag.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-017",
+        "RULE-R1-045"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_pairing_failed_tx": {
+      "definition": "DUT transmitted Pairing Failed for the scoped trigger; false requires complete scoped history.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-097"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_sc": {
+      "definition": "DUT support for LE SC, independently established configuration/capability; not the transmitted SC flag.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-003",
+        "RULE-R1-016",
+        "RULE-R1-074",
+        "RULE-R1-086",
+        "RULE-R1-087"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_signing_information_sent": {
+      "definition": "DUT responder transmitted Signing Information in the scoped completed Phase 3; false requires completeness.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-052"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_smp_after_failure": {
+      "definition": "DUT transmitted a distinct continuation of the same failed pairing procedure, not a retransmission or a new procedure.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-033"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [
+        "post_failure"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_smp_after_timeout": {
+      "definition": "DUT transmitted SMP on the timed-out physical link after the independently established timeout.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-040"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "dut_tx": {
+      "definition": "Scoped message is attributed to the DUT, not the tester. Current live contracts use host RX on a correlated active link, not independent RF attribution.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-050",
+        "RULE-R1-051",
+        "RULE-R1-054",
+        "RULE-R1-055",
+        "RULE-R1-058",
+        "RULE-R1-059",
+        "RULE-R1-060",
+        "RULE-R1-061",
+        "RULE-R1-062",
+        "RULE-R1-063",
+        "RULE-R1-064",
+        "RULE-R1-075",
+        "RULE-R1-076",
+        "RULE-R1-077",
+        "RULE-R1-078",
+        "RULE-R1-079",
+        "RULE-R1-080",
+        "RULE-R1-081",
+        "RULE-R1-082",
+        "RULE-R1-083",
+        "RULE-R1-084",
+        "RULE-R1-085"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence",
+        "sc_command"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ediv": {
+      "definition": "DUT actual EDIV associated with scoped SC key distribution; not inferred from SC requirement.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-050"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 16
+    },
+    "elapsed_ms": {
+      "definition": "Elapsed time from scoped preceding failure to the actual accepted or DUT-initiated subsequent attempt.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-042"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "enc_req_received": {
+      "definition": "DUT receipt of the scoped LL encryption request established by delivery evidence; host send alone insufficient.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-066",
+        "RULE-R1-100"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "encrypted": {
+      "definition": "Actual scoped packet encryption status, established through verified encryption/decryption evidence or DUT instrumentation.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-068",
+        "RULE-R1-069",
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "encryption_active": {
+      "definition": "Encryption procedure actually in progress at observed Security Request transmission.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-044"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "encryption_info_sent": {
+      "definition": "DUT transmitted Encryption Information in scoped SC Phase 3; false requires complete window.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-099"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "encryption_start_active": {
+      "definition": "Actual LL encryption-start procedure in progress at the trigger.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-071",
+        "RULE-R1-072"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "encryption_supported": {
+      "definition": "DUT LL encryption feature capability from independent configuration/feature evidence.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-010",
+        "RULE-R1-066",
+        "RULE-R1-100"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "error_code": {
+      "definition": "ErrorCode of the DUT LL response associated with the scoped trigger, not an application error.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-010",
+        "RULE-R1-065",
+        "RULE-R1-100"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "established_session_key": {
+      "definition": "Actual independently established session key for this connection, not a value copied from the packet-key observation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "event_first": {
+      "definition": "Independently established event position within the same occurrence: request receipt for R021, Identity Information for R051.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-021",
+        "RULE-R1-051"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "event_second": {
+      "definition": "Independently established event position: DUT response TX for R021, DUT Identity Address Information TX for R051.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-021",
+        "RULE-R1-051"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "existing_key_id": {
+      "definition": "Identity of existing security record selected for the scoped encryption request.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "existing_key_mitm": {
+      "definition": "Actual MITM security property of that existing security record.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "expected_commitment": {
+      "definition": "Independent reference f4 commitment calculated from actual scoped inputs, not copied from observed DUT result.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-029",
+        "RULE-R1-093"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "expected_dhkey_check": {
+      "definition": "Independent reference f6 DHKey Check calculated from actual scoped inputs, not copied from observed DUT result.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-096"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "expected_ltk": {
+      "definition": "Independent reference f5 LTK calculated from actual scoped inputs, not copied from observed DUT result.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-095"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "expected_mackey": {
+      "definition": "Independent reference f5 MacKey calculated from actual scoped inputs, not copied from observed DUT result.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-094"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "expected_session_key": {
+      "definition": "Independent reference AES session key calculated from actual scoped inputs, not copied from observed DUT result.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-101"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "failure_reason": {
+      "definition": "Reason octet of DUT-transmitted Pairing Failed for the scoped trigger, not tester transmission or GAP callback.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-020",
+        "RULE-R1-091"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "final_nonce_id": {
+      "definition": "Generation identity of actual final-round nonce; not a round number or inferred value.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-030"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "generated_key": {
+      "definition": "Actual generated unmasked DUT key associated with scoped negotiation.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-019"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "generated_key_encryption": {
+      "definition": "Verified encryption with the key generated by the scoped pairing procedure, not merely an encryption flag.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-055",
+        "RULE-R1-058",
+        "RULE-R1-059",
+        "RULE-R1-062"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "growth_factor": {
+      "definition": "Independent implementation policy for exponential repeated-attempt waiting, not fitted from the tested outcome.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "h7_supported": {
+      "definition": "DUT support for h7 established independently of its CT2 bit.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-073"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "host_disconnect_event": {
+      "definition": "DUT local Host disconnection notification for scoped unexpected LL PDU; not tester log.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-072"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "host_encryption_event": {
+      "definition": "DUT local Host encryption-complete notification for scoped procedure.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-070"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "host_error_code": {
+      "definition": "DUT local Host notification error code, independently mapped from the relevant HCI event.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-072"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "identity_negotiated": {
+      "definition": "Responder IdKey bit of actual Pairing Response for the scoped procedure.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-051",
+        "RULE-R1-054"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "identity_reconnected_with_pairing_ltk": {
+      "definition": "Independent evidence that identity validation follows reconnection using that pairing LTK.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-057"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "identity_validated": {
+      "definition": "Actual DUT internal identity-address validity decision.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-057"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "initiator_start_rsp_received": {
+      "definition": "DUT receipt of initiator LL_START_ENC_RSP in scoped procedure, not host send alone.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-069"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "intervening_ll_actions": {
+      "definition": "Number of distinct intervening DUT LL actions between trigger and observed state transition.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-071"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "invalid_parameters": {
+      "definition": "Independent specification classifier of received tester SMP input; not derived from DUT error reason.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-020"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "key_command": {
+      "definition": "Actual scoped DUT key-distribution command, not an expected command.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-054",
+        "RULE-R1-058",
+        "RULE-R1-059",
+        "RULE-R1-060",
+        "RULE-R1-061",
+        "RULE-R1-062"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "encryption_information",
+        "master_identification",
+        "identity_information",
+        "identity_address_information",
+        "signing_information"
+      ]
+    },
+    "key_distributed": {
+      "definition": "Actual key-distribution occurrence from DUT security records or independently associated message evidence.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-056"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "key_mitm_checked": {
+      "definition": "DUT actually checked the existing key MITM property for this request.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "key_property_insufficient": {
+      "definition": "Independent determination that available association/security properties do not meet requested requirements; not inferred from rejection.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-091"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "keypress_action": {
+      "definition": "Actual scoped user/key entry action from DUT instrumentation.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "started",
+        "digit_entered",
+        "digit_erased",
+        "cleared",
+        "completed"
+      ]
+    },
+    "keypress_action_occurred": {
+      "definition": "Actual keypress action occurred; not predicted from pairing method.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "keypress_notification_count": {
+      "definition": "Count of DUT notifications attributable to the scoped keypress action in complete history.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "keypress_notifications": {
+      "definition": "Count of DUT notifications attributable to processing exchanged keypress flag in the scoped non-Passkey occurrence.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-023"
+      ],
+      "absence_value": 0,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "keypress_state_updates": {
+      "definition": "Count of DUT state effects attributable to processing exchanged keypress flag in that occurrence.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-023"
+      ],
+      "absence_value": 0,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ll_action": {
+      "definition": "DUT LL action after scoped trigger: Host negative LTK reply for R010/R065, request receipt for R066/R100, key calculation for R067, scoped encryption-start action for R068/R069.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-010",
+        "RULE-R1-065",
+        "RULE-R1-066",
+        "RULE-R1-067",
+        "RULE-R1-068",
+        "RULE-R1-069",
+        "RULE-R1-100"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "reject",
+        "reject_ext",
+        "terminate",
+        "enc_rsp",
+        "start_enc_req",
+        "start_enc_rsp",
+        "other"
+      ]
+    },
+    "ll_encryption_completed": {
+      "definition": "Actual completion of scoped LL encryption procedure, not host configuration.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-070"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ll_state_after": {
+      "definition": "DUT controller state after independently classified trigger.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-071"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "connection",
+        "standby",
+        "other"
+      ]
+    },
+    "ll_state_before": {
+      "definition": "DUT controller state at trigger.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-071",
+        "RULE-R1-072"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "connection",
+        "standby",
+        "other"
+      ]
+    },
+    "local_failure_notified": {
+      "definition": "DUT local higher-layer failure notification for scoped SMP timeout.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-039"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ltk_available": {
+      "definition": "Actual key availability for this peer and encryption procedure; independent bond-store/HCI evidence.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-010",
+        "RULE-R1-065",
+        "RULE-R1-067",
+        "RULE-R1-098",
+        "RULE-R1-101"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ltk_mitm": {
+      "definition": "Actual security DB MITM property of corresponding LTK.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-056"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "ltk_sc": {
+      "definition": "Actual security DB SC property of corresponding LTK.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-056"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "method": {
+      "definition": "Actual association method executed by DUT, independent of policy and mandated method; absent if ambiguous.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-003",
+        "RULE-R1-022",
+        "RULE-R1-023",
+        "RULE-R1-026",
+        "RULE-R1-028",
+        "RULE-R1-029",
+        "RULE-R1-030",
+        "RULE-R1-032",
+        "RULE-R1-050",
+        "RULE-R1-053",
+        "RULE-R1-054",
+        "RULE-R1-055",
+        "RULE-R1-056",
+        "RULE-R1-057",
+        "RULE-R1-074",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-092",
+        "RULE-R1-093",
+        "RULE-R1-094",
+        "RULE-R1-095",
+        "RULE-R1-096",
+        "RULE-R1-097",
+        "RULE-R1-098",
+        "RULE-R1-099"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "sc_just_works",
+        "sc_passkey",
+        "sc_numeric_comparison",
+        "sc_oob",
+        "legacy"
+      ]
+    },
+    "mitm_only_check": {
+      "definition": "Scope restriction: instrumented check is specifically the MITM property component, not entire GAP policy.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "mitm_requested": {
+      "definition": "Actual MITM request in scoped Security Request, independently parsed from its AuthReq.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-045",
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "negotiated_size": {
+      "definition": "Actual encryption key size selected/used by DUT, independent of min(request_max,response_max); represent invalid octets.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-018",
+        "RULE-R1-019",
+        "RULE-R1-098"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "new_attempt": {
+      "definition": "Independently identified distinct subsequent pairing attempt, not arbitrary retransmission.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-009",
+        "RULE-R1-041"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "next_wait_ms": {
+      "definition": "Actual next enforced wait interval from repeated-attempt policy instrumentation.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "no_decay": {
+      "definition": "No applicable decay/reset of waiting interval between scoped failures, independently established.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "non_jw_requested": {
+      "definition": "Actual Security Request asks for security beyond Just Works as scoped by R047.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "nonce_generated": {
+      "definition": "DUT actually generated fresh nonce in scoped occurrence; generation provenance required.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-026",
+        "RULE-R1-028"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "nonce_generation_id": {
+      "definition": "Unique instrumented generation identity of nonce for this occurrence.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-026",
+        "RULE-R1-028"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "nonce_use_observed": {
+      "definition": "Actual nonce use in scope independently observed.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-026",
+        "RULE-R1-028"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "observed_commitment": {
+      "definition": "Actual DUT commitment value in the scoped round/exchange, not a reference value.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-029",
+        "RULE-R1-093"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "other_failure": {
+      "definition": "Presence of competing independently established failure cause; false requires complete relevant scope and exclusion of alternatives.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-020",
+        "RULE-R1-066",
+        "RULE-R1-067",
+        "RULE-R1-091"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "pairing_active": {
+      "definition": "Actual pairing procedure active when DUT sends scoped Security Request.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-044"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "pairing_continued": {
+      "definition": "DUT advanced the scoped attempt; false requires observed rejection/termination or independently complete scope, not host silence.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-009",
+        "RULE-R1-022",
+        "RULE-R1-041",
+        "RULE-R1-042",
+        "RULE-R1-074",
+        "RULE-R1-089",
+        "RULE-R1-090"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "pairing_supported": {
+      "definition": "DUT supports pairing, from independent configuration/capability.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-034"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "passkey_capable": {
+      "definition": "DUT IO capability permits Passkey Entry for at least one peer capability in Table 2.8; independently established IO capability.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-045"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "peer_sc": {
+      "definition": "Tester actual SC capability independent of DUT behavior; not DUT response flag.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-003",
+        "RULE-R1-074"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "phase": {
+      "definition": "First protocol phase of scoped distinct new attempt, established from actual messages; not planned phase.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-009"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "feature_exchange",
+        "authentication1",
+        "authentication2",
+        "key_distribution"
+      ]
+    },
+    "phase3_started": {
+      "definition": "Actual scoped key distribution started; for R055 the graded occurrence is DUT transmission.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-055",
+        "RULE-R1-099"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "previous_wait_ms": {
+      "definition": "Actual enforced previous waiting interval in same-claimant sequence.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "prior_ack": {
+      "definition": "Evidence for scoped LL request acknowledgement, not host send.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-066"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "prior_pairing_failed": {
+      "definition": "Prior independently observed pairing failure for scoped later attempt.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-009"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "rand": {
+      "definition": "DUT actual Rand associated with scoped SC key distribution.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-050"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 64
+    },
+    "received_opcode": {
+      "definition": "SMP Code of command actually delivered to DUT.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-034"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "reject_opcode": {
+      "definition": "RejectOpcode field of DUT LL_REJECT_EXT_IND for scoped trigger.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-010"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_auth": {
+      "definition": "AuthReq octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-022",
+        "RULE-R1-046",
+        "RULE-R1-063",
+        "RULE-R1-064",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "sc_command"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_initiator_keys": {
+      "definition": "Initiator Key Distribution octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-048"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_iocap": {
+      "definition": "IO capability octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-090"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_max": {
+      "definition": "Maximum Encryption Key Size octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-018"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_oob": {
+      "definition": "OOB data flag octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-022",
+        "RULE-R1-089",
+        "RULE-R1-090"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_received": {
+      "definition": "Actual DUT receipt of the scoped security-related request, not host send.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "request_responder_keys": {
+      "definition": "Responder Key Distribution octet exactly as present in tester serialized Pairing Request; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-049"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "reserved_received": {
+      "definition": "Actual receipt of reserved-code SMP command by DUT.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-034"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "reserved_response_count": {
+      "definition": "Count of DUT responses causally attributable to scoped reserved command; zero requires complete causal window.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-034"
+      ],
+      "absence_value": 0,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_auth": {
+      "definition": "AuthReq octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-015",
+        "RULE-R1-016",
+        "RULE-R1-022",
+        "RULE-R1-063",
+        "RULE-R1-064",
+        "RULE-R1-073",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "sc_command"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_initiator_keys": {
+      "definition": "Initiator Key Distribution octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-048",
+        "RULE-R1-086"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_iocap": {
+      "definition": "IO capability octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-090",
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_max": {
+      "definition": "Maximum Encryption Key Size octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-018"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_oob": {
+      "definition": "OOB data flag octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-017",
+        "RULE-R1-022",
+        "RULE-R1-089",
+        "RULE-R1-090"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_responder_keys": {
+      "definition": "Responder Key Distribution octet exactly as present in host-attributed DUT Pairing Response; never substituted with policy or expected behavior.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-049",
+        "RULE-R1-087"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "response_seen": {
+      "definition": "A uniquely associated DUT Pairing Response was observed.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-015",
+        "RULE-R1-016",
+        "RULE-R1-017",
+        "RULE-R1-021",
+        "RULE-R1-048",
+        "RULE-R1-049",
+        "RULE-R1-073",
+        "RULE-R1-086",
+        "RULE-R1-087"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "role": {
+      "definition": "Actual protocol role of DUT for scoped occurrence; supported exchange context is responder on attributed link.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-003",
+        "RULE-R1-010",
+        "RULE-R1-015",
+        "RULE-R1-016",
+        "RULE-R1-017",
+        "RULE-R1-018",
+        "RULE-R1-021",
+        "RULE-R1-022",
+        "RULE-R1-023",
+        "RULE-R1-026",
+        "RULE-R1-028",
+        "RULE-R1-029",
+        "RULE-R1-030",
+        "RULE-R1-032",
+        "RULE-R1-044",
+        "RULE-R1-045",
+        "RULE-R1-046",
+        "RULE-R1-047",
+        "RULE-R1-048",
+        "RULE-R1-049",
+        "RULE-R1-052",
+        "RULE-R1-053",
+        "RULE-R1-065",
+        "RULE-R1-066",
+        "RULE-R1-067",
+        "RULE-R1-068",
+        "RULE-R1-069",
+        "RULE-R1-073",
+        "RULE-R1-074",
+        "RULE-R1-086",
+        "RULE-R1-087",
+        "RULE-R1-088",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-091",
+        "RULE-R1-092",
+        "RULE-R1-093",
+        "RULE-R1-094",
+        "RULE-R1-095",
+        "RULE-R1-096",
+        "RULE-R1-097",
+        "RULE-R1-098",
+        "RULE-R1-099",
+        "RULE-R1-100",
+        "RULE-R1-101",
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "feature_exchange"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "responder",
+        "initiator"
+      ]
+    },
+    "same_claimant": {
+      "definition": "Identity of claimant independently associated across attempts.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-042"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "same_claimant_failure": {
+      "definition": "Subsequent failure from the same independently identified claimant.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "same_link": {
+      "definition": "Same physical connection instance, not just equal reused access address.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-040",
+        "RULE-R1-041"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "sc_master_id_distributed": {
+      "definition": "DUT sent Master Identification in scoped SC Phase 3; false requires complete distribution history.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-050"
+      ],
+      "absence_value": false,
+      "absence_requires_scope_complete": true,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "scope": {
+      "definition": "Independently delimited occurrence type; not inferred from expected DUT behavior.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-003",
+        "RULE-R1-009",
+        "RULE-R1-010",
+        "RULE-R1-015",
+        "RULE-R1-016",
+        "RULE-R1-017",
+        "RULE-R1-018",
+        "RULE-R1-019",
+        "RULE-R1-020",
+        "RULE-R1-021",
+        "RULE-R1-022",
+        "RULE-R1-023",
+        "RULE-R1-026",
+        "RULE-R1-028",
+        "RULE-R1-029",
+        "RULE-R1-030",
+        "RULE-R1-032",
+        "RULE-R1-033",
+        "RULE-R1-034",
+        "RULE-R1-035",
+        "RULE-R1-036",
+        "RULE-R1-037",
+        "RULE-R1-038",
+        "RULE-R1-039",
+        "RULE-R1-040",
+        "RULE-R1-041",
+        "RULE-R1-042",
+        "RULE-R1-043",
+        "RULE-R1-044",
+        "RULE-R1-045",
+        "RULE-R1-046",
+        "RULE-R1-047",
+        "RULE-R1-048",
+        "RULE-R1-049",
+        "RULE-R1-050",
+        "RULE-R1-051",
+        "RULE-R1-052",
+        "RULE-R1-053",
+        "RULE-R1-054",
+        "RULE-R1-055",
+        "RULE-R1-056",
+        "RULE-R1-057",
+        "RULE-R1-058",
+        "RULE-R1-059",
+        "RULE-R1-060",
+        "RULE-R1-061",
+        "RULE-R1-062",
+        "RULE-R1-063",
+        "RULE-R1-064",
+        "RULE-R1-065",
+        "RULE-R1-066",
+        "RULE-R1-067",
+        "RULE-R1-068",
+        "RULE-R1-069",
+        "RULE-R1-070",
+        "RULE-R1-071",
+        "RULE-R1-072",
+        "RULE-R1-073",
+        "RULE-R1-074",
+        "RULE-R1-075",
+        "RULE-R1-076",
+        "RULE-R1-077",
+        "RULE-R1-078",
+        "RULE-R1-079",
+        "RULE-R1-080",
+        "RULE-R1-081",
+        "RULE-R1-082",
+        "RULE-R1-083",
+        "RULE-R1-084",
+        "RULE-R1-085",
+        "RULE-R1-086",
+        "RULE-R1-087",
+        "RULE-R1-088",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-091",
+        "RULE-R1-092",
+        "RULE-R1-093",
+        "RULE-R1-094",
+        "RULE-R1-095",
+        "RULE-R1-096",
+        "RULE-R1-097",
+        "RULE-R1-098",
+        "RULE-R1-099",
+        "RULE-R1-100",
+        "RULE-R1-101",
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence",
+        "feature_exchange",
+        "post_failure",
+        "sc_command"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "feature_exchange",
+        "pairing_terminal",
+        "confirm_check",
+        "dhkey_check",
+        "restart",
+        "key_use",
+        "invalid_command",
+        "security_request",
+        "key_distribution",
+        "identity_validation",
+        "timer",
+        "encryption_start",
+        "wire_pdu",
+        "just_works",
+        "passkey_round",
+        "stage2",
+        "repeat_attempt",
+        "nonce_use",
+        "reserved_command",
+        "security_check",
+        "association_selection",
+        "key_policy",
+        "crypto_calculation"
+      ]
+    },
+    "scope_complete": {
+      "definition": "Independently established complete observation of this occurrence, with its boundaries and capture integrity; a timeout alone is not completeness.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-023",
+        "RULE-R1-026",
+        "RULE-R1-028",
+        "RULE-R1-033",
+        "RULE-R1-034",
+        "RULE-R1-039",
+        "RULE-R1-040",
+        "RULE-R1-043",
+        "RULE-R1-046",
+        "RULE-R1-047",
+        "RULE-R1-050",
+        "RULE-R1-052",
+        "RULE-R1-053",
+        "RULE-R1-056",
+        "RULE-R1-057",
+        "RULE-R1-070",
+        "RULE-R1-071",
+        "RULE-R1-072",
+        "RULE-R1-088",
+        "RULE-R1-089",
+        "RULE-R1-090",
+        "RULE-R1-091",
+        "RULE-R1-092",
+        "RULE-R1-093",
+        "RULE-R1-094",
+        "RULE-R1-095",
+        "RULE-R1-096",
+        "RULE-R1-097",
+        "RULE-R1-098",
+        "RULE-R1-099",
+        "RULE-R1-100",
+        "RULE-R1-101",
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_check_count": {
+      "definition": "Number of actual DUT security checks attributable to the scoped trigger, zero requires complete instrumentation.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_check_result": {
+      "definition": "Actual result of DUT security check, not independently expected result.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_checked_auth": {
+      "definition": "AuthReq operand actually inspected by DUT security check.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-046"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_checked_key_id": {
+      "definition": "Security DB key identity actually inspected by DUT.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_request_sent": {
+      "definition": "DUT sent the scoped Security Request.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "security_trigger": {
+      "definition": "Actual received request associated with the previous Security Request.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-046",
+        "RULE-R1-047"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "pairing_request",
+        "encryption_request"
+      ]
+    },
+    "selected_nonce_generation_id": {
+      "definition": "Generation identity of nonce actually selected/used by DUT in the scoped occurrence.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-026",
+        "RULE-R1-028"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "session_key_calculated": {
+      "definition": "Actual DUT session-key calculation completed for scoped procedure.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-067"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "session_key_used": {
+      "definition": "Key actually supplied to DUT encryption engine for scoped packet.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-102"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "signing_negotiated": {
+      "definition": "Responder SignKey bit in actual Pairing Response of scoped pairing.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-052",
+        "RULE-R1-054"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "special_cases_excluded": {
+      "definition": "Independent classifier excluded all specific alternative responses, including reserved opcodes, pairing not supported, insufficient negotiated size, unavailable OOB and unmet authentication requirements.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-020"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "stage2_nonce_id": {
+      "definition": "Generation identity of nonce actually used during Stage 2.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-030"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "subsequent_encryption": {
+      "definition": "Actual subsequent encryption procedure using previously distributed key, not original pairing encryption.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-098"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "terminal": {
+      "definition": "DUT-side terminal or continuing behavior for scoped trigger, established from observed DUT outcome; tester Pairing Failed is separate.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-002",
+        "RULE-R1-020",
+        "RULE-R1-032",
+        "RULE-R1-033",
+        "RULE-R1-091"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "post_failure"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "success",
+        "pairing_failed",
+        "aborted",
+        "continued"
+      ]
+    },
+    "timer_elapsed_ms": {
+      "definition": "Actual elapsed time on DUT SMP timer for scoped event, not arbitrary host receive timeout.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-039",
+        "RULE-R1-040",
+        "RULE-R1-041"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "timer_event": {
+      "definition": "Actual DUT timer-relevant trigger event within scoped occurrence.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-035",
+        "RULE-R1-036",
+        "RULE-R1-037",
+        "RULE-R1-038",
+        "RULE-R1-039",
+        "RULE-R1-040",
+        "RULE-R1-041"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "security_request",
+        "pairing_request",
+        "smp_queued",
+        "pairing_complete",
+        "timeout"
+      ]
+    },
+    "timer_reset": {
+      "definition": "Actual DUT SMP timer reset operation associated with trigger; false means independently instrumented non-reset.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-035",
+        "RULE-R1-036",
+        "RULE-R1-037"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "timer_running": {
+      "definition": "Actual DUT SMP timer state after scoped trigger.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-035",
+        "RULE-R1-036",
+        "RULE-R1-038"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "unexpected_pdu_received": {
+      "definition": "Independently classified unexpected LL data-channel PDU actually received during encryption start.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-071",
+        "RULE-R1-072"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "used_key": {
+      "definition": "Actual key used by DUT after masking scoped generated key.",
+      "domain": "WIDE",
+      "rule_ids": [
+        "RULE-R1-019"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "bits": 128
+    },
+    "wait_cap_ms": {
+      "definition": "Configured maximum enforced waiting interval of the DUT repeated-attempt policy.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-043"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "waiting_ms": {
+      "definition": "Required implementation-specific waiting interval for the scoped failure, independently established.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-042"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "wire_command": {
+      "definition": "Opcode of complete scoped SMP SDU, not a planned packet name.",
+      "domain": "ENUM",
+      "rule_ids": [
+        "RULE-R1-063",
+        "RULE-R1-064",
+        "RULE-R1-075",
+        "RULE-R1-076",
+        "RULE-R1-077",
+        "RULE-R1-078",
+        "RULE-R1-079",
+        "RULE-R1-080",
+        "RULE-R1-081",
+        "RULE-R1-082",
+        "RULE-R1-083",
+        "RULE-R1-084",
+        "RULE-R1-085"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence",
+        "sc_command"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true,
+      "enum_values": [
+        "pairing_response",
+        "pairing_confirm",
+        "pairing_random",
+        "pairing_failed",
+        "public_key",
+        "dhkey_check",
+        "keypress",
+        "identity_information",
+        "identity_address_information",
+        "signing_information",
+        "security_request",
+        "encryption_information",
+        "master_identification"
+      ]
+    },
+    "wire_complete": {
+      "definition": "Complete scoped SDU structure available; does not imply session history completeness.",
+      "domain": "BOOL",
+      "rule_ids": [
+        "RULE-R1-075",
+        "RULE-R1-076",
+        "RULE-R1-077",
+        "RULE-R1-078",
+        "RULE-R1-079",
+        "RULE-R1-080",
+        "RULE-R1-081",
+        "RULE-R1-082",
+        "RULE-R1-083",
+        "RULE-R1-084",
+        "RULE-R1-085"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "wire_length": {
+      "definition": "Observed SMP SDU length including Code, excluding LL/L2CAP headers.",
+      "domain": "INTEGER",
+      "rule_ids": [
+        "RULE-R1-076",
+        "RULE-R1-077",
+        "RULE-R1-078",
+        "RULE-R1-079",
+        "RULE-R1-080",
+        "RULE-R1-081",
+        "RULE-R1-082",
+        "RULE-R1-083",
+        "RULE-R1-084",
+        "RULE-R1-085"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    },
+    "wire_notification_type": {
+      "definition": "Notification Type octet of actual Keypress Notification.",
+      "domain": "OCTET",
+      "rule_ids": [
+        "RULE-R1-075",
+        "RULE-R1-092"
+      ],
+      "absence_value": null,
+      "absence_requires_scope_complete": false,
+      "implemented_campaign_producers": [
+        "wire_occurrence"
+      ],
+      "synthetic_fixture_allowed": true,
+      "reference_required": true
+    }
+  }
+}

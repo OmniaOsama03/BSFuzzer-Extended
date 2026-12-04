@@ -1,0 +1,2458 @@
+{
+  "format": 1,
+  "active_drafts": 100,
+  "campaign_contracts": 21,
+  "excluded_from_collection": 2,
+  "hardware_certified": false,
+  "rules": [
+    {
+      "rule_id": "RULE-R1-001",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "field": "max_key_size",
+        "kind": "field",
+        "rule_sha256": "5bc6f30ae1259d377cbe27b168a5122957702375870624adf6780a26a07881bf"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "One host-attributed DUT Pairing Response with retained SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed field of a host-received, host-attributed DUT Pairing Response; attribution is host-side, not independent RF.",
+      "referenced_facts": [],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-002",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Serialized Pairing Request max key size",
+        "DUT Pairing Response max key size (if sent)",
+        "DUT minimum key size (configuration)",
+        "DUT-transmitted Pairing Failed reason",
+        "Exclusion of other failure causes in a complete window"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG9",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Key sizes and reason directly observed; dut_min from configuration; other_failure needs a complete window.",
+      "referenced_facts": [
+        "dut_min",
+        "failure_reason",
+        "other_failure",
+        "request_max",
+        "response_max",
+        "role",
+        "scope",
+        "terminal"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-003",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT SC capability (configuration)",
+        "Tester SC flag in the serialized request",
+        "Observed method family (Public Key PDU presence)"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG9",
+        "EG3"
+      ],
+      "remaining_evidence_note": "Method family directly observable; DUT capability from configuration.",
+      "referenced_facts": [
+        "dut_sc",
+        "method",
+        "peer_sc",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-004",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Logical events: tester Public Key TX with LL ack, DUT Public Key RX",
+        "Negotiated SC context",
+        "Complete history for FAIL"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Directly observable at the host, but receipt needs LL acknowledgement evidence.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-005",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Round-indexed Confirm events (tester TX with LL ack, DUT RX)",
+        "Negotiated Passkey Entry context",
+        "Complete round history for FAIL"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Observable; the round index comes from the tester state machine plus SN-distinct PDUs.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-006",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Round-indexed Confirm/Random events, both directions",
+        "Passkey context",
+        "Complete history for FAIL"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Observable at the host with LL delivery evidence.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-007",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "20 distinct round completions (DUT revealed Nbi after the tester's Nai for round i, SN-distinct)",
+        "DUT Stage 2 progression checkpoint (DUT accepts Ea / sends Eb)",
+        "Complete history"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Inferable from the host timeline. Distinct rounds are justified only with SN/NESN tracking and the tester's own round counter; repeated frames alone are not rounds.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_rounds_before_stage2"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-008",
+      "status": "excluded",
+      "reason": "The quote (\"or else the first party will then abort\") describes the initiator, the first party to reveal, aborting when the responder fails to reveal a matching commitment. The responder's obligation is Figure 2.4 step 7a (\"If check fails, abort\") and, more specifically, 3.5.4 \"the responding device shall respond with the Pairing Failed command\", which R097 already grades. R008 accepts a silent abort as PASS while R097 grades the same occurrence FAIL (reproduced), so it conflicts with and is weaker than R097."
+    },
+    {
+      "rule_id": "RULE-R1-009",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Prior failed attempt on the link",
+        "First SMP command of the new attempt (tester TX with LL ack)",
+        "Whether the DUT advanced the attempt"
+      ],
+      "evidence_groups": [
+        "EG3"
+      ],
+      "remaining_evidence_note": "Observable from the host timeline.",
+      "referenced_facts": [
+        "new_attempt",
+        "pairing_continued",
+        "phase",
+        "prior_pairing_failed",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-010",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL_ENC_REQ from tester acknowledged by DUT LL",
+        "DUT LL_REJECT(_EXT)_IND with codes",
+        "DUT has no LTK for the peer (bond store known empty)",
+        "Not after pause"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG9",
+        "EG8"
+      ],
+      "remaining_evidence_note": "LL PDUs directly observable by the tester LL. ltk_available=false is inferred from a controlled empty bond store, which is justified only if the erase is evidenced.",
+      "referenced_facts": [
+        "after_pause",
+        "encryption_supported",
+        "error_code",
+        "ll_action",
+        "ltk_available",
+        "reject_opcode",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-011",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "field": "iocap",
+        "kind": "field",
+        "rule_sha256": "f8d956c8c96ec099fd4641c9dfb64629a48e8a5a205290c0a4b271cf8cd2d5ee"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "One host-attributed DUT Pairing Response"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed field of a host-received, host-attributed DUT Pairing Response; attribution is host-side, not independent RF.",
+      "referenced_facts": [],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-012",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "field": "oob",
+        "kind": "field",
+        "rule_sha256": "50a23d675590c88cddb36028e936807be27e99e8fd5c7e447f8b7c5371adb74b"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "One host-attributed DUT Pairing Response"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed field of a host-received, host-attributed DUT Pairing Response; attribution is host-side, not independent RF.",
+      "referenced_facts": [],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-013",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_failed",
+        "field": "reason",
+        "kind": "field",
+        "rule_sha256": "adf19f49a31728033824081833d74214260f5c0f80de0c86f68216887f364c7a"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "One host-attributed DUT Pairing Failed with retained SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed; the diagnostic legacy-decoded path is host-only and must stay diagnostic.",
+      "referenced_facts": [],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-014",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "field": "authentication",
+        "kind": "field",
+        "rule_sha256": "6dca781f2ba47be5fac9cc3e396c9f90d09ed31fc79dcb7635ad34e39d73ff8d"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "One host-attributed DUT Pairing Response"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed field of a host-received, host-attributed DUT Pairing Response; attribution is host-side, not independent RF.",
+      "referenced_facts": [],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-015",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Pairing Response AuthReq (already parsed by campaign)",
+        "DUT MITM policy from configuration"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Flag directly observed; policy from configuration (justified: the requirement is about the device's own request).",
+      "referenced_facts": [
+        "dut_mitm",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-016",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Pairing Response AuthReq",
+        "DUT SC support (configuration)"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Flag observed; capability from configuration.",
+      "referenced_facts": [
+        "dut_sc",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-017",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Pairing Response OOB flag",
+        "Evidence the DUT holds peer OOB data"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Flag observed; OOB availability from configuration or instrumentation.",
+      "referenced_facts": [
+        "dut_oob",
+        "response_oob",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-018",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Both maxima (observed)",
+        "DUT key size actually used"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7",
+        "EG6"
+      ],
+      "remaining_evidence_note": "The actually used size is internal. Successful LL encryption with the tester's LTK masked to min(max) supports PASS cryptographically; FAIL needs instrumentation.",
+      "referenced_facts": [
+        "negotiated_size",
+        "request_max",
+        "response_max",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-019",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Generated key (pre-mask) and key actually used, DUT-internal"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal; offline possible only with key material from the DUT.",
+      "referenced_facts": [
+        "generated_key",
+        "negotiated_size",
+        "scope",
+        "used_key"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-020",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Tester PDU bytes as sent",
+        "LL acknowledgement by the DUT",
+        "Reviewed classifier output (length/range per field)",
+        "DUT Pairing Failed reason in a complete window"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Trigger is tester TX plus LL ack (receipt at LL, which is justified for SMP since L2CAP delivery follows); response directly observed.",
+      "referenced_facts": [
+        "failure_reason",
+        "invalid_parameters",
+        "other_failure",
+        "scope",
+        "special_cases_excluded",
+        "terminal"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-021",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Tester Pairing Request TX with LL ack",
+        "DUT Pairing Response RX in the same attempt"
+      ],
+      "evidence_groups": [
+        "EG3"
+      ],
+      "remaining_evidence_note": "Observable from the host timeline.",
+      "referenced_facts": [
+        "event_first",
+        "event_second",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-022",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Both AuthReq/OOB octets (observed)",
+        "Executed method (wire: Passkey vs Cb-only; JW vs NC needs DUT NC_REQ event)"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG5",
+        "EG3"
+      ],
+      "remaining_evidence_note": "Context fully observable; JW vs NC is not distinguishable on air.",
+      "referenced_facts": [
+        "method",
+        "pairing_continued",
+        "request_auth",
+        "request_oob",
+        "response_auth",
+        "response_oob",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-023",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Non-Passkey SC method",
+        "DUT keypress state updates (internal)",
+        "DUT Keypress Notification PDUs in a complete window"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG4",
+        "EG1"
+      ],
+      "remaining_evidence_note": "Notifications observable; state updates internal.",
+      "referenced_facts": [
+        "keypress_notifications",
+        "keypress_state_updates",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-024",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Logical events for both Public Keys and DUT Confirm",
+        "Negotiated JW context",
+        "Complete history for FAIL"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-025",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Logical events Cb, Na, Nb",
+        "JW context",
+        "Complete history"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-026",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "RNG generation event IDs per attempt (internal)",
+        "Origin of the nonce actually sent"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal only; equality of raw values across attempts is NOT valid evidence.",
+      "referenced_facts": [
+        "method",
+        "nonce_generated",
+        "nonce_generation_id",
+        "nonce_use_observed",
+        "role",
+        "scope",
+        "scope_complete",
+        "selected_nonce_generation_id"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-027",
+      "status": "excluded",
+      "reason": "The cited sentence is descriptive and internally inconsistent: it calls steps 7a/7b \"commitment checks\", but in Figure 2.3 they are the Va/Vb computations. Requiring numeric_computation == false turns a harmless internal calculation into a violation the text does not mandate. The observable violation (a numeric confirmation shown in a JW session) means the DUT ran Numeric Comparison instead of JW, which R022/R090 already grade."
+    },
+    {
+      "rule_id": "RULE-R1-028",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Per-round RNG generation IDs and origin of each Nbi"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal only.",
+      "referenced_facts": [
+        "method",
+        "nonce_generated",
+        "nonce_generation_id",
+        "nonce_use_observed",
+        "role",
+        "scope",
+        "scope_complete",
+        "selected_nonce_generation_id"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-029",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Cbi and Nbi payloads",
+        "PKa as received (tester TX with LL ack)",
+        "PKb",
+        "Passkey bit rbi"
+      ],
+      "evidence_groups": [
+        "EG1",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Directly observable inputs; the reference is computed, not observed.",
+      "referenced_facts": [
+        "expected_commitment",
+        "method",
+        "observed_commitment",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-030",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Identity of the nonce used in Stage 2 vs the round-20 nonce"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Internal as written. Alternative: Eb verifying under f6 with Nb20/Na20 (EG7) is cryptographic evidence that the final nonces were used.",
+      "referenced_facts": [
+        "final_nonce_id",
+        "method",
+        "role",
+        "scope",
+        "stage2_nonce_id"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-031",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Logical DHKey Check events both directions",
+        "SC context",
+        "Complete history for FAIL"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-032",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Evidence Ea as received mismatches (tester knows the correct Ea; LL ack of the mutated Ea)",
+        "DUT terminal outcome: no Eb, Pairing Failed or disconnect, in a complete window"
+      ],
+      "evidence_groups": [
+        "EG7",
+        "EG3",
+        "EG4",
+        "EG5"
+      ],
+      "remaining_evidence_note": "Mismatch established by the tester's own reference plus delivery; outcome observable.",
+      "referenced_facts": [
+        "dhkey_matches",
+        "method",
+        "role",
+        "scope",
+        "terminal"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-033",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": {
+        "command": "pairing_failed",
+        "kind": "post_failure",
+        "rule_sha256": "d18569802e12fce50872b00c25a09853d5fdae450ec05283aa6ee8fb64466e03"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "DUT Pairing Failed (host RX)",
+        "Subsequent DUT SMP continuation PDU with changed SN on the same link (FAIL)",
+        "Complete window (PASS)"
+      ],
+      "evidence_groups": [
+        "EG4"
+      ],
+      "remaining_evidence_note": "FAIL direct (SN-distinct continuation); PASS needs EG4.",
+      "referenced_facts": [
+        "dut_smp_after_failure",
+        "scope",
+        "scope_complete",
+        "terminal"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-034",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Tester reserved-code PDU with DUT LL ack",
+        "Complete window of DUT responses"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable after correction.",
+      "referenced_facts": [
+        "pairing_supported",
+        "received_opcode",
+        "reserved_received",
+        "reserved_response_count",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-035",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented SMP timer events"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "scope",
+        "timer_event",
+        "timer_reset",
+        "timer_running"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-036",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented SMP timer events"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "scope",
+        "timer_event",
+        "timer_reset",
+        "timer_running"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-037",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented queue and timer events"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "scope",
+        "timer_event",
+        "timer_reset"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-038",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented timer state at completion"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "scope",
+        "timer_event",
+        "timer_running"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-039",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT timer >= 30 s (host lower bound: tester silent >=30 s after the DUT's last queued SMP command and sends no Pairing/Security Request)",
+        "DUT app failure callback"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG5",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Timer reach is inferable as a lower bound from the host timeline; notification from the app log.",
+      "referenced_facts": [
+        "local_failure_notified",
+        "scope",
+        "scope_complete",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-040",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Timeout reached (see R039)",
+        "DUT SMP PDUs on the same link afterwards",
+        "Complete window for PASS"
+      ],
+      "evidence_groups": [
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "dut_smp_after_timeout",
+        "same_link",
+        "scope",
+        "scope_complete",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-041",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Timeout reached",
+        "New attempt on the same access address",
+        "DUT advanced the attempt"
+      ],
+      "evidence_groups": [
+        "EG3"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "new_attempt",
+        "pairing_continued",
+        "same_link",
+        "scope",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-042",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Prior failure with the same claimant identity",
+        "DUT accepted or initiated the next attempt",
+        "Implementation waiting interval"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG3"
+      ],
+      "remaining_evidence_note": "Elapsed time observable; the interval is implementation-defined.",
+      "referenced_facts": [
+        "elapsed_ms",
+        "pairing_continued",
+        "same_claimant",
+        "scope",
+        "waiting_ms"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-043",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Implementation policy parameters",
+        "Consecutive wait intervals"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal policy plus timing.",
+      "referenced_facts": [
+        "growth_factor",
+        "next_wait_ms",
+        "no_decay",
+        "previous_wait_ms",
+        "same_claimant_failure",
+        "scope",
+        "scope_complete",
+        "wait_cap_ms"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-044",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Security Request (host RX)",
+        "Pairing/encryption procedure state from complete link history"
+      ],
+      "evidence_groups": [
+        "EG1",
+        "EG3",
+        "EG4",
+        "EG6"
+      ],
+      "remaining_evidence_note": "State inferable from the complete SMP and LL history (pairing in progress from Pairing Response until terminal; encryption from LL_ENC_REQ until completion).",
+      "referenced_facts": [
+        "encryption_active",
+        "pairing_active",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-045",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Security Request AuthReq (currently redacted)",
+        "DUT IO capability",
+        "OOB availability"
+      ],
+      "evidence_groups": [
+        "EG1",
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observable after EG1, plus configuration.",
+      "referenced_facts": [
+        "dut_oob",
+        "mitm_requested",
+        "passkey_capable",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-046",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented check inputs and result"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "mitm_only_check",
+        "mitm_requested",
+        "request_auth",
+        "request_received",
+        "role",
+        "scope",
+        "scope_complete",
+        "security_check_count",
+        "security_check_result",
+        "security_checked_auth",
+        "security_request_sent",
+        "security_trigger"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-047",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented key identity, property and check"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "existing_key_id",
+        "existing_key_mitm",
+        "key_mitm_checked",
+        "mitm_only_check",
+        "mitm_requested",
+        "non_jw_requested",
+        "request_received",
+        "role",
+        "scope",
+        "scope_complete",
+        "security_check_count",
+        "security_check_result",
+        "security_checked_key_id",
+        "security_request_sent",
+        "security_trigger"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-048",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "kind": "exchange",
+        "rule_sha256": "48cec8667fcbf6865120a4b68b834556952aad6055b3658bd5029b6f0d7c1bb3"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Unique serialized Pairing Request",
+        "Host-attributed DUT Pairing Response"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Observed; request delivery inferred from the existence of the unique response.",
+      "referenced_facts": [
+        "request_initiator_keys",
+        "response_initiator_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-049",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "kind": "exchange",
+        "rule_sha256": "e4249a69c7cd7441187e2e6c86c76dc4de54888c1066e58c990fbd3f02a73f1f"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Unique serialized Pairing Request",
+        "Host-attributed DUT Pairing Response"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Observed; request delivery inferred from the existence of the unique response.",
+      "referenced_facts": [
+        "request_responder_keys",
+        "response_responder_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-050",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT-internal EDIV/Rand",
+        "Decrypted Phase 3 DUT commands, complete"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG6",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Internal values plus host-decrypted PDUs.",
+      "referenced_facts": [
+        "dut_tx",
+        "ediv",
+        "method",
+        "rand",
+        "sc_master_id_distributed",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-051",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Decrypted DUT Phase 3 commands in order"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable by the tester as peer endpoint (EG6).",
+      "referenced_facts": [
+        "distribution_completed",
+        "dut_tx",
+        "event_first",
+        "event_second",
+        "identity_negotiated",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-052",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Response responder-key SignKey bit",
+        "Complete decrypted DUT Phase 3"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG4",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Observable after EG6.",
+      "referenced_facts": [
+        "distribution_completed",
+        "dut_signing_information_sent",
+        "role",
+        "scope",
+        "scope_complete",
+        "signing_negotiated"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-053",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Decrypted adjacent distinct Phase 3 messages with sender"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable after EG6.",
+      "referenced_facts": [
+        "distribution_adjacent",
+        "distribution_distinct",
+        "distribution_first",
+        "distribution_second",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-054",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Response key-distribution fields",
+        "Decrypted DUT Phase 3 commands"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG2"
+      ],
+      "remaining_evidence_note": "Observable after EG6.",
+      "referenced_facts": [
+        "dut_tx",
+        "identity_negotiated",
+        "key_command",
+        "method",
+        "scope",
+        "signing_negotiated"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-055",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL encryption completion with the new LTK (MIC-verified)",
+        "First DUT Phase 3 command"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable: successful START_ENC exchange under the tester's LTK proves the DUT used the same key.",
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "method",
+        "phase3_started",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-056",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented security DB records"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "distributed_mitm",
+        "distributed_sc",
+        "key_distributed",
+        "ltk_mitm",
+        "ltk_sc",
+        "method",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-057",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented identity-validation decision",
+        "Reconnection evidence"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG6"
+      ],
+      "remaining_evidence_note": "Internal decision.",
+      "referenced_facts": [
+        "identity_reconnected_with_pairing_ltk",
+        "identity_validated",
+        "method",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-058",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL encryption state with the generated key at DUT transmission"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable via EG6; an unencrypted transmission is already visible to record_rx.",
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-059",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL encryption state with the generated key at DUT transmission"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable via EG6; an unencrypted transmission is already visible to record_rx.",
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-060",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Decrypted DUT Identity Address Information",
+        "DUT identity address kind (configuration)"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observable plus configuration.",
+      "referenced_facts": [
+        "addr_type",
+        "address_kind",
+        "dut_tx",
+        "key_command",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-061",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "As R060"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observable plus configuration.",
+      "referenced_facts": [
+        "addr_type",
+        "address_kind",
+        "dut_tx",
+        "key_command",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-062",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL encryption state with the generated key at DUT transmission"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable via EG6; an unencrypted transmission is already visible to record_rx.",
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-063",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": {
+        "command": "public_key",
+        "kind": "sc_command",
+        "rule_sha256": "d5c75eea8f8905b966860cfa55c878a028c4ab7da9b32ae7a45f996338a17565"
+      },
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Host-attributed DUT PDU occurrence (already captured)",
+        "Both AuthReq octets"
+      ],
+      "evidence_groups": [
+        "EG2"
+      ],
+      "remaining_evidence_note": "Fully observable after EG2.",
+      "referenced_facts": [
+        "dut_tx",
+        "request_auth",
+        "response_auth",
+        "scope",
+        "wire_command"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-064",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": {
+        "command": "dhkey_check",
+        "kind": "sc_command",
+        "rule_sha256": "abf76e0a1dcd84ae7ecc2369642274c4f7e0d47887644da75f73f54eb0bc2b94"
+      },
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Host-attributed DUT PDU occurrence (already captured)",
+        "Both AuthReq octets"
+      ],
+      "evidence_groups": [
+        "EG2"
+      ],
+      "remaining_evidence_note": "Fully observable after EG2.",
+      "referenced_facts": [
+        "dut_tx",
+        "request_auth",
+        "response_auth",
+        "scope",
+        "wire_command"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-065",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Tester-driven pause then LL_ENC_REQ",
+        "DUT LL_TERMINATE_IND code",
+        "Known absence of LTK"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG9"
+      ],
+      "remaining_evidence_note": "LL PDUs observable; LTK absence by controlled bond state.",
+      "referenced_facts": [
+        "after_pause",
+        "error_code",
+        "ll_action",
+        "ltk_available",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-066",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "LL_FEATURE_RSP encryption bit",
+        "LL ack of LL_ENC_REQ",
+        "Next DUT LL control PDU"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "enc_req_received",
+        "encryption_supported",
+        "ll_action",
+        "other_failure",
+        "prior_ack",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-067",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "session_key_calculated (internal) or bonded LTK availability",
+        "DUT LL_START_ENC_REQ"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG6"
+      ],
+      "remaining_evidence_note": "Precondition internal as written.",
+      "referenced_facts": [
+        "ll_action",
+        "ltk_available",
+        "other_failure",
+        "role",
+        "scope",
+        "session_key_calculated"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-068",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT LL_START_ENC_REQ and whether it decoded as plaintext"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable by the tester LL.",
+      "referenced_facts": [
+        "encrypted",
+        "ll_action",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-069",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT LL_START_ENC_RSP decrypted with MIC success"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "encrypted",
+        "initiator_start_rsp_received",
+        "ll_action",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-070",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT HCI Encryption Change event"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal to the ESP32 (VHCI).",
+      "referenced_facts": [
+        "host_encryption_event",
+        "ll_encryption_completed",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-071",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Tester-injected PDU acknowledged by the DUT LL",
+        "DUT LL state after (controller)"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG6"
+      ],
+      "remaining_evidence_note": "The state is internal; DUT silence alone is not evidence (silence principle).",
+      "referenced_facts": [
+        "encryption_start_active",
+        "intervening_ll_actions",
+        "ll_state_after",
+        "ll_state_before",
+        "scope",
+        "scope_complete",
+        "unexpected_pdu_received"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-072",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT HCI Disconnection Complete reason"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG5"
+      ],
+      "remaining_evidence_note": "Internal; the ESP-IDF GATTS disconnect reason may carry it, but the mapping must be validated first.",
+      "referenced_facts": [
+        "encryption_start_active",
+        "host_disconnect_event",
+        "host_error_code",
+        "ll_state_before",
+        "scope",
+        "scope_complete",
+        "unexpected_pdu_received"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-073",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT AuthReq",
+        "h7 support (stack capability)"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observed plus configuration.",
+      "referenced_facts": [
+        "h7_supported",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-074",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "SC capability/flags of both sides",
+        "Executed method family"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "dut_sc",
+        "method",
+        "pairing_continued",
+        "peer_sc",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-075",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "keypress",
+        "kind": "wire",
+        "rule_sha256": "0c8a6edfbd1c40d2d1ad4a68c3a3da9778d79eaf84449b9e4aaec37085a75a91"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Host-attributed DUT Keypress Notification"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed.",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_notification_type"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-076",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_response",
+        "kind": "wire",
+        "rule_sha256": "49a024d34ef325d80492af69174360c6d177209aaa610859218c4acde320f118"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-077",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_confirm",
+        "kind": "wire",
+        "rule_sha256": "2d086619c19811d60c79771f03092171f5235d78ea5859b46e2c2ee8b708e5f5"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-078",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_random",
+        "kind": "wire",
+        "rule_sha256": "e99e2b7d5b4ef2ad3f6d4dae016d500be71e506a11d9184cf5f40ed3b709bd95"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-079",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "pairing_failed",
+        "kind": "wire",
+        "rule_sha256": "74ba55b4d161297d8a2df411a585f5e66a661deb8a78cc3a13ddffca2dff3d8d"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-080",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "public_key",
+        "kind": "wire",
+        "rule_sha256": "9525aeb65fe729460146ae560962503c1d22c0e47fc7079fa6109e29d24d6ce5"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-081",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "dhkey_check",
+        "kind": "wire",
+        "rule_sha256": "a1aad49ea0276c497e7bc3717484f47887497c7f1ea836f09b6c516def2d4318"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-082",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "keypress",
+        "kind": "wire",
+        "rule_sha256": "2ee35a85e7f03d73e6058b781c538aa0a06bd7447fb738eacc680b6b08055a16"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-083",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "identity_information",
+        "kind": "wire",
+        "rule_sha256": "abf8fdee1bb3bb96b27005a1180e9fb870e6c0aa771db57f739fe06d1d8779fd"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-084",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "identity_address_information",
+        "kind": "wire",
+        "rule_sha256": "dd46862795d2c28b7f5857f8d7e05921a6d22a44f540db889579818a523700cb"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-085",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": {
+        "command": "signing_information",
+        "kind": "wire",
+        "rule_sha256": "3da2e759eacfb2cbfa9ce9e8d3bde358b7361cae90883d945ff7a84c6423394c"
+      },
+      "review_evidence_class": "CAMPAIGN_SUPPORTED",
+      "minimum_evidence": [
+        "Complete host-attributed SDU"
+      ],
+      "evidence_groups": [],
+      "remaining_evidence_note": "Directly observed (host attribution).",
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "current_capture_status": "artifact-backed host-side scoped contract; hardware smoke test pending"
+    },
+    {
+      "rule_id": "RULE-R1-086",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Pairing Response",
+        "Non-SC build"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observed plus configuration.",
+      "referenced_facts": [
+        "dut_sc",
+        "response_initiator_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-087",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "As R086"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Observed plus configuration.",
+      "referenced_facts": [
+        "dut_sc",
+        "response_responder_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-088",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "OFFLINE_EVALUATION_ONLY",
+      "minimum_evidence": [
+        "Configured minimum key size"
+      ],
+      "evidence_groups": [
+        "EG9"
+      ],
+      "remaining_evidence_note": "Static configuration.",
+      "referenced_facts": [
+        "dut_min",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-089",
+      "status": "pending_human_review",
+      "original_ai_disposition": "CORRECTION_REQUIRED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Exchanged OOB flags",
+        "Executed method (SC OOB has no responder Confirm in Stage 1: wire-distinguishable)"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG3"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "method",
+        "pairing_continued",
+        "request_auth",
+        "request_oob",
+        "response_auth",
+        "response_oob",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-090",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Exchanged IO capabilities and flags",
+        "Executed method; JW vs NC needs a DUT event"
+      ],
+      "evidence_groups": [
+        "EG2",
+        "EG5",
+        "EG3"
+      ],
+      "remaining_evidence_note": "Observable except JW vs NC.",
+      "referenced_facts": [
+        "method",
+        "pairing_continued",
+        "request_auth",
+        "request_iocap",
+        "request_oob",
+        "response_auth",
+        "response_iocap",
+        "response_oob",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-091",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT security policy (incl. enforce option)",
+        "Mandated method from the exchange",
+        "DUT Pairing Failed reason",
+        "Complete window"
+      ],
+      "evidence_groups": [
+        "EG9",
+        "EG2",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Policy from configuration (valid only if the DUT enforces it, e.g. ESP_BLE_SM_ONLY_ACCEPT_SPECIFIED_SEC_AUTH); the rest observable.",
+      "referenced_facts": [
+        "failure_reason",
+        "key_property_insufficient",
+        "other_failure",
+        "role",
+        "scope",
+        "scope_complete",
+        "terminal"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-092",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Instrumented keypress actions",
+        "DUT notifications in a complete window"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Actions internal.",
+      "referenced_facts": [
+        "keypress_action",
+        "keypress_action_occurred",
+        "keypress_notification_count",
+        "method",
+        "request_auth",
+        "response_auth",
+        "response_iocap",
+        "role",
+        "scope",
+        "scope_complete",
+        "wire_notification_type"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-093",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Cb and Nb",
+        "PKa as received",
+        "PKb"
+      ],
+      "evidence_groups": [
+        "EG1",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Inputs observable; reference computed.",
+      "referenced_facts": [
+        "crypto_operation",
+        "expected_commitment",
+        "method",
+        "observed_commitment",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-094",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT-internal MacKey"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Internal as written; Eb verification (R096) is indirect cryptographic evidence.",
+      "referenced_facts": [
+        "computed_mackey",
+        "crypto_operation",
+        "expected_mackey",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-095",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT-internal LTK"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7",
+        "EG6"
+      ],
+      "remaining_evidence_note": "Internal; successful encryption under the tester LTK is indirect evidence (masking caveat).",
+      "referenced_facts": [
+        "computed_ltk",
+        "crypto_operation",
+        "expected_ltk",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-096",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT Eb on air",
+        "Tester DHKey (own private key), Na, Nb, ra, IOcapB, addresses"
+      ],
+      "evidence_groups": [
+        "EG1",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Observable plus tester secrets.",
+      "referenced_facts": [
+        "computed_dhkey_check",
+        "crypto_operation",
+        "expected_dhkey_check",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-097",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Mismatch as seen by the DUT (tester-mutated Cai/Nai with known passkey; LL ack)",
+        "DUT Pairing Failed in a complete window"
+      ],
+      "evidence_groups": [
+        "EG7",
+        "EG3",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Mismatch established from the tester reference and delivery; outcome observable.",
+      "referenced_facts": [
+        "confirm_matches",
+        "dut_pairing_failed_tx",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-098",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT key size actually used"
+      ],
+      "evidence_groups": [
+        "EG8"
+      ],
+      "remaining_evidence_note": "Internal.",
+      "referenced_facts": [
+        "actual_key_size",
+        "ltk_available",
+        "method",
+        "negotiated_size",
+        "role",
+        "scope",
+        "scope_complete",
+        "subsequent_encryption"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-099",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED_WITH_SCOPE_LIMITATION",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "Complete decrypted DUT Phase 3"
+      ],
+      "evidence_groups": [
+        "EG6",
+        "EG4"
+      ],
+      "remaining_evidence_note": "Observable after EG6.",
+      "referenced_facts": [
+        "encryption_info_sent",
+        "method",
+        "phase3_started",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-100",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "SUPPORTABLE_WITH_ADAPTER_CHANGES",
+      "minimum_evidence": [
+        "DUT without encryption support",
+        "DUT reject PDU"
+      ],
+      "evidence_groups": [
+        "EG6"
+      ],
+      "remaining_evidence_note": "Observable.",
+      "referenced_facts": [
+        "enc_req_received",
+        "encryption_supported",
+        "error_code",
+        "ll_action",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-101",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "DUT-internal session key"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Internal; MIC success under the tester's computed key is indirect evidence.",
+      "referenced_facts": [
+        "computed_session_key",
+        "crypto_operation",
+        "expected_session_key",
+        "ltk_available",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    },
+    {
+      "rule_id": "RULE-R1-102",
+      "status": "pending_human_review",
+      "original_ai_disposition": "VERIFIED",
+      "campaign_contract": null,
+      "review_evidence_class": "REQUIRES_ADDITIONAL_CAPTURE_OR_INSTRUMENTATION",
+      "minimum_evidence": [
+        "Key used per packet"
+      ],
+      "evidence_groups": [
+        "EG8",
+        "EG7"
+      ],
+      "remaining_evidence_note": "Internal; MIC success per packet is indirect evidence.",
+      "referenced_facts": [
+        "crypto_operation",
+        "encrypted",
+        "established_session_key",
+        "role",
+        "scope",
+        "scope_complete",
+        "session_key_used"
+      ],
+      "current_capture_status": "unsupported; do not synthesize missing facts"
+    }
+  ]
+}

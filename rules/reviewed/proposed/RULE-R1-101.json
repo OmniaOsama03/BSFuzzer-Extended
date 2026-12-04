@@ -1,0 +1,128 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-101",
+  "requirement_id": "REQ-R1-101",
+  "title": "Responder session key calculation from LTK and SKD",
+  "description": "Independent AES reference output from actual LTK and SKD; compare computed output in exact procedure. Synthetic operands only.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 6, Part B",
+    "clause": "5.1.3.1",
+    "page": 2665,
+    "source": "data/V5.0/LL.txt:L6996-L7119",
+    "text": "calculate sessionKey using the encryption engine with LTK as the key, and SKD as the plain text input.",
+    "quote_page": 2665
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "crypto_calculation"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "crypto_operation"
+        },
+        "op": "eq",
+        "right": {
+          "const": "ll_session_key"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "ltk_available"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "computed_session_key"
+        },
+        "op": "eq",
+        "right": {
+          "fact": "expected_session_key"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "computed_session_key"
+          },
+          "op": "eq",
+          "right": {
+            "fact": "expected_session_key"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 133,
+      "printed_page": 2665
+    },
+    "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract.",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "423217135d643fdc6693d27bf3e3e17f0e1bc1dda13ed86d1a49e08d2fe7e874",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

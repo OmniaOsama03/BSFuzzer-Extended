@@ -25,6 +25,10 @@ from .campaign_exchange import parse_request, parse_post_failure, observed_conti
 
 ROOT = Path(__file__).resolve().parents[3]
 CONTRACTS_PATH = ROOT / 'rules' / 'campaign_evidence_contracts.json'
+REVIEWED_CONTRACTS_PATH = ROOT / 'rules/reviewed/campaign_evidence_contracts.json'
+REVIEWED_RULES_PATH = ROOT / 'rules/reviewed/proposed'
+SC_COMMAND_RULES = {63: 'public_key', 64: 'dhkey_check'}
+SC_COMMAND_FACTS = {'scope', 'dut_tx', 'wire_command', 'request_auth', 'response_auth'}
 WIRE_FACTS = {'scope', 'wire_command', 'wire_complete', 'dut_tx', 'wire_length', 'wire_notification_type'}
 FIELD_RULES = {1: ('pairing_response', 'max_key_size'), 11: ('pairing_response', 'iocap'),
                12: ('pairing_response', 'oob'), 13: ('pairing_failed', 'reason'),
@@ -57,14 +61,17 @@ def rule_id(number):
     return 'RULE-R1-%03d' % number
 
 
-def _contract_map():
-    data = json.loads(CONTRACTS_PATH.read_text(encoding='utf-8'))
+def _contract_map(reviewed=False):
+    path = REVIEWED_CONTRACTS_PATH if reviewed else CONTRACTS_PATH
+    data = json.loads(path.read_text(encoding='utf-8'))
     need(data.get('format') == 1 and isinstance(data.get('contracts'), dict), 'invalid campaign contracts')
     contracts = data['contracts']
     expected = {rule_id(n): ('field', cmd, field) for n, (cmd, field) in FIELD_RULES.items()}
     expected.update({rule_id(n): ('wire', cmd, None) for n, cmd in WIRE_RULES.items()})
     expected.update({rule_id(n): ('exchange', cmd, None) for n, cmd in EXCHANGE_RULES.items()})
     expected.update({rule_id(n): ('post_failure', cmd, None) for n, cmd in TERMINAL_RULES.items()})
+    if reviewed:
+        expected.update({rule_id(n): ('sc_command', cmd, None) for n, cmd in SC_COMMAND_RULES.items()})
     need(set(contracts) == set(expected), 'unexpected campaign contract IDs')
     for rid, (kind, command, field) in expected.items():
         entry = contracts[rid]
@@ -136,6 +143,8 @@ class CampaignExchangeContext(CampaignWireContext):
         scope = facts.get('scope', {}).get('value')
         if scope == 'feature_exchange':
             return set(facts) == EXCHANGE_FACTS
+        if scope == 'wire_pdu':
+            return set(facts) == SC_COMMAND_FACTS and facts['dut_tx']['value'] is True
         if scope == 'pairing_terminal':
             return (set(facts) == TERMINAL_FACTS and
                     facts['dut_smp_after_failure']['value'] is True)
@@ -214,6 +223,99 @@ def _exchange_entries(report, trace, rule):
                       capture={'request_frame_sha256': record['frame_sha256'],
                                'response_frame_sha256': rx['frame_sha256']})
         entries.append(result)
+    return entries, False
+
+
+
+def _sc_command_entries(report, trace, rule):
+    """Grade observed DUT SC-only commands against uniquely associated flags.
+
+    No inferred actual method, no inferred delivery from host TX, and no verdict
+    on absence. The existing request/response correlation is an operational
+    host-side exchange boundary, not independent RF confirmation. Restrict to
+    a single request, with a uniquely captured response and no intervening
+    observed terminal event or ambiguous/missing window. Prefix evidence is
+    separately captured from the strict unmutated feature exchange.
+    """
+    if not _host_attribution(report, trace):
+        return [], True
+    requests = [s for s in trace['steps'] if s['sent'] == 'pairing_request_pkt']
+    prefix = trace['metadata'].get('oracle_prefix_exchange_v1')
+    if len(requests) + int(prefix is not None) != 1:
+        return [], True
+    if prefix is not None:
+        envelope = prefix['request']
+        request = parse_request(envelope, prefix['serialized_sha256'])
+        record = envelope['record']
+        if request is None:
+            return [], True
+        rx = prefix['response']
+        parsed = parse_record(rx)
+        if parsed['command'] != 'pairing_response' or not parsed['full_frame_hash_rechecked'] or rx['active_access_address'] != record['active_access_address']:
+            return [], True
+        response = parsed['fields']
+        tx_ref = fact_ref(trace, '/oracle_prefix_exchange_v1/request/record')
+        response_ref = fact_ref(trace, '/oracle_prefix_exchange_v1/response')
+        first_index = -1
+        response_index = -1
+    else:
+        step = requests[0]
+        envelope = step.get('oracle_request_v1')
+        if not envelope or envelope['record'] is None:
+            return [], True
+        record = envelope['record']
+        request = parse_request(envelope, record['frame_sha256'])
+        capture = step['observation'].get('oracle_rx_v1')
+        if not capture or capture['capture_errors']:
+            return [], True
+        responses = [(i, rx, parse_record(rx)) for i, rx in enumerate(capture['records']) if rx['code'] == 2]
+        if len(responses) != 1:
+            return [], True
+        response_index, rx, parsed = responses[0]
+        if any(item['code'] in (5, 11) for item in capture['records'][:response_index]):
+            return [], True
+        if not parsed['full_frame_hash_rechecked'] or rx['active_access_address'] != record['active_access_address']:
+            return [], True
+        response = parsed['fields']
+        first_index = step['index']
+        tx_ref = fact_ref(trace, ('/steps/%d/oracle_request_v1/record' % first_index if trace['mutation']['kind'] == 'state' else '/oracle_request_v1/record'))
+        response_ref = fact_ref(trace, observation_location(trace, step) + '/oracle_rx_v1/records/%d' % response_index)
+    # A capture of malformed flags is still an observation, but an ambiguous
+    # feature-exchange response cannot establish its context.
+    if not response or request is None:
+        return [], True
+    command = SC_COMMAND_RULES[int(rule['rule_id'][-3:])]
+    entries = []
+    for step in trace['steps']:
+        if step['index'] < first_index:
+            continue
+        obs = step['observation']
+        capture = obs.get('oracle_rx_v1')
+        if not capture or capture['capture_errors']:
+            return entries, True
+        if any('LL_TERMINATE_IND' in ev.get('layers', []) for ev in obs.get('frame_observations', [])):
+            return entries, True
+        for i, rx in enumerate(capture['records']):
+            if step['index'] == first_index and i <= response_index:
+                continue
+            if rx['active_access_address'] != record['active_access_address']:
+                return entries, True
+            parsed = parse_record(rx)
+            if parsed['command'] in ('pairing_failed', 'pairing_response', 'security_request'):
+                return entries, True
+            if parsed['command'] != command:
+                continue
+            ref = fact_ref(trace, observation_location(trace, step) + '/oracle_rx_v1/records/%d' % i)
+            facts = {'scope': _fact('wire_pdu', ref), 'dut_tx': _fact(True, ref),
+                     'wire_command': _fact(command, ref),
+                     'request_auth': _fact(request['authentication'], tx_ref),
+                     'response_auth': _fact(response['authentication'], response_ref)}
+            ctx = _extra_context(trace, 'sc_command:%d:%d' % (step['index'], i), facts)
+            result = _rule_result(rule, ctx)
+            result.update(source_ref=ref, request_ref=tx_ref, response_ref=response_ref,
+                          attribution='host_attributed_same_exchange_not_independent_rf',
+                          capture={'frame_sha256':rx['frame_sha256'], 'full_frame_hash_rechecked':parsed['full_frame_hash_rechecked']})
+            entries.append(result)
     return entries, False
 
 
@@ -385,8 +487,8 @@ def validate_case(report, trace, rules, contracts, diagnostic):
         if not contract or contract_digest(rule) != contract['rule_sha256']:
             results.append(_inconclusive(rule, 'no reviewed evidence contract for this exact rule'))
             continue
-        if contract['kind'] in ('exchange', 'post_failure'):
-            producer = _exchange_entries if contract['kind'] == 'exchange' else _terminal_entries
+        if contract['kind'] in ('exchange', 'post_failure', 'sc_command'):
+            producer = {'exchange': _exchange_entries, 'post_failure': _terminal_entries, 'sc_command': _sc_command_entries}[contract['kind']]
             entries, incomplete = producer(report, trace, rule)
             results.append(_aggregate(rule, entries, incomplete))
             continue
@@ -431,16 +533,20 @@ def validate_case(report, trace, rules, contracts, diagnostic):
             'session_verdict': INCONCLUSIVE, 'session_verdict_reason': 'partial history; only scoped observed requirements evaluated'}
 
 
-def validate_campaign(folder, rules_directory, *, diagnostic=False):
+def validate_campaign(folder, rules_directory, *, diagnostic=False, reviewed=False):
     """Read artifacts and evaluate the chosen rules without any BLE/LLM calls."""
     report = read_campaign(folder)
-    contracts = _contract_map()
+    contracts = _contract_map(reviewed=reviewed)
     if diagnostic:
         rules, ruleset = load_drafts(rules_directory)
     else:
         loaded = load_rules(str(rules_directory))
         need(bool(loaded.admitted) and not loaded.rejected, 'strict approval gate: empty or rejected rules')
         rules, ruleset = loaded.admitted, loaded.ruleset
+        if reviewed:
+            for rule in rules:
+                path = REVIEWED_RULES_PATH / (rule['rule_id'] + '.json')
+                need(path.is_file() and contract_digest(rule) == contract_digest(json.loads(path.read_text(encoding='utf-8'))), 'approved rule differs from reviewed draft: ' + rule['rule_id'])
     rows = []
     for row in report['cases']:
         item = {k: v for k, v in row.items() if k != 'trace'}
@@ -452,7 +558,7 @@ def validate_campaign(folder, rules_directory, *, diagnostic=False):
         rows.append(item)
     counts = Counter(x['verdict'] for row in rows for x in row['rule_results'])
     return {'format': 'campaign-validation-1', 'mode': 'draft_diagnostics' if diagnostic else 'approved_scoped_rules',
-            'scope': 'host-observed packet, exchange and positive terminal-order evidence only; not independent RF or full-session verdict',
+            'scope': ('host-observed packet, exchange, SC command applicability and positive terminal-order evidence only; not independent RF or full-session verdict' if reviewed else 'host-observed packet, exchange and positive terminal-order evidence only; not independent RF or full-session verdict'),
             'campaign': report['campaign'], 'manifest_sha256': report['manifest_sha256'],
             'events_sha256': report['events_sha256'], 'original_manifest_rechecked': report['original_manifest_rechecked'],
             'campaign_counts': report['counts'], 'stopped': report['stopped'],

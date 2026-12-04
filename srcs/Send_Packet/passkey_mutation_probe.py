@@ -252,6 +252,7 @@ def execute_one_mutation(sul, *, point, seed_bytes, stage_timeout, observation_t
     old_timeout = getattr(sul, 'passkey_response_timeout_seconds', None)
     sul.passkey_strict_receive = True
     sul.passkey_response_timeout_seconds = stage_timeout
+    sul.oracle_prefix_exchange_v1 = None
     try:
         trace['stage'] = 'unmutated_prefix'
         replay_passkey_prefix(sul, point.prefix, STAGE31_PREFIX)
@@ -306,6 +307,9 @@ def execute_one_mutation(sul, *, point, seed_bytes, stage_timeout, observation_t
                                                        trace['prefix_verified_rounds'])
         trace['prefix_phase'] = progress.get('phase', 'unknown')
         trace['prefix_receive_diagnostics'] = list(getattr(sul, 'passkey_reference_rx_stats', []))
+        prefix_exchange = getattr(sul, 'oracle_prefix_exchange_v1', None)
+        if prefix_exchange is not None:
+            trace['oracle_prefix_exchange_v1'] = prefix_exchange
         sul.passkey_strict_receive = old_strict
         if old_timeout is None:
             if hasattr(sul, 'passkey_response_timeout_seconds'):

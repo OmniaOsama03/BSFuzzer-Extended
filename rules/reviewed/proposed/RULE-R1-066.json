@@ -1,0 +1,141 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-066",
+  "requirement_id": "REQ-R1-066",
+  "title": "Encryption Response on supported encryption start",
+  "description": "Resolved next action after applicable request and acknowledgment; other allowed failures excluded.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 6, Part B",
+    "clause": "5.1.3.1",
+    "page": 2664,
+    "source": "data/V5.0/LL.txt:L6996-L7119",
+    "text": "The Link Layer of the slave shall then send an LL_ENC_RSP PDU.",
+    "quote_page": 2665,
+    "reviewed_citation_notes": [
+      "spec.page 2664 is the clause start page; the quoted text is on printed page 2665 (PDF page 133). Add spec.quote_page."
+    ]
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "encryption_start"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "encryption_supported"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "enc_req_received"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "prior_ack"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "other_failure"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "ll_action"
+        },
+        "op": "eq",
+        "right": {
+          "const": "enc_rsp"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "ll_action"
+          },
+          "op": "eq",
+          "right": {
+            "const": "enc_rsp"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 133,
+      "printed_page": 2665,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "independent_ai_review": {
+      "review_file": "rules/reviewed/independent_rule_review.json",
+      "disposition": "VERIFIED",
+      "original_sha256": "f5058b1df71da94700fd352ecca023e72a78c6a5daca060320a9d32395a645ee",
+      "correction_source_sha256": null,
+      "human_approved": false
+    },
+    "revision": "stage46-reviewed-draft"
+  }
+}

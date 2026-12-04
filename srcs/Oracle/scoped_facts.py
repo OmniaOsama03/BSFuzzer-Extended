@@ -26,7 +26,9 @@ ENUM = {
 }
 BOOL = set('dut_sc peer_sc dut_mitm peer_mitm dut_oob peer_oob response_seen pairing_active encryption_active mitm_requested passkey_capable confirm_matches dhkey_matches other_failure excluded_special_case generated_key_encryption encryption_supported after_pause ltk_available enc_req_received prior_ack session_key_calculated initiator_start_rsp_received encrypted host_encryption_event disconnected host_disconnect_event pairing_succeeded same_link new_attempt timer_running timer_reset timer_start timer_expired local_failure_notified dut_smp_after_timeout same_claimant max_wait_reached decay_period_elapsed numeric_display numeric_computation nonce_generated keypress_effect key_distributed phase3_started identity_validated identity_reconnected_with_pairing_ltk distribution_completed dut_tx wire_complete signing_negotiated identity_negotiated sc_enc_key_distributed sc_master_id_distributed pairing_supported prior_pairing_failed invalid_parameters ll_encryption_completed dut_smp_after_failure h7_supported'.split())
 OCTET = set('response_auth request_auth response_oob response_iocap response_initiator_keys request_initiator_keys response_responder_keys request_responder_keys failure_reason error_code reject_opcode addr_type wire_notification_type received_opcode'.split())
-KEYSIZE = set('request_max response_max dut_min negotiated_size'.split())
+# Accept observed octets, including noncompliant sizes. Compliance is a rule condition.
+KEYSIZE = set()
+OCTET.update(('request_max', 'response_max', 'dut_min', 'negotiated_size'))
 INTEGER = set('event_first event_second failure_index later_smp_index elapsed_ms waiting_ms previous_wait_ms next_wait_ms timer_elapsed_ms timer_after_ms wire_length dut_nonce_generation_id prior_nonce_generation_id nonce_generation_id previous_nonce_generation_id final_nonce_id stage2_nonce_id'.split())
 WIDE = {'generated_key':128, 'used_key':128, 'expected_commitment':128, 'observed_commitment':128, 'ediv':16, 'rand':64}
 # Stage 4.4: independent instrumented observations. These are NOT supplied
@@ -47,6 +49,7 @@ INTEGER.update('selected_nonce_generation_id keypress_state_updates keypress_not
 WIDE.update({k: 128 for k in ('expected_mackey', 'computed_mackey', 'expected_ltk', 'computed_ltk',
                               'expected_dhkey_check', 'computed_dhkey_check', 'expected_session_key',
                               'computed_session_key', 'session_key_used', 'established_session_key')})
+BOOL.update(('special_cases_excluded', 'dut_signing_information_sent'))
 KNOWN = set(ENUM) | BOOL | OCTET | KEYSIZE | INTEGER | set(WIDE)
 
 
@@ -73,6 +76,13 @@ def validate_scoped_facts(data):
             errors.append('invalid scoped fact: ' + str(key)); continue
         if not valid_value(key, record['value']) or not _ref(record['ref']):
             errors.append('invalid value/reference for scoped fact: ' + key)
+    # Legacy aliases are retained for historic fixtures, but contradictory
+    # aliases cannot enter a single occurrence. Revised drafts use canonical names.
+    for a, b in (('dut_min', 'configured_min'), ('excluded_special_case', 'special_cases_excluded')):
+        if a in data['facts'] and b in data['facts']:
+            first, second = data['facts'][a], data['facts'][b]
+            if isinstance(first, dict) and isinstance(second, dict) and first.get('value') != second.get('value'):
+                errors.append('contradictory aliases: ' + a + ' / ' + b)
     return errors
 
 
@@ -98,12 +108,34 @@ def condition_errors(body):
     return operand_errors(body['left']) + operand_errors(body['right'])
 
 
+# A false/zero observation of an event or count is not evidence of absence
+# without a complete observation scope. Positive observations need no such claim.
+# State predicates such as confirm_matches=false are positive comparison results,
+# not absence claims, and intentionally are not in this map.
+ABSENCE_VALUES = {
+    'dut_smp_after_failure': False, 'dut_smp_after_timeout': False,
+    'sc_master_id_distributed': False, 'host_encryption_event': False,
+    'local_failure_notified': False, 'dut_pairing_failed_tx': False,
+    'encryption_info_sent': False, 'dut_signing_information_sent': False,
+    'identity_reconnected_with_pairing_ltk': False, 'other_failure': False,
+    'reserved_response_count': 0, 'keypress_state_updates': 0,
+    'keypress_notifications': 0,
+}
+
+
 def _resolve(operand, facts):
     kind, val = next(iter(operand.items()))
     if kind == 'const': return val, []
     if kind == 'fact':
         if val not in facts: raise KeyError(val)
-        return facts[val]['value'], [{'fact':val, **facts[val]}]
+        record = facts[val]
+        evidence = [{'fact': val, **record}]
+        if val in ABSENCE_VALUES and record['value'] == ABSENCE_VALUES[val]:
+            complete = facts.get('scope_complete')
+            if complete is None or complete['value'] is not True:
+                raise ValueError('absence requires complete occurrence: ' + val)
+            evidence.append({'fact': 'scope_complete', **complete})
+        return record['value'], evidence
     a, e1 = _resolve(val[0], facts); b, e2 = _resolve(val[1], facts)
     if type(a) is not int or type(b) is not int: raise TypeError('numeric operands required')
     if kind == 'lowbits':
