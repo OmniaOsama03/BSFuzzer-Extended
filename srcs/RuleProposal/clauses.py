@@ -28,7 +28,6 @@ SPEC_FILES = {
     "Vol 6, Part C": "LL.txt",
     "Vol 6, Part D": "LL.txt",
 }
-MAX_LINES = 150
 
 _REF_RE = re.compile(r"Vol\.?\s*(\d+)\s*,?\s*Part\s*([A-Z])")
 _CLAUSE_RE = re.compile(r"(?:§|�|Section\s+)\s*(\d+(?:\.\d+)*)")
@@ -130,8 +129,12 @@ def find_clause(volume_part, clause):
     if start is None:
         raise ClauseError("clause %s not found in %s (%s)" % (clause, name, volume_part))
 
-    end = min(start + MAX_LINES, len(lines)) - 1
-    for i in range(start + 1, min(start + MAX_LINES, len(lines))):
+    end = len(lines) - 1
+    for i in range(start + 1, len(lines)):
+        part = _PART_RE.search(lines[i])
+        if part and part.group(1) != volume_part:
+            end = i - 1
+            break
         m = _HEADING_RE.match(lines[i].strip())
         if m and _is_title(m.group(2)):
             end = i - 1

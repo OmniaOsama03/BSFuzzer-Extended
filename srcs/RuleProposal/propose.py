@@ -15,6 +15,7 @@ import argparse
 import ast
 import datetime
 import io
+import hashlib
 import json
 import os
 import re
@@ -69,9 +70,38 @@ Conditions (exactly one key each):
                "field"?: str, "op"?: "=="|"!="|"<"|"<="|">"|">="|"in", "value"?: hex-str|int}},
  {"received": {"packet": str, "at"?: "mutated_step"|"after_mutated"|"any"|int}},
  {"no_response": {"at"?: ...}},
- {"order": {"sequence": [str, str], "at"?: ...}},
+ {"order": {"sequence": [str, str], "at"?: ..., "mode": "first_observed"|"exists"}},
+ {"received_field": {"packet": str, "field": str, "op": str, "value": int|hex-str, "at"?: ...}},
+ {"observed_received_field": {"packet": str, "field": str, "op": str, "value": int|hex-str,
+                              "at": "mutated_step"|int, "position": int}},
+ {"configured_pairing": {"value": "sc"|"sc_passkey"|"legency"}},
  {"count": {"received": str, "op": str, "value": int, "at"?: ...}}
 """
+
+
+INSTRUCTIONS += """
+Additional evidence constraints:
+- Grade DUT behavior, not whether the tester sent an invalid input. Keep every
+  applicability condition, including role, capability, phase and exception, explicit.
+- Configured pairing is NOT negotiated pairing. Received order is NOT TX/RX order.
+  A first-observed or existential order cannot establish per-round correctness.
+- received_field is existential over observations; observed_received_field selects
+  one specific observed packet. Do not invent a fixed step or position for a general rule.
+- A correct error packet with an unknown reason cannot prove a required reason code.
+- Do not treat missing events, incomplete windows or raw encrypted frames as failures.
+- If any essential condition cannot be represented with the available predicates,
+  return no_rule with the missing predicate/evidence. Never weaken the requirement.
+- Do not make pass and fail identical or use the same evidence for opposing verdicts.
+- A quote can support a draft without proving its interpretation; all drafts need human review.
+"""
+
+# Names actually preserved in the legacy adapter; not a promise of capture per trace.
+RECEIVED_FIELDS = {
+    "pairing_request_pkt": {"iocap", "oob", "authentication", "max_key_size", "initiator_key_distribution", "responder_key_distribution"},
+    "pairing_response_pkt": {"iocap", "oob", "authentication", "max_key_size", "initiator_key_distribution", "responder_key_distribution"},
+    "pairing_failed_pkt": {"reason"}, "security_request_pkt": {"auth_req"},
+    "ll_unknown_rsp_pkt": {"code"},
+}
 
 
 class ProposalError(ValueError):
@@ -126,6 +156,8 @@ def _conditions(rule):
 def check_proposal(rule, clauses, packets=None, fields=None):
     """Deterministic checks of a draft against the fetched clause(s). Returns errors."""
     errors = validate_rule(rule)
+    if errors:
+        return errors
     spec = rule.get("spec") if isinstance(rule, dict) else None
     if not isinstance(spec, dict):
         return errors or ["spec missing"]
@@ -151,7 +183,7 @@ def check_proposal(rule, clauses, packets=None, fields=None):
         if not isinstance(body, dict):
             continue
         names = []
-        if kind == "received":
+        if kind in ("received", "received_field", "observed_received_field"):
             names = [body.get("packet")]
         elif kind == "order":
             names = list(body.get("sequence") or [])
@@ -162,6 +194,10 @@ def check_proposal(rule, clauses, packets=None, fields=None):
         for n in names:
             if isinstance(n, str) and n.replace("smp_", "", 1) not in packets:
                 errors.append("unknown packet name %r" % n)
+        if kind in ("received_field", "observed_received_field"):
+            packet = body.get("packet", "").removeprefix("smp_")
+            if body.get("field") not in RECEIVED_FIELDS.get(packet, set()):
+                errors.append("unsupported received field %r for %r" % (body.get("field"), packet))
         if kind == "mutation":
             layer, field = body.get("layer"), body.get("field")
             if layer is not None and layer not in fields:
@@ -170,6 +206,9 @@ def check_proposal(rule, clauses, packets=None, fields=None):
                 errors.append("unknown field %r in layer %r" % (field, layer))
             elif field is not None and layer is None and not any(field in f for f in fields.values()):
                 errors.append("unknown field %r" % field)
+    vc = rule["verdict_conditions"]
+    if vc["pass"] == vc["fail"]:
+        errors.append("identical pass and fail conditions")
     return sorted(set(errors))
 
 
@@ -184,7 +223,7 @@ def next_rule_id(tag, rules_dir):
     return "RULE-%s-%03d" % (tag, max(used, default=0) + 1)
 
 
-def build_messages(clauses, packets, fields, old_rule=None):
+def build_messages(clauses, packets, fields, old_rule=None, focus=None):
     parts = []
     for c in clauses:
         parts.append("CLAUSE: version 5.0 | volume_part %s | clause %s %s | page %s | source %s\n"
@@ -193,6 +232,13 @@ def build_messages(clauses, packets, fields, old_rule=None):
     if old_rule and old_rule.get("layer") in fields:
         layer = old_rule["layer"]
         parts.append("FIELD INFO (layer %s):\n%s" % (layer, json.dumps(fields[layer], indent=1)))
+    if focus:
+        parts.append("REVIEW TARGET (not normative evidence): " + focus)
+    if not old_rule:
+        parts.append("FIELD INFO (mutation vocabulary): " + json.dumps(
+            {layer: sorted(values) for layer, values in fields.items()}, sort_keys=True))
+    parts.append("SUPPORTED RECEIVED FIELD NAMES (availability varies): " + json.dumps(
+        {packet: sorted(values) for packet, values in RECEIVED_FIELDS.items()}, sort_keys=True))
     parts.append("KNOWN PACKETS: %s" % ", ".join(sorted(packets)))
     if old_rule:
         parts.append("OLD BSFUZZ RULE (unverified hint): %s" % json.dumps(
@@ -209,7 +255,7 @@ def _log(rules_dir, entry):
 
 
 def propose(reference, old_rule=None, llm=openai_chat, model=None, rules_dir=RULES_DIR,
-            today=None, dry_run=False):
+            today=None, dry_run=False, focus=None):
     """Draft one rule. Returns {"outcome": proposed|rejected|no_rule|error|dry_run, ...}."""
     model = model or default_model()
     today = today or datetime.date.today().isoformat()
@@ -223,7 +269,11 @@ def propose(reference, old_rule=None, llm=openai_chat, model=None, rules_dir=RUL
             _log(rules_dir, entry)
         return entry
     packets, fields = known_packets(), field_info()
-    messages = build_messages(clauses, packets, fields, old_rule)
+    messages = build_messages(clauses, packets, fields, old_rule, focus=focus)
+    entry["messages"] = messages
+    entry["clause_text_sha256"] = {c["source"]: hashlib.sha256(c["text"].encode("utf-8")).hexdigest() for c in clauses}
+    if focus:
+        entry["focus"] = focus
     if dry_run:
         return dict(entry, outcome="dry_run", messages=messages)
 
@@ -257,7 +307,10 @@ def propose(reference, old_rule=None, llm=openai_chat, model=None, rules_dir=RUL
     draft["review"] = {"history": []}
     draft["provenance"] = dict(source, generated_by="openai:%s" % model, generated_on=today,
                                pipeline="phase-A")
-    errors = check_proposal(draft, clauses, packets, fields)
+    try:
+        errors = check_proposal(draft, clauses, packets, fields)
+    except (TypeError, ValueError, AttributeError, KeyError, RecursionError) as exc:
+        errors = ["malformed proposal: " + type(exc).__name__]
     if errors:
         entry.update(outcome="rejected", errors=errors)
         _log(rules_dir, entry)
