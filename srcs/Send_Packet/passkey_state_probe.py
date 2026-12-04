@@ -119,8 +119,14 @@ def execute_state_path(sul, tokens, *, observation_seconds, observer=None,
                      'serialized_sha256': hashlib.sha256(wire).hexdigest(),
                      'driver_send_attempted': True, 'driver_send_returned': False}
             result['steps'].append(event)  # preserve partial evidence on error
+            request_capture = None
+            if name == 'pairing_request_pkt':
+                from BSFuzz.srcs.Oracle.adapters.campaign_exchange import capture_request
+                request_capture = capture_request(pkt, sul)
             sul.driver.send(pkt)  # ONE driver.send, no automatic retransmits
             event['driver_send_returned'] = True
+            if request_capture is not None:
+                event['oracle_request_v1'] = request_capture
             result['sent_step_count'] += 1
             obs = observer(sul, timeout_seconds=observation_seconds)
             event['observation'] = obs

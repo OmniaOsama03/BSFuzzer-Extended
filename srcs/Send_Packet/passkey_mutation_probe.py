@@ -215,6 +215,16 @@ def observe_after_one_send(sul, *, timeout_seconds, monotonic=None, decode=None)
     }
     if oracle_capture:
         result['oracle_rx_v1'] = {'records': oracle_rx, 'capture_errors': oracle_capture_errors}
+        # Separate, explicitly opted-in development observation. The original
+        # terminal outcome and all original counters remain unchanged. Never
+        # issue another send or call the protocol handler here.
+        if (outcome == 'peer_pairing_failed_observed' and events and
+                events[-1]['layers'] == ['SM_Failed'] and oracle_rx and
+                oracle_rx[-1]['legacy_event_position'] == len(events) - 1 and
+                oracle_rx[-1]['code'] == 5 and
+                os.environ.get('BSFUZZ_ORACLE_POST_FAILURE_CAPTURE') == '1'):
+            from BSFuzz.srcs.Oracle.adapters.campaign_exchange import capture_post_failure
+            result['oracle_post_failure_v1'] = capture_post_failure(sul, decode)
     return result
 
 

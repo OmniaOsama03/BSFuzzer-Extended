@@ -194,8 +194,15 @@ def execute_early(sul, *, point: EarlyPoint, seed_bytes: bytes,
         trace['packet_verification'] = details
         trace['stage'] = 'mutation_send_attempt'
         trace['mutation_transmission'] = 'attempted'  # BEFORE driver call
+        # Capture only the actual serialized Pairing Request, never keys.
+        request_capture = None
+        if point.target.startswith('request_'):
+            from BSFuzz.srcs.Oracle.adapters.campaign_exchange import capture_request
+            request_capture = capture_request(pkt, sul)
         sul.driver.send(pkt)  # exactly one application-level TX
         trace['driver_send_returned'] = True
+        if request_capture is not None:
+            trace['oracle_request_v1'] = request_capture
         trace['status'] = 'mutation_send_attempted'
         trace['stage'] = 'post_mutation_observation'
         obs = observer(sul, timeout_seconds=observation_timeout)

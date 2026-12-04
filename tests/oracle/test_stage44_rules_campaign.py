@@ -19,7 +19,7 @@ def test_full_draft_set_does_not_change_old_campaign_verdicts(campaign_folder,re
     folder=replace_probe(campaign_folder,[record(bytes([5,reason]),legacy=0)],legacy_reason=reason)
     old=validate_campaign(folder,OLD,diagnostic=True)
     new=validate_campaign(folder,NEW,diagnostic=True)
-    assert new['rule_count']==102 and new['contract_count']==16
+    assert new['rule_count']==102 and new['contract_count']==19
     assert old['contract_sha256']==new['contract_sha256']
     old_results,new_results=results(old),results(new)
     assert all(new_results[rid]==row for rid,row in old_results.items())

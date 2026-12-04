@@ -1,6 +1,6 @@
 {
-  "format": 1,
-  "note": "Evidence support only; not human approval or proven hardware coverage.",
+  "format": 2,
+  "note": "Evidence scope only; no rule approval or hardware certification.",
   "rules": [
     {
       "adapter_status": "scoped_host_rx_contract",
@@ -10,13 +10,19 @@
         "kind": "field",
         "rule_sha256": "455e6f65c56c0e1eb2f7b008d958280039252055cac7c1a98d3dc6fd7696afdc"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [],
       "rule_id": "RULE-R1-001",
       "title": "Responder maximum key size"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_min",
         "failure_reason",
@@ -31,8 +37,11 @@
       "title": "Insufficient negotiated key size"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_sc",
         "method",
@@ -44,8 +53,11 @@
       "title": "Secure Connections selection"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -54,8 +66,11 @@
       "title": "Responder public key exchange order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -64,8 +79,11 @@
       "title": "Passkey responder Confirm order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -74,8 +92,11 @@
       "title": "Passkey responder Random order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_rounds_before_stage2"
@@ -84,8 +105,11 @@
       "title": "Twenty rounds before Stage 2"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs evidence the DUT received the triggering input and that the specific independent error condition and exceptions apply. A mutation label or rejection reason alone cannot establish the trigger.",
+      "hardware_certified": false,
+      "primary_blocker": "independent_failure_trigger",
       "referenced_facts": [
         "confirm_matches",
         "method",
@@ -97,8 +121,11 @@
       "title": "Abort after responder Confirm mismatch"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "new_attempt",
         "phase",
@@ -109,8 +136,11 @@
       "title": "Restart phase following pairing failure"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "after_pause",
         "encryption_supported",
@@ -132,6 +162,9 @@
         "kind": "field",
         "rule_sha256": "3dca700f4c6e2abae4e5f8d89d2fd2c8c14952ef16897116e8ce64806a964694"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [],
       "rule_id": "RULE-R1-011",
       "title": "Responder IO capability encoding"
@@ -144,6 +177,9 @@
         "kind": "field",
         "rule_sha256": "229ada7e9a7c1d36029605a9ba0eca82112e541fc2d5db2997cde5d6edd8e733"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [],
       "rule_id": "RULE-R1-012",
       "title": "Responder OOB data flag encoding"
@@ -156,6 +192,9 @@
         "kind": "field",
         "rule_sha256": "2fc579fddb96bfc2b167ec3e205488ebcc5afe5818f911ecd64b4bccf3cb8a4f"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [],
       "rule_id": "RULE-R1-013",
       "title": "Pairing Failed defined reason encoding"
@@ -168,13 +207,19 @@
         "kind": "field",
         "rule_sha256": "bfd70e5a5ceb861c7de97d3d1017845cf92195bebc776060c95cd0b0082c93fa"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [],
       "rule_id": "RULE-R1-014",
       "title": "Responder bonding flag encoding"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_mitm",
         "response_auth",
@@ -186,8 +231,11 @@
       "title": "Responder MITM bit reflects request"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_sc",
         "response_auth",
@@ -199,8 +247,11 @@
       "title": "Responder SC support flag"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_oob",
         "response_oob",
@@ -212,8 +263,11 @@
       "title": "OOB flag reflects available peer authentication data"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "negotiated_size",
         "request_max",
@@ -225,8 +279,11 @@
       "title": "Negotiated encryption key size equals smaller maximum"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
       "referenced_facts": [
         "generated_key",
         "negotiated_size",
@@ -237,8 +294,11 @@
       "title": "Reduce generated key to agreed length"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs evidence the DUT received the triggering input and that the specific independent error condition and exceptions apply. A mutation label or rejection reason alone cannot establish the trigger.",
+      "hardware_certified": false,
+      "primary_blocker": "independent_failure_trigger",
       "referenced_facts": [
         "excluded_special_case",
         "failure_reason",
@@ -251,8 +311,11 @@
       "title": "Invalid SMP parameters handling"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "event_first",
         "event_second",
@@ -264,8 +327,11 @@
       "title": "Responder feature exchange ordering"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_mitm",
         "dut_oob",
@@ -279,8 +345,28 @@
       "title": "Just Works selection without MITM or OOB"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
+      "referenced_facts": [
+        "keypress_notifications",
+        "keypress_state_updates",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-023",
+      "title": "Keypress notifications only relevant to Passkey"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -289,8 +375,11 @@
       "title": "Just Works responder Confirm after public keys"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -299,8 +388,30 @@
       "title": "Just Works responder Random order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "method",
+        "nonce_generated",
+        "nonce_generation_id",
+        "nonce_use_observed",
+        "role",
+        "scope",
+        "scope_complete",
+        "selected_nonce_generation_id"
+      ],
+      "rule_id": "RULE-R1-026",
+      "title": "Fresh Just Works authentication nonce"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
       "referenced_facts": [
         "method",
         "numeric_computation",
@@ -311,8 +422,30 @@
       "title": "No numeric confirmation display in Just Works"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "method",
+        "nonce_generated",
+        "nonce_generation_id",
+        "nonce_use_observed",
+        "role",
+        "scope",
+        "scope_complete",
+        "selected_nonce_generation_id"
+      ],
+      "rule_id": "RULE-R1-028",
+      "title": "New nonce selection each Passkey round"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
       "referenced_facts": [
         "expected_commitment",
         "method",
@@ -324,8 +457,11 @@
       "title": "Responder Passkey commitment computation"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
       "referenced_facts": [
         "final_nonce_id",
         "method",
@@ -337,8 +473,11 @@
       "title": "Use final-round nonces for Stage 2"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "logical_context",
         "logical_order"
@@ -347,8 +486,11 @@
       "title": "Responder DHKey Check order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs evidence the DUT received the triggering input and that the specific independent error condition and exceptions apply. A mutation label or rejection reason alone cannot establish the trigger.",
+      "hardware_certified": false,
+      "primary_blocker": "independent_failure_trigger",
       "referenced_facts": [
         "dhkey_matches",
         "method",
@@ -360,8 +502,15 @@
       "title": "Abort after failed initiator DHKey Check"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
-      "contract": null,
+      "adapter_status": "scoped_positive_terminal_order_contract",
+      "contract": {
+        "command": "pairing_failed",
+        "kind": "post_failure",
+        "rule_sha256": "5686692afca74aad860488b14e183e95afc6576fd6897d92577ccb9b2e621aa0"
+      },
+      "evidence_note": "Additional opt-in first-active-frame passive window; only a positive, attributable same-link continuation with changed SN can be graded. Silence is always inconclusive.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_smp_after_failure",
         "scope",
@@ -371,8 +520,29 @@
       "title": "End current pairing on Pairing Failed"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs evidence the DUT received the triggering input and that the specific independent error condition and exceptions apply. A mutation label or rejection reason alone cannot establish the trigger.",
+      "hardware_certified": false,
+      "primary_blocker": "independent_failure_trigger",
+      "referenced_facts": [
+        "pairing_supported",
+        "received_opcode",
+        "reserved_dispatch_count",
+        "reserved_received",
+        "reserved_response_count",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-034",
+      "title": "Reserved SMP opcode ignored"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "scope",
         "timer_after_ms",
@@ -383,8 +553,11 @@
       "title": "Reset timer on Security Request"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "scope",
         "timer_after_ms",
@@ -395,8 +568,11 @@
       "title": "Start timer on Pairing Request"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "scope",
         "timer_after_ms",
@@ -406,8 +582,11 @@
       "title": "Reset timer when SMP command queued"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "scope",
         "timer_event",
@@ -417,8 +596,11 @@
       "title": "Stop timer on pairing completion"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "local_failure_notified",
         "scope",
@@ -430,8 +612,11 @@
       "title": "Fail procedure at SMP timeout"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "dut_smp_after_timeout",
         "same_link",
@@ -443,8 +628,11 @@
       "title": "No further SMP on timed-out link"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "new_attempt",
         "same_link",
@@ -456,8 +644,11 @@
       "title": "New physical link after SMP timeout"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
       "referenced_facts": [
         "elapsed_ms",
         "same_claimant",
@@ -468,8 +659,30 @@
       "title": "Waiting interval after failed pairing"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs DUT timer lifecycle, actual timeout and/or claimant-specific retry policy/history. Host receive deadlines are not SMP timers.",
+      "hardware_certified": false,
+      "primary_blocker": "timer_or_repeated_attempt_policy",
+      "referenced_facts": [
+        "growth_factor",
+        "next_wait_ms",
+        "no_decay",
+        "previous_wait_ms",
+        "same_claimant_failure",
+        "scope",
+        "scope_complete",
+        "wait_cap_ms"
+      ],
+      "rule_id": "RULE-R1-043",
+      "title": "Increase waiting interval after subsequent failures"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "encryption_active",
         "pairing_active",
@@ -480,8 +693,11 @@
       "title": "No new Security Request during pairing or encryption"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
       "referenced_facts": [
         "dut_oob",
         "mitm_requested",
@@ -493,8 +709,64 @@
       "title": "Security Request MITM capability prerequisite"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
+      "referenced_facts": [
+        "mitm_only_check",
+        "mitm_requested",
+        "request_auth",
+        "request_received",
+        "role",
+        "scope",
+        "scope_complete",
+        "security_check_count",
+        "security_check_result",
+        "security_checked_auth",
+        "security_request_sent",
+        "security_trigger"
+      ],
+      "rule_id": "RULE-R1-046",
+      "title": "Check pairing request meets requested security"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
+      "referenced_facts": [
+        "existing_key_id",
+        "existing_key_mitm",
+        "key_mitm_checked",
+        "mitm_only_check",
+        "mitm_requested",
+        "non_jw_requested",
+        "request_received",
+        "role",
+        "scope",
+        "scope_complete",
+        "security_check_count",
+        "security_check_result",
+        "security_checked_key_id",
+        "security_request_sent",
+        "security_trigger"
+      ],
+      "rule_id": "RULE-R1-047",
+      "title": "Check existing security after non-Just Works request"
+    },
+    {
+      "adapter_status": "scoped_host_exchange_contract",
+      "contract": {
+        "command": "pairing_response",
+        "kind": "exchange",
+        "rule_sha256": "e809c9f6bf98645ebd300a7e645311dfd47235ce21d4b32a88b658aeeeee9405"
+      },
+      "evidence_note": "Only a uniquely associated actual serialized Pairing Request and captured complete Pairing Response, same link and device correlation; host TX is not proof of air delivery.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "request_initiator_keys",
         "response_initiator_keys",
@@ -506,8 +778,15 @@
       "title": "Responder cannot add initiator key distribution flags"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
-      "contract": null,
+      "adapter_status": "scoped_host_exchange_contract",
+      "contract": {
+        "command": "pairing_response",
+        "kind": "exchange",
+        "rule_sha256": "95d06c63ae302ff199763ceae65243de5991413bd095aafc9a0ef4d49261c518"
+      },
+      "evidence_note": "Only a uniquely associated actual serialized Pairing Request and captured complete Pairing Response, same link and device correlation; host TX is not proof of air delivery.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "request_responder_keys",
         "response_responder_keys",
@@ -519,8 +798,11 @@
       "title": "Responder cannot add responder key distribution flags"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "ediv",
         "method",
@@ -532,8 +814,11 @@
       "title": "SC EDIV and Rand zero and not distributed"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "distribution_completed",
         "event_first",
@@ -545,8 +830,11 @@
       "title": "Identity key distribution command order"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "distribution_completed",
         "key_command",
@@ -557,8 +845,29 @@
       "title": "Signing key uses Signing Information"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
+      "referenced_facts": [
+        "distribution_adjacent",
+        "distribution_distinct",
+        "distribution_first",
+        "distribution_second",
+        "method",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-053",
+      "title": "SC key distribution role order"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "dut_tx",
         "identity_negotiated",
@@ -571,8 +880,11 @@
       "title": "Do not send command for undistributed key"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "generated_key_encryption",
         "method",
@@ -583,8 +895,30 @@
       "title": "SC encryption precedes key distribution"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
+      "referenced_facts": [
+        "distributed_mitm",
+        "distributed_sc",
+        "key_distributed",
+        "ltk_mitm",
+        "ltk_sc",
+        "method",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-056",
+      "title": "Distributed keys inherit LTK security properties"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "identity_reconnected_with_pairing_ltk",
         "identity_validated",
@@ -595,8 +929,11 @@
       "title": "Validate identity address only after reconnection"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "dut_tx",
         "generated_key_encryption",
@@ -607,8 +944,11 @@
       "title": "Identity Information requires generated-key encryption"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "dut_tx",
         "generated_key_encryption",
@@ -619,8 +959,11 @@
       "title": "Identity Address Information requires generated-key encryption"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "addr_type",
         "address_kind",
@@ -632,8 +975,11 @@
       "title": "Identity address type matches public address"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "addr_type",
         "address_kind",
@@ -645,8 +991,11 @@
       "title": "Identity address type matches static random address"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
       "referenced_facts": [
         "dut_tx",
         "generated_key_encryption",
@@ -657,8 +1006,11 @@
       "title": "Signing Information requires generated-key encryption"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "dut_tx",
         "method",
@@ -669,8 +1021,11 @@
       "title": "Public key PDU only in Secure Connections"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently established same-procedure events, role/context, actual receipt, logical round identity or active state. Current partial host RX windows and host TX attempts cannot establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "logical_history_or_actual_state",
       "referenced_facts": [
         "dut_tx",
         "method",
@@ -681,8 +1036,11 @@
       "title": "DHKey Check PDU only in LE Secure Connections"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "after_pause",
         "error_code",
@@ -695,8 +1053,11 @@
       "title": "Missing LTK after encryption pause"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "enc_req_received",
         "encryption_supported",
@@ -710,8 +1071,11 @@
       "title": "Encryption Response on supported encryption start"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "ll_action",
         "ltk_available",
@@ -724,8 +1088,11 @@
       "title": "Responder Start Encryption Request after key calculation"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "encrypted",
         "ll_action",
@@ -736,8 +1103,11 @@
       "title": "Start Encryption Request unencrypted"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "encrypted",
         "initiator_start_rsp_received",
@@ -749,8 +1119,11 @@
       "title": "Responder Start Encryption Response encrypted"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
       "referenced_facts": [
         "host_encryption_event",
         "ll_encryption_completed",
@@ -760,8 +1133,47 @@
       "title": "Host notified of completed encryption"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
+      "referenced_facts": [
+        "encryption_start_active",
+        "intervening_ll_actions",
+        "ll_state_after",
+        "ll_state_before",
+        "scope",
+        "scope_complete",
+        "unexpected_pdu_received"
+      ],
+      "rule_id": "RULE-R1-071",
+      "title": "Unexpected data channel PDU during encryption start"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
+      "referenced_facts": [
+        "encryption_start_active",
+        "host_disconnect_event",
+        "host_error_code",
+        "ll_state_before",
+        "scope",
+        "scope_complete",
+        "unexpected_pdu_received"
+      ],
+      "rule_id": "RULE-R1-072",
+      "title": "Host MIC failure notification after unexpected encryption-start PDU"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "h7_supported",
         "response_auth",
@@ -773,8 +1185,11 @@
       "title": "Responder CT2 bit when h7 supported"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_sc",
         "method",
@@ -792,6 +1207,9 @@
         "kind": "wire",
         "rule_sha256": "c5b138d7befe50f8c1953a38f56f44dc4ed804e88a9c0728afb18a3dc70741fa"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -809,6 +1227,9 @@
         "kind": "wire",
         "rule_sha256": "63d592061683daf9a77492b32b089784c77ce8a3915b3e37cbb3468a62dde9ef"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -826,6 +1247,9 @@
         "kind": "wire",
         "rule_sha256": "4c93b760811960f851e6fb631619a3e6670e8da7482822c011271cead6b4bdf1"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -843,6 +1267,9 @@
         "kind": "wire",
         "rule_sha256": "ac0583c339292466b030e407f4d9614bfd40315f9df587758811ab909dc75349"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -860,6 +1287,9 @@
         "kind": "wire",
         "rule_sha256": "ea4242fa4c1512221bb3c0f994d4afe5a48ce3814b2bcab09196a056eb9c6a15"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -877,6 +1307,9 @@
         "kind": "wire",
         "rule_sha256": "e20c329ec3c3c428056841f5eb84d6c98a4c5f503237bc3d6cfc29d2ddab45f4"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -894,6 +1327,9 @@
         "kind": "wire",
         "rule_sha256": "76a71c2c662642b4ced1d9f4850f5ddaff7f6ad7b105a98ba14a54a9f82cfed4"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -911,6 +1347,9 @@
         "kind": "wire",
         "rule_sha256": "3109a74a10883eab22c80c6f48cee5f0b4a40ae6326876eb21b0d2ab8a93be90"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -928,6 +1367,9 @@
         "kind": "wire",
         "rule_sha256": "67b7f961157c4fe0c1008ee58d73ef690831730a93cd443c0459e108a4ec5855"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -945,6 +1387,9 @@
         "kind": "wire",
         "rule_sha256": "ed1c534054948dd02645cc5222e6e7e269b1d2a7d8450ab60b94d7f5779474e8"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -962,6 +1407,9 @@
         "kind": "wire",
         "rule_sha256": "6631582c2a41b7722ce2e0ee7a4b9d224b87edd441edc15fb31c495cc52e7d90"
       },
+      "evidence_note": "Existing captured occurrence contract; not proof of full history, independent RF direction or hardware coverage.",
+      "hardware_certified": false,
+      "primary_blocker": null,
       "referenced_facts": [
         "dut_tx",
         "scope",
@@ -973,8 +1421,11 @@
       "title": "Signing Information SDU length"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_sc",
         "response_initiator_keys",
@@ -986,8 +1437,11 @@
       "title": "Non-SC responder initiator LinkKey flag zero"
     },
     {
-      "adapter_status": "no_reviewed_evidence_contract",
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
       "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
       "referenced_facts": [
         "dut_sc",
         "response_responder_keys",
@@ -997,6 +1451,282 @@
       ],
       "rule_id": "RULE-R1-087",
       "title": "Non-SC responder responder LinkKey flag zero"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
+      "referenced_facts": [
+        "configured_min",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-088",
+      "title": "Configured minimum encryption key size range"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
+      "referenced_facts": [
+        "dut_oob",
+        "dut_sc",
+        "method",
+        "pairing_continued",
+        "peer_oob",
+        "peer_sc",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-089",
+      "title": "Secure Connections OOB takes precedence over MITM and IO"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
+      "referenced_facts": [
+        "method",
+        "pairing_continued",
+        "request_auth",
+        "request_iocap",
+        "request_oob",
+        "response_auth",
+        "response_iocap",
+        "response_oob",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-090",
+      "title": "Secure Connections IO capability association matrix"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Independent DUT capability, security policy or actually selected/used method or key size is missing. The configured scenario and values expected from the feature exchange are not actual DUT behavior.",
+      "hardware_certified": false,
+      "primary_blocker": "actual_configuration_or_negotiation",
+      "referenced_facts": [
+        "failure_reason",
+        "key_property_insufficient",
+        "other_failure",
+        "role",
+        "scope",
+        "scope_complete",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-091",
+      "title": "Insufficient resulting security properties require Pairing Failed"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently observed DUT security checks, user actions, notifications, or internal authentication processing; absence is not established by these host logs.",
+      "hardware_certified": false,
+      "primary_blocker": "security_request_or_user_action",
+      "referenced_facts": [
+        "keypress_action",
+        "keypress_action_occurred",
+        "keypress_notification_count",
+        "method",
+        "request_auth",
+        "response_auth",
+        "response_iocap",
+        "role",
+        "scope",
+        "scope_complete",
+        "wire_notification_type"
+      ],
+      "rule_id": "RULE-R1-092",
+      "title": "Negotiated keypress notifications for actual entry actions"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "crypto_operation",
+        "expected_commitment",
+        "method",
+        "observed_commitment",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-093",
+      "title": "Just Works responder commitment calculation"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "computed_mackey",
+        "crypto_operation",
+        "expected_mackey",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-094",
+      "title": "Stage 2 MacKey calculation"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "computed_ltk",
+        "crypto_operation",
+        "expected_ltk",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-095",
+      "title": "Stage 2 LTK calculation"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "computed_dhkey_check",
+        "crypto_operation",
+        "expected_dhkey_check",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-096",
+      "title": "Stage 2 responder DHKey Check calculation"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs evidence the DUT received the triggering input and that the specific independent error condition and exceptions apply. A mutation label or rejection reason alone cannot establish the trigger.",
+      "hardware_certified": false,
+      "primary_blocker": "independent_failure_trigger",
+      "referenced_facts": [
+        "confirm_matches",
+        "dut_pairing_failed_tx",
+        "method",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-097",
+      "title": "Passkey Confirm mismatch requires Pairing Failed response"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "actual_key_size",
+        "ltk_available",
+        "method",
+        "negotiated_size",
+        "role",
+        "scope",
+        "scope_complete",
+        "subsequent_encryption"
+      ],
+      "rule_id": "RULE-R1-098",
+      "title": "LTK size on subsequent encryption does not exceed negotiated size"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs actual negotiated key properties, authenticated decryption, complete distribution/reconnection history and/or identity evidence. Encrypted raw frames are not decoded SMP messages.",
+      "hardware_certified": false,
+      "primary_blocker": "decrypted_key_distribution_or_key_properties",
+      "referenced_facts": [
+        "encryption_info_sent",
+        "method",
+        "phase3_started",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-099",
+      "title": "LE Secure Connections does not distribute LTK with Encryption Information"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independently observed LL encryption state, supported procedure/ACK/receipt, LTK availability and/or actual controller notification. Current plaintext SMP capture and ESP32 application logs do not establish these.",
+      "hardware_certified": false,
+      "primary_blocker": "link_layer_encryption_or_host_controller_state",
+      "referenced_facts": [
+        "enc_req_received",
+        "encryption_supported",
+        "error_code",
+        "ll_action",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-100",
+      "title": "Unsupported encryption start rejection"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "computed_session_key",
+        "crypto_operation",
+        "expected_session_key",
+        "ltk_available",
+        "role",
+        "scope",
+        "scope_complete"
+      ],
+      "rule_id": "RULE-R1-101",
+      "title": "Responder session key calculation from LTK and SKD"
+    },
+    {
+      "adapter_status": "excluded_from_current_campaign_evidence_scope",
+      "contract": null,
+      "evidence_note": "Needs independent reference cryptography, actual DUT generation/key-use facts or secret-bearing evidence not retained by the current capture policy. Host calculations alone are not DUT observations.",
+      "hardware_certified": false,
+      "primary_blocker": "internal_crypto_or_key_use",
+      "referenced_facts": [
+        "crypto_operation",
+        "encrypted",
+        "established_session_key",
+        "role",
+        "scope",
+        "scope_complete",
+        "session_key_used"
+      ],
+      "rule_id": "RULE-R1-102",
+      "title": "Encrypted packets use established session key"
     }
   ]
 }

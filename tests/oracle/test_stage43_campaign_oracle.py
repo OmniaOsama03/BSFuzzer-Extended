@@ -91,7 +91,7 @@ def results(report):
 
 def test_contract_registry_bound_to_exact_rules():
     contracts = _contract_map()
-    assert len(contracts) == 16
+    assert len(contracts) == 19
     for rid, entry in contracts.items():
         assert contract_digest(json.loads((DRAFTS/(rid+'.json')).read_text())) == entry['rule_sha256']
 
@@ -144,7 +144,7 @@ def test_raw_and_legacy_reason_conflict(campaign_folder):
 def test_missing_raw_legacy_is_explicit_diagnostic_only(campaign_folder,tmp_path):
     folder=replace_probe(campaign_folder,None,correlated=False)
     report=validate_campaign(folder,DRAFTS,diagnostic=True)
-    assert report['mode']=='draft_diagnostics' and report['rule_count']==76 and report['contract_count']==16
+    assert report['mode']=='draft_diagnostics' and report['rule_count']==76 and report['contract_count']==19
     assert results(report)[rule_id(13)]['verdict']=='PASS'
     assert results(report)[rule_id(79)]['verdict']=='INCONCLUSIVE'
     approved=fixture_approved(tmp_path,[13])

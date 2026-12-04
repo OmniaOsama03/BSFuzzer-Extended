@@ -16,6 +16,7 @@ import re
 
 from ..schema import TRACE_FORMAT, validate_trace
 from .campaign_wire import parse_record
+from .campaign_exchange import parse_request, parse_post_failure
 
 CAMPAIGN_KIND = "stage338b_original_Fuzz_Session_fuzz_passkey_campaign"
 HOST_PENDING = "host_pass_device_evidence_pending"
@@ -157,6 +158,9 @@ def project_observation(raw):
         "peer_direction_verified": False, "unique_logical_messages_verified": False,
         "received": [], "received_details": [], "frame_observations": [],
     }
+    if "oracle_post_failure_v1" in raw:
+        need(raw.get("outcome") == "peer_pairing_failed_observed" and "oracle_rx_v1" in raw,
+             "post-failure capture without original plaintext failure window")
     if raw.get("outcome") == "encrypted_raw_frames_only_no_smp_verdict":
         need("oracle_rx_v1" not in raw, "plaintext RX capture attached to encrypted observation")
         need(raw.get("decrypted_smp_verified") is False,
@@ -252,6 +256,15 @@ def project_observation(raw):
         need(len(addresses) <= 1, "multiple access addresses in one observation")
         # Neither frame count nor a host receive clock establishes a logical round.
         result["oracle_rx_v1"] = capture
+        if "oracle_post_failure_v1" in raw:
+            follow = raw["oracle_post_failure_v1"]
+            try:
+                parse_post_failure(follow)
+            except (ValueError, TypeError, KeyError) as exc:
+                raise CampaignEvidenceError("invalid post-failure observation: " + str(exc)) from exc
+            need(bool(raw["protocol_events"]) and raw["protocol_events"][-1]["layers"] == ["SM_Failed"],
+                 "post-failure capture requires final unambiguous failure event")
+            result["oracle_post_failure_v1"] = follow
     return result
 
 
@@ -261,6 +274,17 @@ def step(index, sent, observation, *, planned_round=None, token_index=None):
             "send_evidence": "host_driver_returned_not_air_delivery",
             "sent_direction": "host_tx", "planned_round": planned_round,
             "original_token_index": token_index, "observation": observation}
+
+
+
+def attach_request(projected_step, envelope, expected_sha):
+    """Bind optional host TX bytes to the original serialized-packet hash."""
+    try:
+        fields = parse_request(envelope, expected_sha)
+    except (ValueError, TypeError, KeyError) as exc:
+        raise CampaignEvidenceError("invalid request evidence: " + str(exc)) from exc
+    projected_step["oracle_request_v1"] = envelope
+    return fields
 
 
 def application_serial_observations(segment, peer, *, starts_on_line):
@@ -429,6 +453,9 @@ def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
                  is_digest(item.get("serialized_sha256")), "inconsistent state step identity or send record")
             steps.append(step(i, tokens[i].removeprefix("smp_"),
                               project_observation(item.get("observation")), token_index=i))
+            if "oracle_request_v1" in item:
+                need(tokens[i] == "smp_pairing_request_pkt", "request capture on unrelated state token")
+                attach_request(steps[-1], item["oracle_request_v1"], item["serialized_sha256"])
         original = obj(plan.get("original_seed_unmodified"), "original state seed")
         target = original.get("packet_name")
         need(isinstance(target, str) and target, "state seed has no target label")
@@ -511,6 +538,13 @@ def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
             else:
                 need(case.get("continuation", "stop") == "stop", "planned continuation missing from probe")
                 steps.append(step(0, packet, project_observation(observation), planned_round=planned))
+            if "oracle_request_v1" in probe:
+                need(target.startswith("request_") and len(steps) == 1,
+                     "request capture on unrelated field probe")
+                fields = attach_request(steps[0], probe["oracle_request_v1"], details.get("serialized_frame_sha256"))
+                if fields is not None:
+                    need(type(fields.get(field)) is int and bytes([fields[field]]) == raw_seed,
+                         "captured request differs from original mutation bytes")
         mutation = {"kind": "field", "packet": packet, "layer": layer, "field": field,
                     "value": original[3], "step": 0}
     else:

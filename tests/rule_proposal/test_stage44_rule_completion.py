@@ -120,7 +120,7 @@ def test_audit_and_approval_gate():
     assert result['executable_drafts']==102
     assert result['formerly_blocked_scoped_drafts']==11
     assert result['additional_requirements']==15
-    assert result['campaign_evidence_contracts']==16
+    assert result['campaign_evidence_contracts']==19
     assert result['human_approved']==0
     loaded=load_rules(str(OUT/'proposed'))
     assert not loaded.admitted and len(loaded.rejected)==102
