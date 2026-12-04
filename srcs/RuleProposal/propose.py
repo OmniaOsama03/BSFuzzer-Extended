@@ -74,6 +74,8 @@ Conditions (exactly one key each):
  {"received_field": {"packet": str, "field": str, "op": str, "value": int|hex-str, "at"?: ...}},
  {"observed_received_field": {"packet": str, "field": str, "op": str, "value": int|hex-str,
                               "at": "mutated_step"|int, "position": int}},
+ # Or position="unique_matching" and at="any"|"after_mutated"|"mutated_step"|int
+ # Exactly one recorded matching packet in the selected scope; otherwise UNKNOWN.
  {"configured_pairing": {"value": "sc"|"sc_passkey"|"legency"}},
  {"count": {"received": str, "op": str, "value": int, "at"?: ...}}
 """
@@ -189,6 +191,8 @@ def check_proposal(rule, clauses, packets=None, fields=None):
             names = list(body.get("sequence") or [])
         elif kind == "count":
             names = [body.get("received")]
+        elif kind == "logical_order":
+            names = [body[side]["kind"] for side in ("first", "second")]
         elif kind == "mutation" and "packet" in body:
             names = [body.get("packet")]
         for n in names:

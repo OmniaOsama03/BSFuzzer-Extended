@@ -7,6 +7,8 @@ unknown keys inside conditions are errors, so a typo can never silently weaken a
 
 import re
 
+from .logical_evidence import validate_logical_evidence, condition_errors
+
 RULE_FORMAT = "0.1"
 TRACE_FORMAT = "0.1"
 
@@ -33,6 +35,9 @@ _CONDITION_KINDS = {
     "order": {"sequence", "at", "mode"},
     "configured_pairing": {"value"},
     "count": {"received", "at", "op", "value"},
+    "logical_context": {"dut_role", "negotiated_method", "passkey_bits"},
+    "logical_order": {"first", "second", "scope"},
+    "logical_rounds_before_stage2": {"required"},
 }
 
 
@@ -114,11 +119,18 @@ def validate_condition(cond, path="condition"):
                 errors.append("%s.%s must be a non-empty string" % (sub, k))
         _check_op_value(body, sub, errors, required=True)
         if kind == "observed_received_field":
-            if type(body.get("position")) is not int or body["position"] < 0:
-                errors.append("%s.position must be a nonnegative integer" % sub)
+            position = body.get("position")
             at = body.get("at")
-            if not (type(at) is int and at >= 0 or at == "mutated_step"):
-                errors.append("%s.at must select one explicit step" % sub)
+            if position == "unique_matching":
+                if not (type(at) is int and at >= 0 or at in AT_KEYWORDS):
+                    errors.append("%s.at must select explicit observation scope" % sub)
+            else:
+                if type(position) is not int or position < 0:
+                    errors.append("%s.position must be a nonnegative integer or unique_matching" % sub)
+                if not (type(at) is int and at >= 0 or at == "mutated_step"):
+                    errors.append("%s.at must select one explicit step" % sub)
+    elif kind in ("logical_context", "logical_order", "logical_rounds_before_stage2"):
+        errors.extend(sub + ": " + e for e in condition_errors(kind, body))
     elif kind == "configured_pairing":
         if body.get("value") not in ("legency", "sc", "sc_passkey"):
             errors.append("%s.value must be a known configured pairing type" % sub)
@@ -272,6 +284,8 @@ def validate_trace(trace):
                             errors.append("%s invalid campaign frame provenance" % dp)
                     elif source != "fuzz_result":
                         errors.append("%s.source must be fuzz_result or campaign_protocol_event" % dp)
+    if "logical_evidence" in trace:
+        errors.extend(validate_logical_evidence(trace["logical_evidence"]))
     mut = trace.get("mutation")
     if mut is not None:
         if not isinstance(mut, dict):

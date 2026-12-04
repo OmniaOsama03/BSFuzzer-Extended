@@ -130,6 +130,14 @@ def evaluate(trace, rules, evidence_type="synthetic", ruleset=None):
                             ["campaign projection is development-only; rule evidence contract not approved"],
                             evidence_type, ruleset)
 
+    # The new logical-event schema has no real-artifact verifier yet. Do not
+    # mistake syntactically valid source references for verified hardware facts.
+    if "logical_evidence" in trace and (evidence_type != "synthetic" or
+                                       trace.get("source", {}).get("kind") != "synthetic"):
+        return error_report(_test_id(trace),
+                            ["logical evidence is synthetic-only until independent artifact verification"],
+                            evidence_type, ruleset)
+
     errors = []
     usable = []
     for rule in rules:

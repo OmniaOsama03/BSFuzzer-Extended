@@ -128,6 +128,9 @@ def evaluate_condition(cond, ctx):
         flipped = {TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[value]
         return flipped, evidence, notes
 
+    if kind in ("logical_context", "logical_order", "logical_rounds_before_stage2"):
+        from .logical_evidence import evaluate_logical
+        return evaluate_logical(kind, body, ctx)
     if kind == "configured_pairing":
         actual = ctx.trace.get("metadata", {}).get("pairing_type")
         if actual not in ("legency", "sc", "sc_passkey"):
@@ -309,14 +312,25 @@ def _eval_count(body, ctx):
 def _eval_observed_received_field(body, ctx):
     """Check one explicitly identified recorded RX event, not a whole window.
 
-    Position is zero-based in the step's received list (not an on-air index).
-    Missing or mismatched event identity cannot establish a field verdict.
+    Integer position is zero-based in one step's received list (not an on-air
+    index). unique_matching selects exactly one recorded packet of the specified
+    type across the selected scope. Missing or ambiguous identity is UNKNOWN;
+    neither selector makes a claim about unobserved packets or session compliance.
     """
     steps = ctx.select(body["at"])
-    if steps is None or len(steps) != 1:
-        return UNKNOWN, [], ["single step unavailable"]
-    step = steps[0]
+    if steps is None:
+        return UNKNOWN, [], ["observation scope unavailable"]
     pos = body["position"]
+    if pos == "unique_matching":
+        matches = [(step, i) for step in steps for i, name in enumerate(step["received"])
+                   if norm_packet(name) == norm_packet(body["packet"])]
+        if len(matches) != 1:
+            return UNKNOWN, [], ["matching observed packet missing or ambiguous"]
+        step, pos = matches[0]
+    else:
+        if len(steps) != 1:
+            return UNKNOWN, [], ["single step unavailable"]
+        step = steps[0]
     details = step.get("received_details", [])
     if pos >= len(step["received"]) or pos >= len(details):
         return UNKNOWN, [], ["recorded response occurrence unavailable"]
