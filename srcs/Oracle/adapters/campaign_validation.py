@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 CONTRACTS_PATH = ROOT / 'rules' / 'campaign_evidence_contracts.json'
 REVIEWED_CONTRACTS_PATH = ROOT / 'rules/reviewed/campaign_evidence_contracts.json'
 REVIEWED_RULES_PATH = ROOT / 'rules/reviewed/proposed'
+TIMELINE_CONTRACTS_PATH = ROOT / 'rules/reviewed/timeline_evidence_contracts.json'
 SC_COMMAND_RULES = {63: 'public_key', 64: 'dhkey_check'}
 SC_COMMAND_FACTS = {'scope', 'dut_tx', 'wire_command', 'request_auth', 'response_auth'}
 WIRE_FACTS = {'scope', 'wire_command', 'wire_complete', 'dut_tx', 'wire_length', 'wire_notification_type'}
@@ -80,6 +81,21 @@ def _contract_map(reviewed=False):
              entry['command'] == command and entry.get('field') == field and
              isinstance(entry['rule_sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', entry['rule_sha256']),
              'invalid evidence contract: ' + rid)
+    return contracts
+
+
+def _timeline_contract_map():
+    from .campaign_timeline import TIMELINE_RULES
+    data=json.loads(TIMELINE_CONTRACTS_PATH.read_text(encoding='utf-8'))
+    contracts=data.get('contracts')
+    need(data.get('format')==1 and isinstance(contracts,dict) and
+         set(contracts)=={rule_id(n) for n in TIMELINE_RULES}, 'invalid timeline registry')
+    for rid,entry in contracts.items():
+        need(isinstance(entry,dict) and set(entry)=={'kind','rule_sha256'} and
+             entry['kind']=='timeline' and isinstance(entry['rule_sha256'],str) and
+             re.fullmatch(r'[0-9a-f]{64}',entry['rule_sha256']), 'invalid timeline contract: '+rid)
+        rule=json.loads((REVIEWED_RULES_PATH/(rid+'.json')).read_text(encoding='utf-8'))
+        need(contract_digest(rule)==entry['rule_sha256'],'timeline contract differs from reviewed rule: '+rid)
     return contracts
 
 
@@ -480,12 +496,21 @@ def validate_case(report, trace, rules, contracts, diagnostic):
     # are ambiguous and must not be combined as a single case.
     need(len(addresses) <= 1, 'multiple active access addresses across case')
     results = []
+    prefix_diagnostics = []
     legacy = list(_legacy_occurrences(trace, linked))
     for rule in rules:
         rid = rule['rule_id']
         contract = contracts.get(rid)
         if not contract or contract_digest(rule) != contract['rule_sha256']:
             results.append(_inconclusive(rule, 'no reviewed evidence contract for this exact rule'))
+            continue
+        if contract['kind']=='timeline':
+            from .campaign_timeline_eval import evaluate_timeline
+            target_entries, reference_entries=evaluate_timeline(report,trace,rule)
+            results.append(_aggregate(rule,target_entries,False))
+            if reference_entries:
+                prefix_diagnostics.append({'rule_id':rid,'occurrences':reference_entries,
+                    'evidence_scope':'reference_prefix_only_not_in_target_verdict_counts'})
             continue
         if contract['kind'] in ('exchange', 'post_failure', 'sc_command'):
             producer = {'exchange': _exchange_entries, 'post_failure': _terminal_entries, 'sc_command': _sc_command_entries}[contract['kind']]
@@ -520,7 +545,8 @@ def validate_case(report, trace, rules, contracts, diagnostic):
         if diagnostic and rid == rule_id(13) and not matches and legacy:
             incomplete = False
         results.append(_aggregate(rule, entries, incomplete))
-    return {'rule_results': results, 'capture_windows': capture_windows,
+    return {'rule_results': results, 'reference_prefix_rule_results': prefix_diagnostics,
+            'capture_windows': capture_windows,
             'windows_without_new_capture': missing_windows, 'capture_errors': capture_errors,
             'complete_smp_frame_records': len(records), 'host_attributed_frame_records': sum(a for _, _, _, a, _ in records),
             'active_frames_without_complete_smp_record': unmatched_frames,
@@ -533,10 +559,15 @@ def validate_case(report, trace, rules, contracts, diagnostic):
             'session_verdict': INCONCLUSIVE, 'session_verdict_reason': 'partial history; only scoped observed requirements evaluated'}
 
 
-def validate_campaign(folder, rules_directory, *, diagnostic=False, reviewed=False):
+def validate_campaign(folder, rules_directory, *, diagnostic=False, reviewed=False, timeline=False):
     """Read artifacts and evaluate the chosen rules without any BLE/LLM calls."""
     report = read_campaign(folder)
+    need(not timeline or reviewed,'timeline contracts require reviewed rules')
     contracts = _contract_map(reviewed=reviewed)
+    if timeline:
+        additions=_timeline_contract_map()
+        need(not set(additions)&set(contracts),'duplicate timeline contracts')
+        contracts.update(additions)
     if diagnostic:
         rules, ruleset = load_drafts(rules_directory)
     else:
@@ -558,11 +589,13 @@ def validate_campaign(folder, rules_directory, *, diagnostic=False, reviewed=Fal
         rows.append(item)
     counts = Counter(x['verdict'] for row in rows for x in row['rule_results'])
     return {'format': 'campaign-validation-1', 'mode': 'draft_diagnostics' if diagnostic else 'approved_scoped_rules',
-            'scope': ('host-observed packet, exchange, SC command applicability and positive terminal-order evidence only; not independent RF or full-session verdict' if reviewed else 'host-observed packet, exchange and positive terminal-order evidence only; not independent RF or full-session verdict'),
+            'scope': ('host/dongle-observed scoped fields, exchanges and positive logical ordering; reference prefix separated; not independent RF or full-session verdict' if timeline else 'host-observed packet, exchange, SC command applicability and positive terminal-order evidence only; not independent RF or full-session verdict' if reviewed else 'host-observed packet, exchange and positive terminal-order evidence only; not independent RF or full-session verdict'),
             'campaign': report['campaign'], 'manifest_sha256': report['manifest_sha256'],
             'events_sha256': report['events_sha256'], 'original_manifest_rechecked': report['original_manifest_rechecked'],
             'campaign_counts': report['counts'], 'stopped': report['stopped'],
             'rule_count': len(rules), 'ruleset': ruleset,
             'contract_count': sum(1 for r in rules if r['rule_id'] in contracts and contract_digest(r) == contracts[r['rule_id']]['rule_sha256']),
             'contract_sha256': canonical_digest(contracts), 'verdict_counts': dict(sorted(counts.items())),
+            'timeline_contracts_enabled': timeline,
+            'timeline_capture_hardware_verified': False,
             'final_experiment_ready': False, 'llm_calls': 0, 'cases': rows}

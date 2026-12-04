@@ -282,6 +282,8 @@ def execute_one_mutation(sul, *, point, seed_bytes, stage_timeout, observation_t
         # This is the ONLY mutation TX; no retransmissions by the host code.
         # Mark as attempted BEFORE the driver call, just as Stage 2 did.
         trace['mutation_transmission'] = 'attempted'
+        from BSFuzz.srcs.Oracle.adapters.campaign_timeline import mark
+        mark(sul, 'target', True)
         sul.driver.send(pkt)
         trace['driver_send_returned'] = True
         trace['status'] = 'mutation_send_attempted'
@@ -307,6 +309,8 @@ def execute_one_mutation(sul, *, point, seed_bytes, stage_timeout, observation_t
                                                        trace['prefix_verified_rounds'])
         trace['prefix_phase'] = progress.get('phase', 'unknown')
         trace['prefix_receive_diagnostics'] = list(getattr(sul, 'passkey_reference_rx_stats', []))
+        from BSFuzz.srcs.Oracle.adapters.campaign_timeline import finish
+        finish(sul, trace)
         prefix_exchange = getattr(sul, 'oracle_prefix_exchange_v1', None)
         if prefix_exchange is not None:
             trace['oracle_prefix_exchange_v1'] = prefix_exchange

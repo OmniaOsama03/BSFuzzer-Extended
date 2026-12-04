@@ -63,7 +63,13 @@ class NRF52Dongle:
         else:
             self.pcap_filename = pcap_filename
 
-        self.set_log_tx(0)
+        # Optional TX-echo telemetry; this changes serial logging load only.
+        # Default transport and historical experiments are unchanged.
+        from BSFuzz.srcs.Oracle.adapters import campaign_timeline as timeline
+        self.oracle_timeline_enabled = timeline.enabled()
+        self.oracle_timeline = None
+        self.oracle_last_rx = None
+        self.set_log_tx(1 if self.oracle_timeline_enabled else 0)
 
         if self.n_debug:
             print('NRF52 Dongle: s Instance started')
@@ -84,7 +90,18 @@ class NRF52Dongle:
         pkt_len = len(raw_pkt)  # Get raw packet data length
         l = bytearray([pkt_len & 0xFF, (pkt_len >> 8) & 0xFF])  # Pack length in 2 bytes (little infian)
         data = NRF52_CMD_DATA + l + raw_pkt + crc
-        self.serial.write(data)
+        written = self.serial.write(data)
+        journal = getattr(self, 'oracle_timeline', None)
+        if journal is not None:
+            try:
+                if written == len(data):
+                    journal.record('host_send', bytes(pkt))
+                else:
+                    journal.errors += 1
+                    journal.stopped = True
+            except Exception:
+                journal.errors += 1
+                journal.stopped = True
 
         if self.n_debug:
             print('Bytes sent: ' + str(binascii.hexlify(data).upper()))
@@ -113,6 +130,26 @@ class NRF52Dongle:
             if (sum(data) & 0xFF) == checksum:
                 # If the data received is correct
                 self.event_counter = evt_counter
+                # Only records emitted by the firmware; never use host-supplied
+                # SN as the actual transmitted SN. Keep receive semantics intact.
+                if getattr(self, 'oracle_timeline_enabled', False):
+                    journal = getattr(self, 'oracle_timeline', None)
+                    try:
+                        if journal is not None and len(data)!=sz:
+                            journal.errors += 1
+                            journal.stopped = True
+                        if journal is not None:
+                            journal.record('tx_echo' if c == NRF52_CMD_DATA_TX else 'rx', data)
+                        if c == NRF52_CMD_DATA:
+                            from BSFuzz.srcs.Oracle.adapters.campaign_timeline import baseline_frame
+                            try:
+                                self.oracle_last_rx = baseline_frame(data)
+                            except ValueError:
+                                self.oracle_last_rx = None
+                    except Exception:
+                        if journal is not None:
+                            journal.errors += 1
+                            journal.stopped = True
 
                 if c == NRF52_CMD_DATA_TX:
                     self.sent_pkt = data
@@ -129,6 +166,11 @@ class NRF52Dongle:
                    print("Receive Hex: " + str(binascii.hexlify(data).upper()))
 
                 return ret_data
+            else:
+                journal = getattr(self, 'oracle_timeline', None)
+                if journal is not None:
+                    journal.errors += 1
+                    journal.stopped = True
         # Receive logs from dongle
         elif c == NRF52_CMD_LOG:
             lb = ord(self.serial.read(1))
@@ -139,6 +181,10 @@ class NRF52Dongle:
                 print(data)
         elif c == NRF52_CMD_CHECKSUM_ERROR:
             print(Fore.RED + "NRF52_CMD_CHECKSUM_ERROR")
+            journal = getattr(self, 'oracle_timeline', None)
+            if journal is not None:
+                journal.errors += 1
+                journal.stopped = True
 
 
         return None

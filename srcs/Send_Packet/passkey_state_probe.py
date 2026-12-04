@@ -100,7 +100,10 @@ def execute_state_path(sul, tokens, *, observation_seconds, observer=None,
         pc = sul.packet_construction
         if pc.encrypted or pc.ll_enc.ll_encryption:
             raise StateProbeError('fresh_link_is_unexpectedly_encrypted')
-        result['status'] = 'connected'
+        from BSFuzz.srcs.Oracle.adapters.campaign_timeline import begin, mark
+        begin(sul)
+        mark(sul, 'target', True)
+        result['status'] = 'connected' 
         for i, token in enumerate(checked):
             name = token.removeprefix('smp_')
             pkt = sul.get_packet(name)
@@ -153,5 +156,7 @@ def execute_state_path(sul, tokens, *, observation_seconds, observer=None,
     except Exception as exc:
         result['status'] = 'not_completed'
         result['stop_reason'] = getattr(exc, 'reason', type(exc).__name__)
+    from BSFuzz.srcs.Oracle.adapters.campaign_timeline import finish
+    finish(sul, result)
     result['unsent_suffix'] = list(checked[result['sent_step_count']:])
     return result

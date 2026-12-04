@@ -180,6 +180,8 @@ def replay_passkey_prefix(sul, prefix, canonical):
         sul.passkey_reference_rx_packets = []
         sul.passkey_reference_rx_stats = []
     sul.pre()  # SUL.pre() must establish connection only for Passkey Entry.
+    from BSFuzz.srcs.Oracle.adapters.campaign_timeline import begin, mark
+    begin(sul)
     sul.passkey_progress["phase"] = "connected"
     outputs = []
 
@@ -223,6 +225,7 @@ def replay_passkey_prefix(sul, prefix, canonical):
             if sm.peer_confirm_ok[-1] is not True:
                 raise PasskeySetupError("peer_confirm_not_verified", "random", progress["verified_rounds"])
             progress["verified_rounds"] += 1
+            mark(sul, "round_verified", progress["verified_rounds"])
             progress["phase"] = "round_verified"
         elif name == "pairing_dhkey_check_pkt":
             if progress["verified_rounds"] != 20 or not _valid_octets(sm.dhkey_check, 16):

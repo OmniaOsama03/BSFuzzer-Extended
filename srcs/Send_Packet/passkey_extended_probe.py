@@ -200,6 +200,8 @@ def execute_early(sul, *, point: EarlyPoint, seed_bytes: bytes,
         if point.target.startswith('request_'):
             from BSFuzz.srcs.Oracle.adapters.campaign_exchange import capture_request
             request_capture = capture_request(pkt, sul)
+        from BSFuzz.srcs.Oracle.adapters.campaign_timeline import mark
+        mark(sul, 'target', True)
         sul.driver.send(pkt)  # exactly one application-level TX
         trace['driver_send_returned'] = True
         if request_capture is not None:
@@ -223,6 +225,8 @@ def execute_early(sul, *, point: EarlyPoint, seed_bytes: bytes,
         progress = getattr(sul, 'passkey_progress', {})
         trace['prefix_verified_rounds'] = progress.get('verified_rounds', trace['prefix_verified_rounds'])
         trace['prefix_receive_diagnostics'] = list(getattr(sul, 'passkey_reference_rx_stats', []))
+        from BSFuzz.srcs.Oracle.adapters.campaign_timeline import finish
+        finish(sul, trace)
         prefix_exchange = getattr(sul, 'oracle_prefix_exchange_v1', None)
         if prefix_exchange is not None:
             trace['oracle_prefix_exchange_v1'] = prefix_exchange

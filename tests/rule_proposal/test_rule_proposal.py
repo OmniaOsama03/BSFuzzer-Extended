@@ -1,8 +1,8 @@
 """Milestone 2 tests: clause lookup, old-rule loading, proposal checks, human review.
 
 All LLM calls are FAKE (no network, no API key). Clause lookup reads the real extracted
-spec text in data/V5.0 (recorded data). No rule is approved in the real rules/ directory;
-review tests use temporary directories.
+spec text in data/V5.0 (recorded data). Review tests use temporary directories. The real collection may have been
+explicitly approved by the researcher.
 """
 
 import copy
@@ -338,4 +338,18 @@ def test_proposal_to_oracle_verdict(rules_dir, proposed):
 
 def test_real_rules_directory_untouched():
     real = os.path.join(P.RULES_DIR, "approved")
-    assert [n for n in os.listdir(real) if n.endswith(".json")] == []
+    from pathlib import Path
+    from Oracle.adapters.campaign_validation import contract_digest
+    names = {p.name for p in Path(real).glob('*.json')}
+    manifest = Path(P.RULES_DIR) / 'reviewed/approval_manifest.json'
+    if not manifest.exists():
+        assert not names
+        return
+    frozen=json.loads(manifest.read_text())
+    drafts=Path(P.RULES_DIR)/'reviewed/proposed'
+    assert names == {p.name for p in drafts.glob('*.json')}
+    loaded=load_rules(real)
+    assert len(loaded.admitted)==frozen['approved_count']==100 and not loaded.rejected
+    assert loaded.ruleset['sha256']==frozen['ruleset_sha256']
+    for rule in loaded.admitted:
+        assert contract_digest(rule)==contract_digest(json.loads((drafts/(rule['rule_id']+'.json')).read_text()))

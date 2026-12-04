@@ -571,6 +571,24 @@ def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
                     "value": original[3], "step": 0}
     else:
         raise CampaignEvidenceError("unsupported saved campaign case kind")
+    if "oracle_timeline_v1" in probe:
+        from .campaign_timeline import validate_journal
+        try:
+            timeline = validate_journal(probe["oracle_timeline_v1"])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise CampaignEvidenceError("invalid timeline: " + str(exc)) from exc
+        # A malformed journal cannot contribute a verdict; the raw probe hash
+        # and original artifact checks still bind all projected observations.
+        meta["oracle_timeline_v1"] = timeline
+        # Bind the target send(s) to the independently saved serialized frame
+        # digests. The timeline may not select a different test as its target.
+        if case.get("kind") == "original_state_early":
+            meta["oracle_timeline_target_hashes"] = [item["serialized_sha256"] for item in probe["steps"]]
+        elif target != "phase3_identity_irk":
+            value = probe["packet_verification"].get("serialized_frame_sha256")
+            meta["oracle_timeline_target_hashes"] = [value] if is_digest(value) else []
+        else:
+            meta["oracle_timeline_target_hashes"] = []
     trace = {"trace_format": TRACE_FORMAT,
              "source": {"file": source_name, "kind": "campaign_probe", "line": event["case_number"]},
              "metadata": meta, "mutation": mutation, "steps": steps}
