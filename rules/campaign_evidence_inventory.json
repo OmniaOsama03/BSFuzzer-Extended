@@ -1,0 +1,1002 @@
+{
+  "format": 1,
+  "note": "Evidence support only; not human approval or proven hardware coverage.",
+  "rules": [
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_response",
+        "field": "max_key_size",
+        "kind": "field",
+        "rule_sha256": "455e6f65c56c0e1eb2f7b008d958280039252055cac7c1a98d3dc6fd7696afdc"
+      },
+      "referenced_facts": [],
+      "rule_id": "RULE-R1-001",
+      "title": "Responder maximum key size"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_min",
+        "failure_reason",
+        "other_failure",
+        "request_max",
+        "response_max",
+        "role",
+        "scope",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-002",
+      "title": "Insufficient negotiated key size"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_sc",
+        "method",
+        "peer_sc",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-003",
+      "title": "Secure Connections selection"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-004",
+      "title": "Responder public key exchange order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-005",
+      "title": "Passkey responder Confirm order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-006",
+      "title": "Passkey responder Random order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_rounds_before_stage2"
+      ],
+      "rule_id": "RULE-R1-007",
+      "title": "Twenty rounds before Stage 2"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "confirm_matches",
+        "method",
+        "role",
+        "scope",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-008",
+      "title": "Abort after responder Confirm mismatch"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "new_attempt",
+        "phase",
+        "prior_pairing_failed",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-009",
+      "title": "Restart phase following pairing failure"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "after_pause",
+        "encryption_supported",
+        "error_code",
+        "ll_action",
+        "ltk_available",
+        "reject_opcode",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-010",
+      "title": "Initial encryption start without LTK"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_response",
+        "field": "iocap",
+        "kind": "field",
+        "rule_sha256": "3dca700f4c6e2abae4e5f8d89d2fd2c8c14952ef16897116e8ce64806a964694"
+      },
+      "referenced_facts": [],
+      "rule_id": "RULE-R1-011",
+      "title": "Responder IO capability encoding"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_response",
+        "field": "oob",
+        "kind": "field",
+        "rule_sha256": "229ada7e9a7c1d36029605a9ba0eca82112e541fc2d5db2997cde5d6edd8e733"
+      },
+      "referenced_facts": [],
+      "rule_id": "RULE-R1-012",
+      "title": "Responder OOB data flag encoding"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_failed",
+        "field": "reason",
+        "kind": "field",
+        "rule_sha256": "2fc579fddb96bfc2b167ec3e205488ebcc5afe5818f911ecd64b4bccf3cb8a4f"
+      },
+      "referenced_facts": [],
+      "rule_id": "RULE-R1-013",
+      "title": "Pairing Failed defined reason encoding"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_response",
+        "field": "authentication",
+        "kind": "field",
+        "rule_sha256": "bfd70e5a5ceb861c7de97d3d1017845cf92195bebc776060c95cd0b0082c93fa"
+      },
+      "referenced_facts": [],
+      "rule_id": "RULE-R1-014",
+      "title": "Responder bonding flag encoding"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_mitm",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-015",
+      "title": "Responder MITM bit reflects request"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_sc",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-016",
+      "title": "Responder SC support flag"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_oob",
+        "response_oob",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-017",
+      "title": "OOB flag reflects available peer authentication data"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "negotiated_size",
+        "request_max",
+        "response_max",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-018",
+      "title": "Negotiated encryption key size equals smaller maximum"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "generated_key",
+        "negotiated_size",
+        "scope",
+        "used_key"
+      ],
+      "rule_id": "RULE-R1-019",
+      "title": "Reduce generated key to agreed length"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "excluded_special_case",
+        "failure_reason",
+        "invalid_parameters",
+        "other_failure",
+        "scope",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-020",
+      "title": "Invalid SMP parameters handling"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "event_first",
+        "event_second",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-021",
+      "title": "Responder feature exchange ordering"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_mitm",
+        "dut_oob",
+        "method",
+        "peer_mitm",
+        "peer_oob",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-022",
+      "title": "Just Works selection without MITM or OOB"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-024",
+      "title": "Just Works responder Confirm after public keys"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-025",
+      "title": "Just Works responder Random order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "method",
+        "numeric_computation",
+        "numeric_display",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-027",
+      "title": "No numeric confirmation display in Just Works"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "expected_commitment",
+        "method",
+        "observed_commitment",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-029",
+      "title": "Responder Passkey commitment computation"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "final_nonce_id",
+        "method",
+        "role",
+        "scope",
+        "stage2_nonce_id"
+      ],
+      "rule_id": "RULE-R1-030",
+      "title": "Use final-round nonces for Stage 2"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "logical_context",
+        "logical_order"
+      ],
+      "rule_id": "RULE-R1-031",
+      "title": "Responder DHKey Check order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dhkey_matches",
+        "method",
+        "role",
+        "scope",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-032",
+      "title": "Abort after failed initiator DHKey Check"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_smp_after_failure",
+        "scope",
+        "terminal"
+      ],
+      "rule_id": "RULE-R1-033",
+      "title": "End current pairing on Pairing Failed"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "scope",
+        "timer_after_ms",
+        "timer_event",
+        "timer_running"
+      ],
+      "rule_id": "RULE-R1-035",
+      "title": "Reset timer on Security Request"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "scope",
+        "timer_after_ms",
+        "timer_event",
+        "timer_running"
+      ],
+      "rule_id": "RULE-R1-036",
+      "title": "Start timer on Pairing Request"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "scope",
+        "timer_after_ms",
+        "timer_event"
+      ],
+      "rule_id": "RULE-R1-037",
+      "title": "Reset timer when SMP command queued"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "scope",
+        "timer_event",
+        "timer_running"
+      ],
+      "rule_id": "RULE-R1-038",
+      "title": "Stop timer on pairing completion"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "local_failure_notified",
+        "scope",
+        "terminal",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "rule_id": "RULE-R1-039",
+      "title": "Fail procedure at SMP timeout"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_smp_after_timeout",
+        "same_link",
+        "scope",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "rule_id": "RULE-R1-040",
+      "title": "No further SMP on timed-out link"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "new_attempt",
+        "same_link",
+        "scope",
+        "timer_elapsed_ms",
+        "timer_event"
+      ],
+      "rule_id": "RULE-R1-041",
+      "title": "New physical link after SMP timeout"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "elapsed_ms",
+        "same_claimant",
+        "scope",
+        "waiting_ms"
+      ],
+      "rule_id": "RULE-R1-042",
+      "title": "Waiting interval after failed pairing"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "encryption_active",
+        "pairing_active",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-044",
+      "title": "No new Security Request during pairing or encryption"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_oob",
+        "mitm_requested",
+        "passkey_capable",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-045",
+      "title": "Security Request MITM capability prerequisite"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "request_initiator_keys",
+        "response_initiator_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-048",
+      "title": "Responder cannot add initiator key distribution flags"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "request_responder_keys",
+        "response_responder_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-049",
+      "title": "Responder cannot add responder key distribution flags"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "ediv",
+        "method",
+        "rand",
+        "sc_master_id_distributed",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-050",
+      "title": "SC EDIV and Rand zero and not distributed"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "distribution_completed",
+        "event_first",
+        "event_second",
+        "identity_negotiated",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-051",
+      "title": "Identity key distribution command order"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "distribution_completed",
+        "key_command",
+        "scope",
+        "signing_negotiated"
+      ],
+      "rule_id": "RULE-R1-052",
+      "title": "Signing key uses Signing Information"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "identity_negotiated",
+        "key_command",
+        "method",
+        "scope",
+        "signing_negotiated"
+      ],
+      "rule_id": "RULE-R1-054",
+      "title": "Do not send command for undistributed key"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "generated_key_encryption",
+        "method",
+        "phase3_started",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-055",
+      "title": "SC encryption precedes key distribution"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "identity_reconnected_with_pairing_ltk",
+        "identity_validated",
+        "method",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-057",
+      "title": "Validate identity address only after reconnection"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-058",
+      "title": "Identity Information requires generated-key encryption"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-059",
+      "title": "Identity Address Information requires generated-key encryption"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "addr_type",
+        "address_kind",
+        "dut_tx",
+        "key_command",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-060",
+      "title": "Identity address type matches public address"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "addr_type",
+        "address_kind",
+        "dut_tx",
+        "key_command",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-061",
+      "title": "Identity address type matches static random address"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "generated_key_encryption",
+        "key_command",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-062",
+      "title": "Signing Information requires generated-key encryption"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "method",
+        "scope",
+        "wire_command"
+      ],
+      "rule_id": "RULE-R1-063",
+      "title": "Public key PDU only in Secure Connections"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_tx",
+        "method",
+        "scope",
+        "wire_command"
+      ],
+      "rule_id": "RULE-R1-064",
+      "title": "DHKey Check PDU only in LE Secure Connections"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "after_pause",
+        "error_code",
+        "ll_action",
+        "ltk_available",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-065",
+      "title": "Missing LTK after encryption pause"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "enc_req_received",
+        "encryption_supported",
+        "ll_action",
+        "other_failure",
+        "prior_ack",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-066",
+      "title": "Encryption Response on supported encryption start"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "ll_action",
+        "ltk_available",
+        "other_failure",
+        "role",
+        "scope",
+        "session_key_calculated"
+      ],
+      "rule_id": "RULE-R1-067",
+      "title": "Responder Start Encryption Request after key calculation"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "encrypted",
+        "ll_action",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-068",
+      "title": "Start Encryption Request unencrypted"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "encrypted",
+        "initiator_start_rsp_received",
+        "ll_action",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-069",
+      "title": "Responder Start Encryption Response encrypted"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "host_encryption_event",
+        "ll_encryption_completed",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-070",
+      "title": "Host notified of completed encryption"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "h7_supported",
+        "response_auth",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-073",
+      "title": "Responder CT2 bit when h7 supported"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_sc",
+        "method",
+        "peer_sc",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-074",
+      "title": "Legacy selection when SC not mutually supported"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "keypress",
+        "kind": "wire",
+        "rule_sha256": "c5b138d7befe50f8c1953a38f56f44dc4ed804e88a9c0728afb18a3dc70741fa"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_notification_type"
+      ],
+      "rule_id": "RULE-R1-075",
+      "title": "Keypress notification type encoding"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_response",
+        "kind": "wire",
+        "rule_sha256": "63d592061683daf9a77492b32b089784c77ce8a3915b3e37cbb3468a62dde9ef"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-076",
+      "title": "Pairing Response SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_confirm",
+        "kind": "wire",
+        "rule_sha256": "4c93b760811960f851e6fb631619a3e6670e8da7482822c011271cead6b4bdf1"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-077",
+      "title": "Pairing Confirm SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_random",
+        "kind": "wire",
+        "rule_sha256": "ac0583c339292466b030e407f4d9614bfd40315f9df587758811ab909dc75349"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-078",
+      "title": "Pairing Random SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "pairing_failed",
+        "kind": "wire",
+        "rule_sha256": "ea4242fa4c1512221bb3c0f994d4afe5a48ce3814b2bcab09196a056eb9c6a15"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-079",
+      "title": "Pairing Failed SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "public_key",
+        "kind": "wire",
+        "rule_sha256": "e20c329ec3c3c428056841f5eb84d6c98a4c5f503237bc3d6cfc29d2ddab45f4"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-080",
+      "title": "Pairing Public Key SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "dhkey_check",
+        "kind": "wire",
+        "rule_sha256": "76a71c2c662642b4ced1d9f4850f5ddaff7f6ad7b105a98ba14a54a9f82cfed4"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-081",
+      "title": "DHKey Check SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "keypress",
+        "kind": "wire",
+        "rule_sha256": "3109a74a10883eab22c80c6f48cee5f0b4a40ae6326876eb21b0d2ab8a93be90"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-082",
+      "title": "Keypress Notification SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "identity_information",
+        "kind": "wire",
+        "rule_sha256": "67b7f961157c4fe0c1008ee58d73ef690831730a93cd443c0459e108a4ec5855"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-083",
+      "title": "Identity Information SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "identity_address_information",
+        "kind": "wire",
+        "rule_sha256": "ed1c534054948dd02645cc5222e6e7e269b1d2a7d8450ab60b94d7f5779474e8"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-084",
+      "title": "Identity Address Information SDU length"
+    },
+    {
+      "adapter_status": "scoped_host_rx_contract",
+      "contract": {
+        "command": "signing_information",
+        "kind": "wire",
+        "rule_sha256": "6631582c2a41b7722ce2e0ee7a4b9d224b87edd441edc15fb31c495cc52e7d90"
+      },
+      "referenced_facts": [
+        "dut_tx",
+        "scope",
+        "wire_command",
+        "wire_complete",
+        "wire_length"
+      ],
+      "rule_id": "RULE-R1-085",
+      "title": "Signing Information SDU length"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_sc",
+        "response_initiator_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-086",
+      "title": "Non-SC responder initiator LinkKey flag zero"
+    },
+    {
+      "adapter_status": "no_reviewed_evidence_contract",
+      "contract": null,
+      "referenced_facts": [
+        "dut_sc",
+        "response_responder_keys",
+        "response_seen",
+        "role",
+        "scope"
+      ],
+      "rule_id": "RULE-R1-087",
+      "title": "Non-SC responder responder LinkKey flag zero"
+    }
+  ]
+}

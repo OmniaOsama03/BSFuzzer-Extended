@@ -1,0 +1,891 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-053",
+  "requirement_id": "REQ-R1-053",
+  "title": "SC key distribution role order",
+  "description": "Grade adjacent, distinct logical Phase 3 distribution messages with verified sender role within one session. Only relative order, not completion or missing keys; RF retransmissions must not be labeled distinct logical messages.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.1",
+    "page": 2350,
+    "source": "data/V5.0/SMP.txt:L3033-L3210",
+    "text": "When using LE Secure Connections, the keys shall be distributed in the following order:"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "distribution_adjacent"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "distribution_distinct"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "any": [
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_address_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_address_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_address_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_address_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_address_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_address_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_identity_address_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_signing_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_signing_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_address_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "responder_signing_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_address_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_signing_information"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_first"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_identity_address_information"
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "distribution_second"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "initiator_signing_information"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "any": [
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_address_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_address_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_address_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_address_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_address_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_address_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_identity_address_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_signing_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_signing_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_address_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "responder_signing_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_address_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_signing_information"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_first"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_identity_address_information"
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "distribution_second"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "initiator_signing_information"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

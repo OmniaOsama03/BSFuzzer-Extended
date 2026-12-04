@@ -1,0 +1,109 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-011",
+  "requirement_id": "REQ-R1-011",
+  "title": "Responder IO capability encoding",
+  "description": "Observed LE DUT Pairing Response using Core 5.0; not BR/EDR. Use a defined Table 3.4 value 0 through 4; this checks encoding only. This grades the scoped observation, not the entire session.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.2",
+    "page": 2342,
+    "source": "data/V5.0/SMP.txt:L2644-L2735",
+    "text": "Table 3.4 defines the values which are used when exchanging IO capabilities (see Section 2.3.2)."
+  },
+  "preconditions": [],
+  "required_events": [
+    {
+      "all": [
+        {
+          "observed_received_field": {
+            "packet": "pairing_response_pkt",
+            "field": "iocap",
+            "at": "any",
+            "position": "unique_matching",
+            "op": ">=",
+            "value": 0
+          }
+        },
+        {
+          "observed_received_field": {
+            "packet": "pairing_response_pkt",
+            "field": "iocap",
+            "at": "any",
+            "position": "unique_matching",
+            "op": "<=",
+            "value": 255
+          }
+        }
+      ]
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "observed_received_field": {
+        "packet": "pairing_response_pkt",
+        "field": "iocap",
+        "at": "any",
+        "position": "unique_matching",
+        "op": "in",
+        "value": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "fail": {
+      "not": {
+        "observed_received_field": {
+          "packet": "pairing_response_pkt",
+          "field": "iocap",
+          "at": "any",
+          "position": "unique_matching",
+          "op": "in",
+          "value": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 (interactive AI-assisted construction)",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round1-curated",
+    "requirement_id": "REQ-R1-011",
+    "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 54,
+      "printed_page": 2342,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Table 3.4",
+        "printed_pages": [
+          2340
+        ],
+        "pdf_pages_1_based": [
+          52
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    },
+    "evidence_status": "observed_field_draft",
+    "source_check": "source anchor checked; independent semantic approval pending"
+  }
+}

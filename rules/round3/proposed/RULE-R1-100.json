@@ -1,0 +1,155 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-100",
+  "requirement_id": "REQ-R1-100",
+  "title": "Unsupported encryption start rejection",
+  "description": "Actual LL request receipt and independently established capability, not a missing LTK (R010). Resolved response in same procedure. Grades permitted rejection type and code only, not generic extended-rejection format.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 6, Part B",
+    "clause": "5.1.3.1",
+    "page": 2664,
+    "source": "data/V5.0/LL.txt:L6996-L7119",
+    "text": "Unsupported Remote Feature / Unsupported LMP Feature (0x1A)"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "encryption_start"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "enc_req_received"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "encryption_supported"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "ll_action"
+            },
+            "op": "in",
+            "right": {
+              "const": [
+                "reject",
+                "reject_ext"
+              ]
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "error_code"
+            },
+            "op": "eq",
+            "right": {
+              "const": 26
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "ll_action"
+              },
+              "op": "in",
+              "right": {
+                "const": [
+                  "reject",
+                  "reject_ext"
+                ]
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "error_code"
+              },
+              "op": "eq",
+              "right": {
+                "const": 26
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 132,
+      "printed_page": 2664
+    },
+    "clause_text_sha256": "42c23cf840d7c6684fe58034ae9ef945735fa5d6893b68717331751113826d53",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

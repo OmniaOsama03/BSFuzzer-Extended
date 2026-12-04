@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 import hashlib
+import os
 import time
 
 from BSFuzz.srcs.Send_Packet.passkey_complete import STAGE31_PREFIX
@@ -138,6 +139,14 @@ def observe_after_one_send(sul, *, timeout_seconds, monotonic=None, decode=None)
     if decode is None:
         from scapy.layers.bluetooth4LE import BTLE
         decode = BTLE
+    # Explicit opt-in for development validation, not a silent timing change to
+    # frozen experiments. Initialise before starting the observation deadline.
+    oracle_capture = os.environ.get('BSFUZZ_ORACLE_RX_CAPTURE') == '1'
+    if oracle_capture:
+        from BSFuzz.srcs.Oracle.adapters.campaign_wire import record_rx
+        oracle_rx = []
+        oracle_capture_errors = 0
+        oracle_start_ns = time.monotonic_ns()
     end = monotonic() + timeout_seconds
     counts = Counter()
     events = []
@@ -161,6 +170,17 @@ def observe_after_one_send(sul, *, timeout_seconds, monotonic=None, decode=None)
             'SM_Failed', 'SM_Random', 'SM_Confirm', 'SM_DHKey_Check',
             'LL_TERMINATE_IND', 'LL_REJECT_IND', 'LL_REJECT_EXT_IND',
         ) if packet.haslayer(name)]
+        if oracle_capture:
+            # This does not participate in the original stop/response logic.
+            # Record an explicit link to the old event if one will be retained.
+            try:
+                record = record_rx(data, packet, sul.driver, sul.packet_construction,
+                                   matched - 1, time.monotonic_ns() - oracle_start_ns,
+                                   len(events) if names else None)
+                if record is not None and len(names) <= 1:
+                    oracle_rx.append(record)
+            except Exception:
+                oracle_capture_errors += 1
         counts.update(names or ['other_matching_link_frame'])
         if names:
             event = {'layers': names}
@@ -182,7 +202,7 @@ def observe_after_one_send(sul, *, timeout_seconds, monotonic=None, decode=None)
         outcome = 'matching_link_traffic_only_no_definitive_verdict'
     else:
         outcome = 'no_matching_link_response_observed'
-    return {
+    result = {
         'outcome': outcome,
         'raw_frames_received': received,
         'active_link_frames_received': matched,
@@ -193,6 +213,9 @@ def observe_after_one_send(sul, *, timeout_seconds, monotonic=None, decode=None)
         'fault_classification': 'not_assessed',
         'air_delivery': 'not_proven',
     }
+    if oracle_capture:
+        result['oracle_rx_v1'] = {'records': oracle_rx, 'capture_errors': oracle_capture_errors}
+    return result
 
 
 def execute_one_mutation(sul, *, point, seed_bytes, stage_timeout, observation_timeout,

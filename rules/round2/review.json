@@ -1,0 +1,2108 @@
+[
+  {
+    "requirement_id": "REQ-R1-001",
+    "title": "Responder maximum key size",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-001",
+    "evidence_status": "observed_field_draft",
+    "scope_note": "LE DUT Pairing Response is observed. Advertise a value from 7 through 16 inclusive. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "The maximum key size shall be in the range 7 to 16 octets."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-002",
+    "title": "Insufficient negotiated key size",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-002",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Only a resolved terminal occurrence with competing failure causes independently excluded.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.4",
+      "page": 2311,
+      "source": "data/V5.0/SMP.txt:L1029-L1052",
+      "text": "Both the initiating and responding devices shall check that the resultant encryption key size is not smaller than the minimum key size parameter for that device and if it is, the device shall send the Pairing Failed command with error code \"Encryption Key Size\"."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-003",
+    "title": "Secure Connections selection",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-003",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual selected method, not configured method.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "If both devices support LE Secure Connections pairing, then LE Secure Connections pairing shall be used, otherwise LE Legacy pairing shall be used."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-004",
+    "title": "Responder public key exchange order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-004",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC pairing, DUT responder. Its logical public key transmission follows the initiator public key exchange event in the same session. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.1",
+      "page": 2318,
+      "source": "data/V5.0/SMP.txt:L1493-L1532",
+      "text": "Pairing is initiated by the initiating device sending its public key to the receiving device (phase 1a). The responding device replies with its own public key (phase 1b)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 30,
+      "printed_page": 2318,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-005",
+    "title": "Passkey responder Confirm order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-005",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Passkey Entry, DUT responder, selected logical round. Responder Confirm follows initiator Confirm (Figure 2.4 steps 5 and 6). This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-006",
+    "title": "Passkey responder Random order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-006",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Passkey Entry, DUT responder, selected logical round. Responder Random follows responder Confirm and initiator Random in that round (steps 6 through 8); separate check of Confirm validity is R008. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-007",
+    "title": "Twenty rounds before Stage 2",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-007",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Passkey Entry with six-digit passkey and verified 20-bit procedure. Complete 20 distinct authentication rounds before progression. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "Steps 3 through 8 are repeated k times for a k-bit Passkey \u2014 e.g., k=20 for a 6-digit Passkey (999999=0xF423F)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-008",
+    "title": "Abort after responder Confirm mismatch",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-008",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Only independently verified mismatch and resolved outcome in the same round; not arbitrary host mutation.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "or else the first party will then abort the protocol, after which no more bits of the Passkey are revealed."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 34,
+      "printed_page": 2322,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-009",
+    "title": "Restart phase following pairing failure",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-009",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Scope explicitly follows an earlier failed pairing; phase is first phase of later attempt.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.5",
+      "page": 2346,
+      "source": "data/V5.0/SMP.txt:L2830-L2935",
+      "text": "Any subsequent pairing procedure shall restart from the Pairing Feature Exchange phase."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-010",
+    "title": "Initial encryption start without LTK",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-010",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Resolved encryption-start action; extended rejection must identify LL_ENC_REQ (0x03).",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "If the Host does not provide a Long Term Key, either because the event to the Host was masked out or if the Host indicates that a key is not available, the slave shall either send an LL_REJECT_IND with the ErrorCode set to PIN or key Missing (0x06) or an LL_REJECT_EXT_IND PDU with the RejectOpcode set to \"LL_ENC_REQ\" and the ErrorCode set to PIN or key Missing (0x06)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 133,
+      "printed_page": 2665,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-011",
+    "title": "Responder IO capability encoding",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-011",
+    "evidence_status": "observed_field_draft",
+    "scope_note": "Observed LE DUT Pairing Response using Core 5.0; not BR/EDR. Use a defined Table 3.4 value 0 through 4; this checks encoding only. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "Table 3.4 defines the values which are used when exchanging IO capabilities (see Section 2.3.2)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 54,
+      "printed_page": 2342,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Table 3.4",
+        "printed_pages": [
+          2340
+        ],
+        "pdf_pages_1_based": [
+          52
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-012",
+    "title": "Responder OOB data flag encoding",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-012",
+    "evidence_status": "observed_field_draft",
+    "scope_note": "Observed LE DUT Pairing Response using Core 5.0; not BR/EDR. Use a defined Table 3.5 encoding 0 or 1; not a claim about actual OOB availability. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "Table 3.5 defines the values which are used when indicating whether OOB authentication data is available (see Section 2.3.3)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 54,
+      "printed_page": 2342,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Table 3.5",
+        "printed_pages": [
+          2340
+        ],
+        "pdf_pages_1_based": [
+          52
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-013",
+    "title": "Pairing Failed defined reason encoding",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-013",
+    "evidence_status": "observed_field_draft",
+    "scope_note": "Observed LE DUT Pairing Failed under Core 5.0. Use a defined Table 3.7 code 0x01 through 0x0E; this does not certify reason applicability. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.5",
+      "page": 2346,
+      "source": "data/V5.0/SMP.txt:L2830-L2935",
+      "text": "The Reason field indicates why the pairing failed. The reason codes are defined in Table 3.7."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Table 3.7",
+        "printed_pages": [
+          2346,
+          2347
+        ],
+        "pdf_pages_1_based": [
+          58,
+          59
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-014",
+    "title": "Responder bonding flag encoding",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-014",
+    "evidence_status": "observed_field_draft",
+    "scope_note": "LE DUT Pairing Response. Use a defined Table 3.6 value 00 or 01. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "The Bonding_Flags field is a 2-bit field that indicates the type of bonding being requested by the responding device as defined in Table 3.6."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 3.3 and Table 3.6",
+        "printed_pages": [
+          2341
+        ],
+        "pdf_pages_1_based": [
+          53
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-015",
+    "title": "Responder MITM bit reflects request",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-015",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Policy must be observed independently of advertised bit.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "The MITM field is a 1-bit flag that is set to one if the device is requesting MITM protection, otherwise it shall be set to 0."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-016",
+    "title": "Responder SC support flag",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-016",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "SC capability independent of advertisement.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "If LE Secure Connections pairing is supported by the device, then the SC field shall be set to 1, otherwise it shall be set to 0."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-017",
+    "title": "OOB flag reflects available peer authentication data",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-017",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Only the mandatory positive direction of the cited clause.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.3",
+      "page": 2311,
+      "source": "data/V5.0/SMP.txt:L1016-L1028",
+      "text": "The OOB data flag shall be set if a device has the peer device's out of band authentication data."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-018",
+    "title": "Negotiated encryption key size equals smaller maximum",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-018",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Negotiated size is independently observed; maxima must be valid.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.4",
+      "page": 2311,
+      "source": "data/V5.0/SMP.txt:L1029-L1052",
+      "text": "The smaller value of the initiating and responding devices maximum encryption key length parameters shall be used as the encryption key size."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-019",
+    "title": "Reduce generated key to agreed length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-019",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Mask original generated key to negotiated low bits. Synthetic key material only.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.4",
+      "page": 2311,
+      "source": "data/V5.0/SMP.txt:L1029-L1052",
+      "text": "If a key has an encryption key size that is less than 16 octets (128 bits), it shall be created by masking the appropriate MSBs of the generated key to provide a resulting key that has the agreed encryption key size."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 23,
+      "printed_page": 2311,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-020",
+    "title": "Invalid SMP parameters handling",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-020",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Scope requires actual receipt and independent invalid-parameter classification, excluding specific alternatives and reserved code handling.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3",
+      "page": 2308,
+      "source": "data/V5.0/SMP.txt:L885-L917",
+      "text": "If the device receives a command with invalid parameters, it shall respond with Pairing Failed command with the error code \"Invalid Parameters.\""
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 20,
+      "printed_page": 2308,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-021",
+    "title": "Responder feature exchange ordering",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-021",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "event_first is actual request receipt, event_second response transmission in same attempt; missing receipt is unknown.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "This command is used by the responding device to complete the Pairing Feature Exchange after it has received a Pairing Request command from the initiating device, if the responding device allows pairing."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 54,
+      "printed_page": 2342,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-022",
+    "title": "Just Works selection without MITM or OOB",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-022",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "LE SC only; both OOB flags absent; the method is observed independently.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.1",
+      "page": 2312,
+      "source": "data/V5.0/SMP.txt:L1072-L1364",
+      "text": "If both devices have not set the MITM option in the Authentication Requirements Flags, then the IO capabilities shall be ignored and the Just Works association model shall be used."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 24,
+      "printed_page": 2312,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-023",
+    "title": "Keypress notifications only relevant to Passkey",
+    "status": "blocked",
+    "reason": "Need evidence of flag processing/keypress effect, not just advertised flag.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "The keypress field is a 1-bit flag that is used only in the Passkey Entry protocol and is ignored in other protocols."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-024",
+    "title": "Just Works responder Confirm after public keys",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-024",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Just Works, DUT responder, one pairing session. Both public keys have been exchanged before the observed responder Confirm. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.2",
+      "page": 2319,
+      "source": "data/V5.0/SMP.txt:L1541-L1622",
+      "text": "Following this the responding device then computes a commitment to the two public keys that have been exchanged and its own nonce value (step 3c)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 32,
+      "printed_page": 2320,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.3",
+        "printed_pages": [
+          2319
+        ],
+        "pdf_pages_1_based": [
+          31
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-025",
+    "title": "Just Works responder Random order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-025",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Just Works, DUT responder, one pairing session. Responder Confirm and initiator Random precede DUT Random; this checks order only. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.2",
+      "page": 2319,
+      "source": "data/V5.0/SMP.txt:L1541-L1622",
+      "text": "The initiating and responding devices then exchange their respective nonce values (steps 5 and 6) and the initiating device confirms the commitment (step 6a)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 32,
+      "printed_page": 2320,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.3",
+        "printed_pages": [
+          2319
+        ],
+        "pdf_pages_1_based": [
+          31
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-026",
+    "title": "Fresh Just Works authentication nonce",
+    "status": "blocked",
+    "reason": "Fresh generation requires RNG instrumentation; equal random values alone do not prove reuse.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.2",
+      "page": 2319,
+      "source": "data/V5.0/SMP.txt:L1541-L1622",
+      "text": "This value is used to prevent replay attacks and must be freshly generated with each instantiation of the pairing protocol."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 31,
+      "printed_page": 2319,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-027",
+    "title": "No numeric confirmation display in Just Works",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-027",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Numeric comparison computation/display only, not cryptographic commitment verification.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.2",
+      "page": 2319,
+      "source": "data/V5.0/SMP.txt:L1541-L1622",
+      "text": "When Just Works is used, the commitment checks (steps 7a and 7b) are not performed and the user is not shown the 6-digit values."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 32,
+      "printed_page": 2320,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-028",
+    "title": "New nonce selection each Passkey round",
+    "status": "blocked",
+    "reason": "Need independently instrumented nonce-generation events for each round.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "The sequence diagram for Authentication Stage 1 for Passkey Entry from the cryptographic point of view is shown in Figure 2.4."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-029",
+    "title": "Responder Passkey commitment computation",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-029",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Expected f4 value independently computed from complete round inputs; this rule compares values, does not implement f4.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "In Steps 3-8, each side commits to each bit of the Passkey, using a long nonce (128 bits)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 33,
+      "printed_page": 2321,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.4",
+        "printed_pages": [
+          2321
+        ],
+        "pdf_pages_1_based": [
+          33
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-030",
+    "title": "Use final-round nonces for Stage 2",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-030",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Responder nonce identity observed at generation and use; does not assume equality of raw repeated values proves reuse.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.3",
+      "page": 2321,
+      "source": "data/V5.0/SMP.txt:L1628-L1698",
+      "text": "At the end of this stage, Na is set to Na20 and Nb is set to Nb20 for use in Authentication Stage 2."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 34,
+      "printed_page": 2322,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-031",
+    "title": "Responder DHKey Check order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-031",
+    "evidence_status": "synthetic_logical_evidence_only",
+    "scope_note": "SC Just Works or Passkey Entry, DUT responder, Authentication Stage 2. Initiator DHKey Check precedes the responder DHKey Check; check success is a separate requirement. This grades the scoped observation, not the entire session.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.5",
+      "page": 2325,
+      "source": "data/V5.0/SMP.txt:L1797-L1839",
+      "text": "The initiating device then transmits its confirmation value, which is checked by the responding device (step 11)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 37,
+      "printed_page": 2325,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.6",
+        "printed_pages": [
+          2325
+        ],
+        "pdf_pages_1_based": [
+          37
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-032",
+    "title": "Abort after failed initiator DHKey Check",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-032",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Observed terminal/progression outcome after independent initiator check failure.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.5.6.5",
+      "page": 2325,
+      "source": "data/V5.0/SMP.txt:L1797-L1839",
+      "text": "If this check fails, it indicates that the initiating device has not confirmed the pairing, and the protocol must be aborted."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 37,
+      "printed_page": 2325,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization",
+      "visual_support": {
+        "reference": "Figure 2.6",
+        "printed_pages": [
+          2325
+        ],
+        "pdf_pages_1_based": [
+          37
+        ],
+        "review": "AI-assisted visual inspection during Round 1; independent review pending"
+      }
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-033",
+    "title": "End current pairing on Pairing Failed",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-033",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Complete same-procedure continuation evidence; absence requires complete observation.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.5",
+      "page": 2346,
+      "source": "data/V5.0/SMP.txt:L2830-L2935",
+      "text": "This is used when there has been a failure during pairing and reports that the pairing procedure has been stopped and no further communication for the current pairing procedure is to occur."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-034",
+    "title": "Reserved SMP opcode ignored",
+    "status": "blocked",
+    "reason": "Need actual DUT receipt and causal evidence of processing/ignoring reserved opcode.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.3",
+      "page": 2338,
+      "source": "data/V5.0/SMP.txt:L2387-L2468",
+      "text": "If a packet is received with a Code that is reserved for future use it shall be ignored."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 50,
+      "printed_page": 2338,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-035",
+    "title": "Reset timer on Security Request",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-035",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Internal timer snapshot immediately after reset/restart.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "Upon transmission of the Security Request command or reception of the Security Request command, the Security Manager Timer shall be reset and restarted."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-036",
+    "title": "Start timer on Pairing Request",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-036",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Internal timer snapshot immediately after reset/start.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "Upon transmission of the Pairing Request command or reception of the Pairing Request command, the Security Manager Timer shall be reset and started."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-037",
+    "title": "Reset timer when SMP command queued",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-037",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Internal timer snapshot immediately after queue operation, not host time.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "The Security Manager Timer shall be reset when an L2CAP SMP command is queued for transmission."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-038",
+    "title": "Stop timer on pairing completion",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-038",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Internal timer snapshot on completion.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "When a Pairing process completes, the Security Manager Timer shall be stopped."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-039",
+    "title": "Fail procedure at SMP timeout",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-039",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Local timer and notification must be instrumented.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "If the Security Manager Timer reaches 30 seconds, the procedure shall be considered to have failed, and the local higher layer shall be notified."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-040",
+    "title": "No further SMP on timed-out link",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-040",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Observed DUT transmission after timeout; false needs complete scoped history.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "No further SMP commands shall be sent over the L2CAP Security Manager Channel."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-041",
+    "title": "New physical link after SMP timeout",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-041",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "New attempt and physical-link identity independently established.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.4",
+      "page": 2339,
+      "source": "data/V5.0/SMP.txt:L2469-L2484",
+      "text": "A new Pairing process shall only be performed when a new physical link has been established."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-042",
+    "title": "Waiting interval after failed pairing",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-042",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Scope is actual next accepted/initiated attempt after failure; waiting interval implementation-specific.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.6",
+      "page": 2326,
+      "source": "data/V5.0/SMP.txt:L1857-L1885",
+      "text": "When a pairing procedure fails a waiting interval shall pass before the verifier will initiate a new Pairing Request command or Security Request command to the same claimant, or before it will respond to a Pairing Request command or Security Request command initiated by a device claiming the same identity as the failed device."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 38,
+      "printed_page": 2326,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-043",
+    "title": "Increase waiting interval after subsequent failures",
+    "status": "blocked",
+    "reason": "Need configured growth policy, cap, decay history and same claimant identity; increase alone is insufficient.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.3.6",
+      "page": 2326,
+      "source": "data/V5.0/SMP.txt:L1857-L1885",
+      "text": "For each subsequent failure, the waiting interval shall be increased exponentially."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 38,
+      "printed_page": 2326,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-044",
+    "title": "No new Security Request during pairing or encryption",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-044",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Observed DUT Security Request; activity state at transmission.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.6",
+      "page": 2335,
+      "source": "data/V5.0/SMP.txt:L2270-L2340",
+      "text": "The slave shall not send the Security Request command if the pairing procedure is in progress, or if the encryption procedure is in progress."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-045",
+    "title": "Security Request MITM capability prerequisite",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-045",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Capability is independently established, not inferred from configured association.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.6",
+      "page": 2335,
+      "source": "data/V5.0/SMP.txt:L2270-L2340",
+      "text": "A security property of MITM protection required shall only be set if the slave's IO capabilities would allow the Passkey Entry association model to be used or out of band authentication data is available."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-046",
+    "title": "Check pairing request meets requested security",
+    "status": "blocked",
+    "reason": "Need internal security-property check evidence and policy interpretation, not a success flag.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.6",
+      "page": 2335,
+      "source": "data/V5.0/SMP.txt:L2270-L2340",
+      "text": "The slave shall check that any Pairing Request command received from the master after sending a Security Request command contains Authentication Requirements that meet the requested security properties."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-047",
+    "title": "Check existing security after non-Just Works request",
+    "status": "blocked",
+    "reason": "Need internal check evidence and existing key security properties.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.6",
+      "page": 2335,
+      "source": "data/V5.0/SMP.txt:L2270-L2340",
+      "text": "If the slave requests a security property that is not Just Works and receives an encryption procedure request after sending a Security Request command then it shall check that any existing Security Information is of sufficient security properties."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-048",
+    "title": "Responder cannot add initiator key distribution flags",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-048",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Compare four defined flags only; do not treat RFU bits as defined flags.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "The slave shall not set to one any flag in the Initiator Key Distribution / Generation or Responder Key Distribution / Generation field of the Pairing Response command that the master has set to zero in the Initiator Key Distribution / Generation and Responder Key Distribution / Generation fields of the Pairing Request command."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-049",
+    "title": "Responder cannot add responder key distribution flags",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-049",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Compare four defined flags only; do not treat RFU bits as defined flags.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "The slave shall not set to one any flag in the Initiator Key Distribution / Generation or Responder Key Distribution / Generation field of the Pairing Response command that the master has set to zero in the Initiator Key Distribution / Generation and Responder Key Distribution / Generation fields of the Pairing Request command."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-050",
+    "title": "SC EDIV and Rand zero and not distributed",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-050",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Complete SC key-distribution occurrence; internal EDIV/Rand and observed Master Identification transmission status.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "EDIV and Rand shall be set to zero and shall not be distributed."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-051",
+    "title": "Identity key distribution command order",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-051",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "event_first Identity Information, event_second Identity Address Information, same distributing device; missing events unknown.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "IdKey is a 1-bit field that is set to one to indicate that the device shall distribute IRK using the Identity Information command followed by its public device or static random address using Identity Address Information."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-052",
+    "title": "Signing key uses Signing Information",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-052",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Scope is actual CSRK distribution occurrence, not arbitrary key-distribution command.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "SignKey is a 1-bit field that is set to one to indicate that the device shall distribute CSRK using the Signing Information command."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-053",
+    "title": "SC key distribution role order",
+    "status": "blocked",
+    "reason": "Need full ordered, direction-attributed key-distribution transcript and negotiated key flags.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "When using LE Secure Connections, the keys shall be distributed in the following order:"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-054",
+    "title": "Do not send command for undistributed key",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-054",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Scoped SC identity/signing command checked against independently established negotiated flags.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "If a key is not being distributed then the command to distribute that key shall not be sent."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-055",
+    "title": "SC encryption precedes key distribution",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-055",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Encryption verified to use this pairing Phase 2 LTK at first distribution.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.3.2",
+      "page": 2332,
+      "source": "data/V5.0/SMP.txt:L2127-L2144",
+      "text": "The link shall be encrypted or re-encrypted using LTK generated in Phase 2 (see Section 2.4.4.1) before any keys are distributed."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-056",
+    "title": "Distributed keys inherit LTK security properties",
+    "status": "blocked",
+    "reason": "Need typed security-property vectors for distributed keys and actual LTK.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.3.2",
+      "page": 2332,
+      "source": "data/V5.0/SMP.txt:L2127-L2144",
+      "text": "The security properties of the distributed keys shall be set to the security properties of the LTK that was used to distribute them."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-057",
+    "title": "Validate identity address only after reconnection",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-057",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Internal identity validity decision and reconnection key/address identity independently observed.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "2.4.3.2",
+      "page": 2332,
+      "source": "data/V5.0/SMP.txt:L2127-L2144",
+      "text": "The BD_ADDR that is received in the Identity Address Information command shall only be considered valid once a reconnection has occurred using the BD_ADDR and LTK generated during that pairing."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-058",
+    "title": "Identity Information requires generated-key encryption",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-058",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Encryption under generated key at observed DUT command transmission.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.4",
+      "page": 2353,
+      "source": "data/V5.0/SMP.txt:L3267-L3291",
+      "text": "The Identity Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 66,
+      "printed_page": 2354,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-059",
+    "title": "Identity Address Information requires generated-key encryption",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-059",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Encryption under generated key at observed DUT command transmission.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.5",
+      "page": 2355,
+      "source": "data/V5.0/SMP.txt:L3297-L3324",
+      "text": "The Identity Address Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 67,
+      "printed_page": 2355,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-060",
+    "title": "Identity address type matches public address",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-060",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual address classification must be known independently of AddrType.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.5",
+      "page": 2355,
+      "source": "data/V5.0/SMP.txt:L3297-L3324",
+      "text": "If BD_ADDR is a public device address, then AddrType shall be set to 0x00."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 67,
+      "printed_page": 2355,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-061",
+    "title": "Identity address type matches static random address",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-061",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual address classification must be known independently of AddrType.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.5",
+      "page": 2355,
+      "source": "data/V5.0/SMP.txt:L3297-L3324",
+      "text": "If BD_ADDR is a static random device address then AddrType shall be set to 0x01."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 67,
+      "printed_page": 2355,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-062",
+    "title": "Signing Information requires generated-key encryption",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-062",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Encryption under generated key at observed DUT command transmission.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.6",
+      "page": 2356,
+      "source": "data/V5.0/SMP.txt:L3330-L3358",
+      "text": "The Signing Information command shall only be sent when the link has been encrypted or re-encrypted using the generated key."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 68,
+      "printed_page": 2356,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-063",
+    "title": "Public key PDU only in Secure Connections",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-063",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual negotiated method at observed DUT command.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.6",
+      "page": 2348,
+      "source": "data/V5.0/SMP.txt:L2941-L2974",
+      "text": "This PDU is only used for Secure Connections."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-064",
+    "title": "DHKey Check PDU only in LE Secure Connections",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-064",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual negotiated method at observed DUT command.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.7",
+      "page": 2348,
+      "source": "data/V5.0/SMP.txt:L2975-L2992",
+      "text": "This PDU is only used for LE Secure Connections."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-065",
+    "title": "Missing LTK after encryption pause",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-065",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Distinct post-pause branch; not ordinary encryption start.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "If this procedure is being performed after a Pause Encryption Procedure, and the Host does not provide a Long Term Key, the slave shall perform the Termination Procedure with the error code PIN or key Missing (0x06)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 133,
+      "printed_page": 2665,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-066",
+    "title": "Encryption Response on supported encryption start",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-066",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Resolved next action after applicable request and acknowledgment; other allowed failures excluded.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "The Link Layer of the slave shall then send an LL_ENC_RSP PDU."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 133,
+      "printed_page": 2665,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-067",
+    "title": "Responder Start Encryption Request after key calculation",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-067",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Resolved next DUT action after session-key computation.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "After sessionKey has been calculated, the Link Layer of the slave shall send an LL_START_ENC_REQ PDU."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-068",
+    "title": "Start Encryption Request unencrypted",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-068",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Actual wire protection state, not capture decoder status.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "This packet shall be sent unencrypted, and the Link Layer shall be set up to receive an encrypted packet in response."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-069",
+    "title": "Responder Start Encryption Response encrypted",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-069",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Resolved DUT response and actual encryption state.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "When the Link Layer of the slave receives an LL_START_ENC_RSP PDU it shall transmit an LL_START_ENC_RSP PDU. This packet shall be sent encrypted."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-070",
+    "title": "Host notified of completed encryption",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-070",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "LL encryption completion and local notification independently observed.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "The Link Layers shall notify the Hosts that the connection is encrypted."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-071",
+    "title": "Unexpected data channel PDU during encryption start",
+    "status": "blocked",
+    "reason": "Need step-specific classification of unexpected PDU, actual receipt and transition evidence.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "If at any time during the encryption start procedure, the Link Layer of the master or the slave receives an unexpected Data Channel PDU from the peer Link Layer, it shall immediately exit the Connection State, and shall transition to the Standby State."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-072",
+    "title": "Host MIC failure notification after unexpected encryption-start PDU",
+    "status": "blocked",
+    "reason": "Need same step-specific classification and independently correlated host notification.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 6, Part B",
+      "clause": "5.1.3.1",
+      "page": 2664,
+      "source": "data/V5.0/LL.txt:L6996-L7119",
+      "text": "The Host shall be notified that the link has been disconnected with the error code Connection Terminated Due to MIC Failure (0x3D)."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_LL.pdf",
+      "sha256": "59b8d72ba972ef59ffc7ea3725fc5e5cdafba8601d6234eac8c9281e2f8a7db6",
+      "pdf_page_1_based": 134,
+      "printed_page": 2666,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-073",
+    "title": "Responder CT2 bit when h7 supported",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-073",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Only mandatory positive capability condition; not a claim about support inferred from the flag.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "The CT2 field is a 1-bit flag that shall be set to 1 upon transmission to indicate support for the h7 function."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-074",
+    "title": "Legacy selection when SC not mutually supported",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-074",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Only when pairing proceeds and SC is not mutually supported.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "If both devices support LE Secure Connections pairing, then LE Secure Connections pairing shall be used, otherwise LE Legacy pairing shall be used."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-075",
+    "title": "Keypress notification type encoding",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-075",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Core 5.0 Table 3.8; encoding only, not eligibility for keypress use.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.8",
+      "page": 2349,
+      "source": "data/V5.0/SMP.txt:L2999-L3026",
+      "text": "Notification Type can take one of the following values:"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 61,
+      "printed_page": 2349
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-076",
+    "title": "Pairing Response SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-076",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.2",
+      "page": 2342,
+      "source": "data/V5.0/SMP.txt:L2644-L2735",
+      "text": "Figure 3.4: Pairing Response Packet"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 54,
+      "printed_page": 2342
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-077",
+    "title": "Pairing Confirm SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-077",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.3",
+      "page": 2344,
+      "source": "data/V5.0/SMP.txt:L2741-L2774",
+      "text": "Confirm value (16 octets)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 56,
+      "printed_page": 2344
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-078",
+    "title": "Pairing Random SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-078",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.4",
+      "page": 2344,
+      "source": "data/V5.0/SMP.txt:L2775-L2824",
+      "text": "Random value (16 octets)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 57,
+      "printed_page": 2345
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-079",
+    "title": "Pairing Failed SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-079",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.5",
+      "page": 2346,
+      "source": "data/V5.0/SMP.txt:L2830-L2935",
+      "text": "Figure 3.7: Pairing Failed Packet"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-080",
+    "title": "Pairing Public Key SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-080",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.6",
+      "page": 2348,
+      "source": "data/V5.0/SMP.txt:L2941-L2974",
+      "text": "Figure 3.8: Pairing Public Key PDU"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-081",
+    "title": "DHKey Check SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-081",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.7",
+      "page": 2348,
+      "source": "data/V5.0/SMP.txt:L2975-L2992",
+      "text": "Figure 3.9: Pairing DHKey Check PDU"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-082",
+    "title": "Keypress Notification SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-082",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.5.8",
+      "page": 2349,
+      "source": "data/V5.0/SMP.txt:L2999-L3026",
+      "text": "Figure 3.10: Pairing Keypress Notification PDU"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 61,
+      "printed_page": 2349
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-083",
+    "title": "Identity Information SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-083",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.4",
+      "page": 2353,
+      "source": "data/V5.0/SMP.txt:L3267-L3291",
+      "text": "Identity Resolving Key (16 octets)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 66,
+      "printed_page": 2354
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-084",
+    "title": "Identity Address Information SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-084",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.5",
+      "page": 2355,
+      "source": "data/V5.0/SMP.txt:L3297-L3324",
+      "text": "BD_ADDR (6 octets)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 67,
+      "printed_page": 2355
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-085",
+    "title": "Signing Information SDU length",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-085",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.6",
+      "page": 2356,
+      "source": "data/V5.0/SMP.txt:L3330-L3358",
+      "text": "Signature Key (16 octets)"
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 68,
+      "printed_page": 2356
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-086",
+    "title": "Non-SC responder initiator LinkKey flag zero",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-086",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Specific LinkKey bit in the named response field when DUT does not support LE SC.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "Devices not supporting LE Secure Connections shall set this bit to zero and ignore it on reception."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351
+    }
+  },
+  {
+    "requirement_id": "REQ-R1-087",
+    "title": "Non-SC responder responder LinkKey flag zero",
+    "status": "pending_review",
+    "rule_id": "RULE-R1-087",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_note": "Specific LinkKey bit in the named response field when DUT does not support LE SC.",
+    "spec": {
+      "version": "5.0",
+      "volume_part": "Vol 3, Part H",
+      "clause": "3.6.1",
+      "page": 2350,
+      "source": "data/V5.0/SMP.txt:L3033-L3210",
+      "text": "Devices not supporting LE Secure Connections shall set this bit to zero and ignore it on reception."
+    },
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351
+    }
+  }
+]

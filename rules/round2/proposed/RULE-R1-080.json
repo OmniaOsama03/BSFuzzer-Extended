@@ -1,0 +1,107 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-080",
+  "requirement_id": "REQ-R1-080",
+  "title": "Pairing Public Key SDU length",
+  "description": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.6",
+    "page": 2348,
+    "source": "data/V5.0/SMP.txt:L2941-L2974",
+    "text": "Figure 3.8: Pairing Public Key PDU"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "public_key"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_length"
+        },
+        "op": "eq",
+        "right": {
+          "const": 65
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "wire_length"
+          },
+          "op": "eq",
+          "right": {
+            "const": 65
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348
+    },
+    "clause_text_sha256": "4119f62f7c1d5e961d073e39a4df9dcfd4422b861cb1c8abd0169222b20939ba",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

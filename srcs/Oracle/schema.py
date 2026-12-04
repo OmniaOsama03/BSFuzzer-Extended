@@ -24,6 +24,7 @@ RULE_ID_RE = re.compile(r"^RULE-[A-Z0-9]+-[0-9]{3,}$")
 
 # Allowed keys per condition kind (besides the kind key itself).
 _CONDITION_KINDS = {
+    "fact_compare": {"left", "op", "right"},
     "all": None,            # list of conditions
     "any": None,            # list of conditions
     "not": None,            # single condition
@@ -103,7 +104,10 @@ def validate_condition(cond, path="condition"):
     if unknown:
         errors.append("%s: unknown keys %s" % (sub, unknown))
     _check_at(body.get("at"), sub, errors)
-    if kind == "mutation":
+    if kind == "fact_compare":
+        from .scoped_facts import condition_errors as fact_errors
+        errors.extend(sub + ": " + e for e in fact_errors(body))
+    elif kind == "mutation":
         if "kind" in body and body["kind"] not in ("field", "truncation", "state", "none"):
             errors.append("%s.kind must be field|truncation|state|none" % sub)
         for k in ("packet", "layer", "field"):
@@ -286,6 +290,9 @@ def validate_trace(trace):
                             errors.append("%s invalid campaign frame provenance" % dp)
                     elif source != "fuzz_result":
                         errors.append("%s.source must be fuzz_result or campaign_protocol_event" % dp)
+    if "scoped_facts" in trace:
+        from .scoped_facts import validate_scoped_facts
+        errors.extend(validate_scoped_facts(trace["scoped_facts"]))
     if "logical_evidence" in trace:
         errors.extend(validate_logical_evidence(trace["logical_evidence"]))
     mut = trace.get("mutation")

@@ -1,0 +1,119 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-097",
+  "requirement_id": "REQ-R1-097",
+  "title": "Passkey Confirm mismatch requires Pairing Failed response",
+  "description": "Specific required on-air SMP response rather than merely ending the procedure (R008); dut_pairing_failed_tx must denote independently observed DUT Pairing Failed, not an application failure callback.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.4",
+    "page": 2345,
+    "source": "data/V5.0/SMP.txt:L2775-L2824",
+    "text": "If the calculated Confirm value does not match then the responding device shall respond with the Pairing Failed command."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "confirm_check"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_passkey"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "confirm_matches"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_pairing_failed_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "dut_pairing_failed_tx"
+          },
+          "op": "eq",
+          "right": {
+            "const": true
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 57,
+      "printed_page": 2345
+    },
+    "clause_text_sha256": "5325d2da15de5a69ad78de7c48f5d58d5ffae209d43d733352f7ec17172bdadf",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

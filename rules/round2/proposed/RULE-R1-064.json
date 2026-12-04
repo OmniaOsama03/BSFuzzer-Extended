@@ -1,0 +1,106 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-064",
+  "requirement_id": "REQ-R1-064",
+  "title": "DHKey Check PDU only in LE Secure Connections",
+  "description": "Actual negotiated method at observed DUT command.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.7",
+    "page": 2348,
+    "source": "data/V5.0/SMP.txt:L2975-L2992",
+    "text": "This PDU is only used for LE Secure Connections."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "dhkey_check"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "method"
+          },
+          "op": "in",
+          "right": {
+            "const": [
+              "sc_just_works",
+              "sc_passkey",
+              "sc_numeric_comparison",
+              "sc_oob"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 60,
+      "printed_page": 2348,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "559d509389558303fc832d3ad249075120c94a3f3310e362f7f369f92c2c8a09",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

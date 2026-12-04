@@ -1,0 +1,101 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-055",
+  "requirement_id": "REQ-R1-055",
+  "title": "SC encryption precedes key distribution",
+  "description": "Encryption verified to use this pairing Phase 2 LTK at first distribution.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.4.3.2",
+    "page": 2332,
+    "source": "data/V5.0/SMP.txt:L2127-L2144",
+    "text": "The link shall be encrypted or re-encrypted using LTK generated in Phase 2 (see Section 2.4.4.1) before any keys are distributed."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "phase3_started"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "generated_key_encryption"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "generated_key_encryption"
+          },
+          "op": "eq",
+          "right": {
+            "const": true
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 44,
+      "printed_page": 2332,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3fa6a298f4fc26e97b7e0d115bb6e76b35cac5443bbd6e2035062a6ad0620a83",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

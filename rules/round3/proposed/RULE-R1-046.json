@@ -1,0 +1,351 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-046",
+  "requirement_id": "REQ-R1-046",
+  "title": "Check pairing request meets requested security",
+  "description": "MITM-only subcheck of actual Pairing Request after Security Request; independently recorded input to check and its result. Not a full GAP policy or actual resulting key-security verdict.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.4.6",
+    "page": 2335,
+    "source": "data/V5.0/SMP.txt:L2270-L2340",
+    "text": "The slave shall check that any Pairing Request command received from the master after sending a Security Request command contains Authentication Requirements that meet the requested security properties."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "security_check"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "security_trigger"
+        },
+        "op": "eq",
+        "right": {
+          "const": "pairing_request"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "security_request_sent"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "request_received"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "mitm_requested"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "mitm_only_check"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "security_check_count"
+            },
+            "op": "gt",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "bitand": [
+                {
+                  "fact": "security_checked_auth"
+                },
+                {
+                  "const": 4
+                }
+              ]
+            },
+            "op": "eq",
+            "right": {
+              "bitand": [
+                {
+                  "fact": "request_auth"
+                },
+                {
+                  "const": 4
+                }
+              ]
+            }
+          }
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "fact_compare": {
+                    "left": {
+                      "bitand": [
+                        {
+                          "fact": "request_auth"
+                        },
+                        {
+                          "const": 4
+                        }
+                      ]
+                    },
+                    "op": "eq",
+                    "right": {
+                      "const": 4
+                    }
+                  }
+                },
+                {
+                  "fact_compare": {
+                    "left": {
+                      "fact": "security_check_result"
+                    },
+                    "op": "eq",
+                    "right": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "fact_compare": {
+                    "left": {
+                      "bitand": [
+                        {
+                          "fact": "request_auth"
+                        },
+                        {
+                          "const": 4
+                        }
+                      ]
+                    },
+                    "op": "eq",
+                    "right": {
+                      "const": 0
+                    }
+                  }
+                },
+                {
+                  "fact_compare": {
+                    "left": {
+                      "fact": "security_check_result"
+                    },
+                    "op": "eq",
+                    "right": {
+                      "const": false
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "security_check_count"
+              },
+              "op": "gt",
+              "right": {
+                "const": 0
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "bitand": [
+                  {
+                    "fact": "security_checked_auth"
+                  },
+                  {
+                    "const": 4
+                  }
+                ]
+              },
+              "op": "eq",
+              "right": {
+                "bitand": [
+                  {
+                    "fact": "request_auth"
+                  },
+                  {
+                    "const": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "fact_compare": {
+                      "left": {
+                        "bitand": [
+                          {
+                            "fact": "request_auth"
+                          },
+                          {
+                            "const": 4
+                          }
+                        ]
+                      },
+                      "op": "eq",
+                      "right": {
+                        "const": 4
+                      }
+                    }
+                  },
+                  {
+                    "fact_compare": {
+                      "left": {
+                        "fact": "security_check_result"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "const": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "fact_compare": {
+                      "left": {
+                        "bitand": [
+                          {
+                            "fact": "request_auth"
+                          },
+                          {
+                            "const": 4
+                          }
+                        ]
+                      },
+                      "op": "eq",
+                      "right": {
+                        "const": 0
+                      }
+                    }
+                  },
+                  {
+                    "fact_compare": {
+                      "left": {
+                        "fact": "security_check_result"
+                      },
+                      "op": "eq",
+                      "right": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 47,
+      "printed_page": 2335,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "54bdfd87b9b5f60f63829e954e380fdb44904c7d2ebffe7168135b9f4112b582",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

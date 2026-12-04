@@ -1,0 +1,85 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-042",
+  "requirement_id": "REQ-R1-042",
+  "title": "Waiting interval after failed pairing",
+  "description": "Scope is actual next accepted/initiated attempt after failure; waiting interval implementation-specific.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.6",
+    "page": 2326,
+    "source": "data/V5.0/SMP.txt:L1857-L1885",
+    "text": "When a pairing procedure fails a waiting interval shall pass before the verifier will initiate a new Pairing Request command or Security Request command to the same claimant, or before it will respond to a Pairing Request command or Security Request command initiated by a device claiming the same identity as the failed device."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "repeat_attempt"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "same_claimant"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "elapsed_ms"
+        },
+        "op": "ge",
+        "right": {
+          "fact": "waiting_ms"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "elapsed_ms"
+          },
+          "op": "ge",
+          "right": {
+            "fact": "waiting_ms"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 38,
+      "printed_page": 2326,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "34957fd4598e004fcd6db60d50a76f035441a4937c9f6fa187b27a7718f48f87",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

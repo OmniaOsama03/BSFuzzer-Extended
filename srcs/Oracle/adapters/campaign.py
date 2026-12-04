@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 
 from ..schema import TRACE_FORMAT, validate_trace
+from .campaign_wire import parse_record
 
 CAMPAIGN_KIND = "stage338b_original_Fuzz_Session_fuzz_passkey_campaign"
 HOST_PENDING = "host_pass_device_evidence_pending"
@@ -157,6 +158,7 @@ def project_observation(raw):
         "received": [], "received_details": [], "frame_observations": [],
     }
     if raw.get("outcome") == "encrypted_raw_frames_only_no_smp_verdict":
+        need("oracle_rx_v1" not in raw, "plaintext RX capture attached to encrypted observation")
         need(raw.get("decrypted_smp_verified") is False,
              "encrypted raw observation has inconsistent decode claim")
         for name in ("raw_received", "matching_access_address", "decode_error"):
@@ -167,6 +169,7 @@ def project_observation(raw):
         result["scope"] = "encrypted_raw_only"
         return result
     if "protocol_events" not in raw:
+        need("oracle_rx_v1" not in raw, "RX capture without ordered source observation")
         # Confirm-wait diagnostics, for example, are counts, not ordered events.
         result["scope"] = "no_ordered_protocol_events"
         return result
@@ -213,6 +216,42 @@ def project_observation(raw):
         })
     need(all(counts.get(layer, 0) == observed_counts[layer] for layer in PACKETS),
          "ordered protocol events disagree with layer counts")
+    if "oracle_rx_v1" in raw:
+        capture = obj(raw["oracle_rx_v1"], "oracle RX capture")
+        need(set(capture) == {"records", "capture_errors"} and
+             isinstance(capture["records"], list) and nonnegative(capture["capture_errors"]),
+             "invalid oracle RX capture envelope")
+        need(len(capture["records"]) + capture["capture_errors"] <= result["active_link_frames_received"],
+             "RX capture accounting exceeds active-link frames")
+        last_index, last_ns, last_legacy = -1, -1, -1
+        addresses = set()
+        for record in capture["records"]:
+            try:
+                parsed = parse_record(record)
+            except (ValueError, TypeError, KeyError) as exc:
+                raise CampaignEvidenceError("invalid oracle RX frame: " + str(exc)) from exc
+            need(last_index < record["frame_index"] < result["active_link_frames_received"] and
+                 last_ns <= record["elapsed_ns"], "RX frame order/counter mismatch")
+            last_index, last_ns = record["frame_index"], record["elapsed_ns"]
+            addresses.add(record["active_access_address"])
+            legacy_index = record["legacy_event_position"]
+            if legacy_index is not None:
+                need(last_legacy < legacy_index < len(raw["protocol_events"]) and legacy_index <= record["frame_index"],
+                     "RX legacy event index mismatch")
+                last_legacy = legacy_index
+                legacy = raw["protocol_events"][legacy_index]
+                known_layers = {"pairing_failed": "SM_Failed", "pairing_confirm": "SM_Confirm",
+                                "pairing_random": "SM_Random", "dhkey_check": "SM_DHKey_Check"}
+                expected_layer = known_layers.get(parsed["command"])
+                need(expected_layer is not None and legacy["layers"] == [expected_layer],
+                     "RX SMP opcode conflicts with legacy decoded event")
+                if "reason" in parsed["fields"]:
+                    need(legacy.get("smp_failure_code") is None or
+                         legacy["smp_failure_code"] == parsed["fields"]["reason"],
+                         "RX reason conflicts with legacy decoded event")
+        need(len(addresses) <= 1, "multiple access addresses in one observation")
+        # Neither frame count nor a host receive clock establishes a logical round.
+        result["oracle_rx_v1"] = capture
     return result
 
 
@@ -222,6 +261,65 @@ def step(index, sent, observation, *, planned_round=None, token_index=None):
             "send_evidence": "host_driver_returned_not_air_delivery",
             "sent_direction": "host_tx", "planned_round": planned_round,
             "original_token_index": token_index, "observation": observation}
+
+
+def application_serial_observations(segment, peer, *, starts_on_line):
+    """Extract only explicit, uniquely delimited ESP-IDF application observations.
+
+    Auth mode is retained verbatim as a reported flag, not converted to an
+    association model. The ESP-IDF failure code is not an SMP wire reason.
+    A success callback is not proof of intermediate SMP states or key usage.
+    """
+    out = {"segment_sha256": sha(segment), "connected_reported": None,
+           "disconnected_reported": None, "pairing_result_reported": None,
+           "auth_mode_reported": None, "esp_idf_failure_code_reported": None,
+           "source_line_numbers_in_segment": {}, "reason": None}
+    try:
+        text = segment.decode("utf-8")
+    except UnicodeDecodeError:
+        out["reason"] = "serial segment is not complete UTF-8"
+        return out
+    lines = text.splitlines(keepends=True)
+    # Exclude boundary fragments, but preserve line offsets in the source segment.
+    indexed = [(i + 1, line.rstrip("\r\n")) for i, line in enumerate(lines)
+               if (i != 0 or starts_on_line) and line.endswith("\n")]
+    mac = r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"
+    connected = re.compile(r"\bSEC_GATTS_DEMO:\s*Connected,\s*conn_id\s+\d+,\s*remote\s+(" + mac + r")\b", re.I)
+    auth = re.compile(r"\bSEC_GATTS_DEMO:\s*Authentication complete,\s*addr_type\s+\d+,\s*addr\s+(" + mac + r")\b", re.I)
+    disconnected = re.compile(r"\bSEC_GATTS_DEMO:\s*Disconnected,\s*remote\s+(" + mac + r")\b", re.I)
+    success = re.compile(r"\bSEC_GATTS_DEMO:\s*Pairing successfully,\s*auth_mode\s+(ESP_LE_AUTH_REQ_[A-Z0-9_]+)\b")
+    failed = re.compile(r"\bSEC_GATTS_DEMO:\s*Pairing failed,\s*reason\s+0x([0-9a-fA-F]{1,8})\b", re.I)
+    starts = [(i, m.group(1).lower()) for i, line in indexed if (m := connected.search(line))]
+    if len(starts) != 1 or starts[0][1] != peer.lower():
+        out["reason"] = "no unique same-central Connected line in bounded serial segment"
+        return out
+    first = starts[0][0]
+    out["connected_reported"] = True
+    out["source_line_numbers_in_segment"]["connected"] = first
+    section = [(i, line) for i, line in indexed if i > first]
+    ends = [(i, m.group(1).lower()) for i, line in section if (m := disconnected.search(line))]
+    if len(ends) > 1 or ends and ends[0][1] != peer.lower():
+        out["reason"] = "ambiguous disconnect identity"
+        return out
+    if ends:
+        out["disconnected_reported"] = True
+        out["source_line_numbers_in_segment"]["disconnected"] = ends[0][0]
+        section = [(i, line) for i, line in section if i < ends[0][0]]
+    callbacks = [(i, m.group(1).lower()) for i, line in section if (m := auth.search(line))]
+    outcomes = [(i, "reported_success", m.group(1)) for i, line in section if (m := success.search(line))]
+    outcomes += [(i, "reported_failure", m.group(1)) for i, line in section if (m := failed.search(line))]
+    if (len(callbacks) == 1 and callbacks[0][1] == peer.lower() and len(outcomes) == 1
+            and callbacks[0][0] < outcomes[0][0]):
+        i, value, detail = outcomes[0]
+        out["pairing_result_reported"] = value
+        out["source_line_numbers_in_segment"].update(auth_callback=callbacks[0][0], pairing_result=i)
+        if value == "reported_success":
+            out["auth_mode_reported"] = detail
+        else:
+            out["esp_idf_failure_code_reported"] = int(detail, 16)
+    else:
+        out["reason"] = "no unique ordered same-central authentication callback and explicit result"
+    return out
 
 
 def identity_evidence(event, probe, mode):
@@ -272,12 +370,19 @@ def identity_evidence(event, probe, mode):
         if source_path.is_file():
             need(source_path.stat().st_size >= end, "serial log truncated since review")
             with source_path.open("rb") as handle:
+                if start:
+                    handle.seek(start-1)
+                    starts_on_line = handle.read(1) == b"\n"
+                else:
+                    starts_on_line = True
                 handle.seek(start)
                 segment = handle.read(end-start)
             need(len(segment) == end-start and line.strip() in
                  [x.strip() for x in segment.decode("utf-8", errors="replace").splitlines()],
                  "saved identity line absent from recorded serial byte range")
             result["independent_serial_bytes_rechecked"] = True
+            result["application_observations"] = application_serial_observations(
+                segment, peer, starts_on_line=starts_on_line)
     return result
 
 

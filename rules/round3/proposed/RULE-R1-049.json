@@ -1,0 +1,124 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-049",
+  "requirement_id": "REQ-R1-049",
+  "title": "Responder cannot add responder key distribution flags",
+  "description": "Compare four defined flags only; do not treat RFU bits as defined flags.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.1",
+    "page": 2350,
+    "source": "data/V5.0/SMP.txt:L3033-L3210",
+    "text": "The slave shall not set to one any flag in the Initiator Key Distribution / Generation or Responder Key Distribution / Generation field of the Pairing Response command that the master has set to zero in the Initiator Key Distribution / Generation and Responder Key Distribution / Generation fields of the Pairing Request command."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_seen"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "bitand": [
+            {
+              "fact": "response_responder_keys"
+            },
+            {
+              "const": 15
+            }
+          ]
+        },
+        "op": "subset_bits",
+        "right": {
+          "bitand": [
+            {
+              "fact": "request_responder_keys"
+            },
+            {
+              "const": 15
+            }
+          ]
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "bitand": [
+              {
+                "fact": "response_responder_keys"
+              },
+              {
+                "const": 15
+              }
+            ]
+          },
+          "op": "subset_bits",
+          "right": {
+            "bitand": [
+              {
+                "fact": "request_responder_keys"
+              },
+              {
+                "const": 15
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 64,
+      "printed_page": 2352,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

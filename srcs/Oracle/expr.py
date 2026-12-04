@@ -128,6 +128,9 @@ def evaluate_condition(cond, ctx):
         flipped = {TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[value]
         return flipped, evidence, notes
 
+    if kind == "fact_compare":
+        from .scoped_facts import evaluate_fact
+        return evaluate_fact(body, ctx)
     if kind in ("logical_context", "logical_order", "logical_rounds_before_stage2"):
         from .logical_evidence import evaluate_logical
         return evaluate_logical(kind, body, ctx)

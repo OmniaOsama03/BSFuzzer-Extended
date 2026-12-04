@@ -1,0 +1,115 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-027",
+  "requirement_id": "REQ-R1-027",
+  "title": "No numeric confirmation display in Just Works",
+  "description": "Numeric comparison computation/display only, not cryptographic commitment verification.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.2",
+    "page": 2319,
+    "source": "data/V5.0/SMP.txt:L1541-L1622",
+    "text": "When Just Works is used, the commitment checks (steps 7a and 7b) are not performed and the user is not shown the 6-digit values."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "just_works"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_just_works"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "numeric_display"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "numeric_computation"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "numeric_display"
+              },
+              "op": "eq",
+              "right": {
+                "const": false
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "numeric_computation"
+              },
+              "op": "eq",
+              "right": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 32,
+      "printed_page": 2320,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

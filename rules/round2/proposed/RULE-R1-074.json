@@ -1,0 +1,110 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-074",
+  "requirement_id": "REQ-R1-074",
+  "title": "Legacy selection when SC not mutually supported",
+  "description": "Only when pairing proceeds and SC is not mutually supported.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.2",
+    "page": 2342,
+    "source": "data/V5.0/SMP.txt:L2644-L2735",
+    "text": "If both devices support LE Secure Connections pairing, then LE Secure Connections pairing shall be used, otherwise LE Legacy pairing shall be used."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "any": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "dut_sc"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "peer_sc"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "legacy"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "method"
+          },
+          "op": "eq",
+          "right": {
+            "const": "legacy"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 55,
+      "printed_page": 2343
+    },
+    "clause_text_sha256": "05448241913a85ba49ed0324692f836d683aa17c8a253058ffe75438ce24588d",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

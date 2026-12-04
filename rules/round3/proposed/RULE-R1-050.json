@@ -1,0 +1,142 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-050",
+  "requirement_id": "REQ-R1-050",
+  "title": "SC EDIV and Rand zero and not distributed",
+  "description": "Complete SC key-distribution occurrence; internal EDIV/Rand and observed Master Identification transmission status.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.1",
+    "page": 2350,
+    "source": "data/V5.0/SMP.txt:L3033-L3210",
+    "text": "EDIV and Rand shall be set to zero and shall not be distributed."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "ediv"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "rand"
+            },
+            "op": "eq",
+            "right": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "sc_master_id_distributed"
+            },
+            "op": "eq",
+            "right": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "ediv"
+              },
+              "op": "eq",
+              "right": {
+                "const": 0
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "rand"
+              },
+              "op": "eq",
+              "right": {
+                "const": 0
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "sc_master_id_distributed"
+              },
+              "op": "eq",
+              "right": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 63,
+      "printed_page": 2351,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fcb411c1faa5e8647ef32194056950778cf76fc6dcc4e73c02985adb6dd42c42",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

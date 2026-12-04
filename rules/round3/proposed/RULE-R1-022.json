@@ -1,0 +1,145 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-022",
+  "requirement_id": "REQ-R1-022",
+  "title": "Just Works selection without MITM or OOB",
+  "description": "LE SC only; both OOB flags absent; the method is observed independently.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.1",
+    "page": 2312,
+    "source": "data/V5.0/SMP.txt:L1072-L1364",
+    "text": "If both devices have not set the MITM option in the Authentication Requirements Flags, then the IO capabilities shall be ignored and the Just Works association model shall be used."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_mitm"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "peer_mitm"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_oob"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "peer_oob"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_just_works"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "method"
+          },
+          "op": "eq",
+          "right": {
+            "const": "sc_just_works"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 24,
+      "printed_page": 2312,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "868b012471cd1f90d5b525c887ecbaf66010410d7a8d4b0f20cea64400c02ceb",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

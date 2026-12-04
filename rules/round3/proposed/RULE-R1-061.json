@@ -1,0 +1,107 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-061",
+  "requirement_id": "REQ-R1-061",
+  "title": "Identity address type matches static random address",
+  "description": "Actual address classification must be known independently of AddrType.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.5",
+    "page": 2355,
+    "source": "data/V5.0/SMP.txt:L3297-L3324",
+    "text": "If BD_ADDR is a static random device address then AddrType shall be set to 0x01."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "key_distribution"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "key_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "identity_address_information"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "address_kind"
+        },
+        "op": "eq",
+        "right": {
+          "const": "static_random"
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "addr_type"
+        },
+        "op": "eq",
+        "right": {
+          "const": 1
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "addr_type"
+          },
+          "op": "eq",
+          "right": {
+            "const": 1
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 67,
+      "printed_page": 2355,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "1a552eddf005f2c9ff327a7cf09afd740fecab7b2bf6a6353c9ea91bdbe4e0ee",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

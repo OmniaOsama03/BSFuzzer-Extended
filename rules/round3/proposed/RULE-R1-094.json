@@ -1,0 +1,127 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-094",
+  "requirement_id": "REQ-R1-094",
+  "title": "Stage 2 MacKey calculation",
+  "description": "Independent f5 reference output from actual Stage 2 inputs; compare the MacKey output before any later key masking. Synthetic operands only.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.5",
+    "page": 2325,
+    "source": "data/V5.0/SMP.txt:L1797-L1839",
+    "text": "Each device computes the MacKey and the LTK using the previously exchanged values and the newly derived shared key"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "crypto_calculation"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            "sc_just_works",
+            "sc_passkey",
+            "sc_numeric_comparison",
+            "sc_oob"
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "crypto_operation"
+        },
+        "op": "eq",
+        "right": {
+          "const": "f5"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "expected_mackey"
+        },
+        "op": "eq",
+        "right": {
+          "fact": "computed_mackey"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "expected_mackey"
+          },
+          "op": "eq",
+          "right": {
+            "fact": "computed_mackey"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 37,
+      "printed_page": 2325,
+      "support_printed_pages": [
+        2325
+      ]
+    },
+    "clause_text_sha256": "efac53713692eac4921ed1e22991f8f791a02676b8d4f72df01d33caa5744b98",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

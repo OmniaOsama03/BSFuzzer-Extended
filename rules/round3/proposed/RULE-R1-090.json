@@ -1,0 +1,2080 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-090",
+  "requirement_id": "REQ-R1-090",
+  "title": "Secure Connections IO capability association matrix",
+  "description": "All 25 SC IO combinations, visually transcribed from Table 2.8, one rule rather than 25 duplicate-like cases. Preconditions use observed exchange fields (both SC set, neither OOB, at least one MITM); actual selected method independently established. Security insufficiency may terminate pairing.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.1",
+    "page": 2313,
+    "source": "data/V5.0/SMP.txt:L1072-L1364",
+    "text": "Table 2.8: Mapping of IO Capabilities to Key Generation Method"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "association_selection"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "bitand": [
+            {
+              "fact": "request_auth"
+            },
+            {
+              "const": 8
+            }
+          ]
+        },
+        "op": "eq",
+        "right": {
+          "const": 8
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "bitand": [
+            {
+              "fact": "response_auth"
+            },
+            {
+              "const": 8
+            }
+          ]
+        },
+        "op": "eq",
+        "right": {
+          "const": 8
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "request_oob"
+        },
+        "op": "eq",
+        "right": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_oob"
+        },
+        "op": "eq",
+        "right": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "any": [
+        {
+          "fact_compare": {
+            "left": {
+              "bitand": [
+                {
+                  "fact": "request_auth"
+                },
+                {
+                  "const": 4
+                }
+              ]
+            },
+            "op": "eq",
+            "right": {
+              "const": 4
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "bitand": [
+                {
+                  "fact": "response_auth"
+                },
+                {
+                  "const": 4
+                }
+              ]
+            },
+            "op": "eq",
+            "right": {
+              "const": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "pairing_continued"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "request_iocap"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "response_iocap"
+        },
+        "op": "in",
+        "right": {
+          "const": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "any": [
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_numeric_comparison"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_numeric_comparison"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 0
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 1
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_numeric_comparison"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 2
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_passkey"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 3
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_just_works"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "response_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "request_iocap"
+                },
+                "op": "eq",
+                "right": {
+                  "const": 4
+                }
+              }
+            },
+            {
+              "fact_compare": {
+                "left": {
+                  "fact": "method"
+                },
+                "op": "eq",
+                "right": {
+                  "const": "sc_numeric_comparison"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "any": [
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_numeric_comparison"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_numeric_comparison"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 0
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_numeric_comparison"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_passkey"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_just_works"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "response_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "request_iocap"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": 4
+                  }
+                }
+              },
+              {
+                "fact_compare": {
+                  "left": {
+                    "fact": "method"
+                  },
+                  "op": "eq",
+                  "right": {
+                    "const": "sc_numeric_comparison"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 25,
+      "printed_page": 2313,
+      "support_printed_pages": [
+        2313,
+        2314
+      ]
+    },
+    "clause_text_sha256": "868b012471cd1f90d5b525c887ecbaf66010410d7a8d4b0f20cea64400c02ceb",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

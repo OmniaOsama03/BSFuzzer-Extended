@@ -1,0 +1,107 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-041",
+  "requirement_id": "REQ-R1-041",
+  "title": "New physical link after SMP timeout",
+  "description": "New attempt and physical-link identity independently established.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.4",
+    "page": 2339,
+    "source": "data/V5.0/SMP.txt:L2469-L2484",
+    "text": "A new Pairing process shall only be performed when a new physical link has been established."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timer"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_event"
+        },
+        "op": "eq",
+        "right": {
+          "const": "timeout"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "timer_elapsed_ms"
+        },
+        "op": "ge",
+        "right": {
+          "const": 30000
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "new_attempt"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "same_link"
+        },
+        "op": "eq",
+        "right": {
+          "const": false
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "same_link"
+          },
+          "op": "eq",
+          "right": {
+            "const": false
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 51,
+      "printed_page": 2339,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "a4ddad40dbf710c57cbf03a479f456ba568e79d536966c45b614ef891dc8fcca",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

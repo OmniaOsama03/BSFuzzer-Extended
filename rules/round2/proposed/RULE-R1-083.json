@@ -1,0 +1,107 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-083",
+  "requirement_id": "REQ-R1-083",
+  "title": "Identity Information SDU length",
+  "description": "Length of complete reassembled SMP SDU, including Code octet, excluding transport headers.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.6.4",
+    "page": 2353,
+    "source": "data/V5.0/SMP.txt:L3267-L3291",
+    "text": "Identity Resolving Key (16 octets)"
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "wire_pdu"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "dut_tx"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_command"
+        },
+        "op": "eq",
+        "right": {
+          "const": "identity_information"
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "wire_length"
+        },
+        "op": "eq",
+        "right": {
+          "const": 17
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "wire_length"
+          },
+          "op": "eq",
+          "right": {
+            "const": 17
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 66,
+      "printed_page": 2354
+    },
+    "clause_text_sha256": "87fdb3cee6b91c70311dcbc3a202b5c5425038fcbeda60b84fc7fabd7cbedc8d",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-026",
+  "requirement_id": "REQ-R1-026",
+  "title": "Fresh Just Works authentication nonce",
+  "description": "The generation ID must identify a fresh RNG invocation in this exact attempt/round, and selected ID must identify the origin of the nonce actually used. No comparison of raw random values or inference from repeated RF frames. Grades fresh generation, not RNG quality.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "2.3.5.6.2",
+    "page": 2319,
+    "source": "data/V5.0/SMP.txt:L1541-L1622",
+    "text": "This value is used to prevent replay attacks and must be freshly generated with each instantiation of the pairing protocol."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "nonce_use"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "role"
+        },
+        "op": "eq",
+        "right": {
+          "const": "responder"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "method"
+        },
+        "op": "eq",
+        "right": {
+          "const": "sc_just_works"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "nonce_use_observed"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope_complete"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "all": [
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "nonce_generated"
+            },
+            "op": "eq",
+            "right": {
+              "const": true
+            }
+          }
+        },
+        {
+          "fact_compare": {
+            "left": {
+              "fact": "nonce_generation_id"
+            },
+            "op": "eq",
+            "right": {
+              "fact": "selected_nonce_generation_id"
+            }
+          }
+        }
+      ]
+    },
+    "fail": {
+      "not": {
+        "all": [
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "nonce_generated"
+              },
+              "op": "eq",
+              "right": {
+                "const": true
+              }
+            }
+          },
+          {
+            "fact_compare": {
+              "left": {
+                "fact": "nonce_generation_id"
+              },
+              "op": "eq",
+              "right": {
+                "fact": "selected_nonce_generation_id"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage44-rule-completion",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 31,
+      "printed_page": 2319,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "fc8a2686c56cf5cca5f8574e037d35c67ed2397df325b37d24280972e24f8e3f",
+    "evidence_status": "synthetic_scoped_facts_only",
+    "scope_limit": "Only the independently instrumented subrequirement described; no new campaign evidence contract."
+  }
+}

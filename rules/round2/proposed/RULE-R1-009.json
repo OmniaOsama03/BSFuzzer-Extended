@@ -1,0 +1,96 @@
+{
+  "rule_format": "0.1",
+  "rule_id": "RULE-R1-009",
+  "requirement_id": "REQ-R1-009",
+  "title": "Restart phase following pairing failure",
+  "description": "Scope explicitly follows an earlier failed pairing; phase is first phase of later attempt.",
+  "spec": {
+    "version": "5.0",
+    "volume_part": "Vol 3, Part H",
+    "clause": "3.5.5",
+    "page": 2346,
+    "source": "data/V5.0/SMP.txt:L2830-L2935",
+    "text": "Any subsequent pairing procedure shall restart from the Pairing Feature Exchange phase."
+  },
+  "preconditions": [
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "scope"
+        },
+        "op": "eq",
+        "right": {
+          "const": "restart"
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "prior_pairing_failed"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    },
+    {
+      "fact_compare": {
+        "left": {
+          "fact": "new_attempt"
+        },
+        "op": "eq",
+        "right": {
+          "const": true
+        }
+      }
+    }
+  ],
+  "required_events": [],
+  "observation_requirements": [],
+  "verdict_conditions": {
+    "pass": {
+      "fact_compare": {
+        "left": {
+          "fact": "phase"
+        },
+        "op": "eq",
+        "right": {
+          "const": "feature_exchange"
+        }
+      }
+    },
+    "fail": {
+      "not": {
+        "fact_compare": {
+          "left": {
+            "fact": "phase"
+          },
+          "op": "eq",
+          "right": {
+            "const": "feature_exchange"
+          }
+        }
+      }
+    }
+  },
+  "status": "pending_review",
+  "review": {
+    "history": []
+  },
+  "provenance": {
+    "generated_by": "ChatGPT GPT-6.2 interactive AI-assisted construction",
+    "generated_on": "2026-12-04",
+    "pipeline": "stage42-round2",
+    "pdf_reference": {
+      "path": "data/Core_v5.0_SMP.pdf",
+      "sha256": "9fcc02f6cdcb3ecf3626888b9b5266912f2c3d18ceba1a0d8f0a843ee9a29fd8",
+      "pdf_page_1_based": 58,
+      "printed_page": 2346,
+      "anchor_check": "matched direct PDF text layer after whitespace and quotation-mark normalization"
+    },
+    "clause_text_sha256": "3325f6e8ce579ed6e1b8e9aa5b141f32237aeb36dc361f70c0dc68f0a598bad1",
+    "evidence_status": "synthetic_scoped_facts_only"
+  }
+}
