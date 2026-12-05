@@ -112,6 +112,8 @@ def group_metrics(rows):
             'evidence_classes':dict(Counter(r['evidence_class'] for r in labeled)),
             'all_eligible_labeled':compare(labeled),'common_evidence_labeled':compare(common),
             'common_both_definitive_sensitivity_only':compare(both),
+            'native_llm_before_identity_guard_sensitivity_only':measure([(r['label'],r.get('llm_native_mapped_verdict',r['llm_verdict'])) for r in labeled]),
+            'common_native_llm_before_identity_guard_sensitivity_only':measure([(r['label'],r.get('llm_native_mapped_verdict',r['llm_verdict'])) for r in common]),
             'tester_input_validity_counts':dict(Counter(r['tester_input_validity'] for r in labeled))}
 
 
@@ -148,6 +150,8 @@ def load_mappings(path,predictions):
                 r['raw_output']==p['raw'].get('raw_output'),'mapping raw output mismatch')
         require(p['raw'].get('status')=='parsed' and p['verdict']=='INCONCLUSIVE',
                 'mapping cannot overwrite definitive verdict or error')
+        require(p.get('output_identity',{}).get('status') in (None,'matched','not_required_for_fixture'),
+                'mapping cannot repair an unbound response')
         require(r['verdict'] in ('PASS','FAIL','UNRESOLVED'),'invalid mapping verdict')
         if r['verdict']!='UNRESOLVED':
             require(all(isinstance(r[k],str) and r[k].strip() for k in ('reviewer','rationale')),'blinded mapping metadata required')
@@ -197,6 +201,17 @@ def efficiency(rows,table):
     costs=[c for r in calls if (c:=measured_cost(r,table)) is not None]
     result['reported_token_cost_estimate_usd']=sum(costs) if costs else None
     result['cost_estimated_invocations']=len(costs)
+    transport=[r['llm']['raw'].get('pilot_transport_usage') for r in calls]
+    verified=[t for t in transport if t and t.get('accounting_reconciled') is True]
+    result['transport_accounting']={'invocations_reconciled':len(verified),'invocations':len(calls),
+        'observed_requests':sum(t['observed_requests'] for t in transport if t) if any(transport) else None,
+        'observed_embedding_requests':sum(t['embedding_requests'] for t in transport if t) if any(transport) else None,
+        'observed_total_tokens':sum(t['reported_total_tokens'] for t in transport if t) if any(transport) else None}
+    transport_costs=[t.get('observed_token_cost_usd') for t in verified]
+    result['audited_token_cost_estimate_usd']=None
+    if calls and len(verified)==len(calls) and all(v is not None for v in transport_costs):
+        result['audited_token_cost_estimate_usd']=sum(transport_costs)
+    result['transport_accounting']['cost_is_estimate_not_bill']=True
     return result
 
 
@@ -239,6 +254,9 @@ def score(run_dir,labels_path,out,*,mappings_path=None,price_path=None):
     heldout=manifest['partition']=='heldout'
     require(manifest['mode'] in ('live','mock') and (not heldout or manifest['mode']=='live'),
             'accuracy requires paired execution; held-out runs cannot be oracle-only/mock')
+    if heldout:
+        require(all(r['scope']['evidence_class']!='common_reviewed' or r['oracle'].get('primary_evidence_view')=='common_prompt' for r in raw),
+                'held-out common comparison requires corrected shared projection; regenerate predictions')
     labels=load_labels(labels_path,predictions,heldout)
     mappings=load_mappings(mappings_path,predictions); table=rates(price_path)
     joined=[]
@@ -251,6 +269,7 @@ def score(run_dir,labels_path,out,*,mappings_path=None,price_path=None):
               tester_input_validity=label['tester_input_validity'],confirmed_fault_id=label['confirmed_fault_id'],
               oracle_verdict=r['oracle']['verdict'],llm_verdict=llm,llm_guarded_verdict=guarded,
               llm_automatic_verdict=r['llm']['verdict'],llm_blind_mapping=key in mappings,
+              llm_native_mapped_verdict=r['llm'].get('native_mapped_verdict',r['llm']['verdict']),
               oracle_latency_ms=r['oracle']['latency_ms'],llm_latency_ms=r['llm']['latency_ms']))
     groups={'pooled_all':joined,
             'pooled_standalone_just_works_and_passkey':[r for r in joined if r['configuration']!='mixed']}
@@ -291,7 +310,7 @@ def score(run_dir,labels_path,out,*,mappings_path=None,price_path=None):
             'secondary_metric':'all eligible binary-labeled cases, including asymmetric evidence, as operational evaluation; not an isolated validator comparison',
             'common_evidence_binary_label_count':metrics['pooled_all']['common_evidence_labeled']['paired']['n'],
             'matched_comparison_has_labeled_cases':bool(metrics['pooled_all']['common_evidence_labeled']['paired']['n']),
-            'common_evidence_warning':'Common evidence is a researcher-reviewed scope declaration, not automatic verification; report separately from asymmetric cases.',
+            'common_evidence_warning':'New runs use a shared prompt-observation projection for real common-reviewed scopes. Objective equivalence still requires researcher review. Older runs do not establish this projection; report separately from asymmetric cases.',
             'fault_confirmation_warning':'Confirmed IDs are supplied by independent reviewer; counts are not automatic vulnerability claims.',
             'seed_ids_with_binary_labels':seed_counts,'five_seeds_per_present_configuration':all(len(v)==5 for v in seed_counts.values()),
             'same_fixed_seeds_across_present_configurations':len({tuple(v) for v in seed_counts.values()})==1,

@@ -116,7 +116,9 @@ def test_paired_pilot_actual_pipeline_mock_transport(tmp_path,monkeypatch):
         with httpx.Client(transport=httpx.MockTransport(handler)) as client:
             client.post('https://api.openai.com/v1/chat/completions')
         return {'status':'parsed','test_id':kwargs['source_id']+':'+str(line_no),
-                'raw_judgment':'Correct','usage':{'total_tokens':11,'successful_requests':1}}
+                'raw_judgment':'Correct','usage':{'total_tokens':11,'successful_requests':1},
+                'parsed_output':({'Mutation':record['mutation'],'actual_response':record['fuzz_result'],'Judgment':'Correct'}
+                    if record['fuzz_result'] is not None else {'Packet':record['mutation'],'Input':record['base_path'],'Output':record['outputs'],'Conclusion':'Correct'})}
     monkeypatch.setattr(Validation,'evaluate_one',agent)
     result=pilot.run_pilot(tmp_path,10,pilot.ROOT/'config/stage49_pilot_prices.json',live=True)
     assert result['cases']==6 and not result['accuracy_computed']

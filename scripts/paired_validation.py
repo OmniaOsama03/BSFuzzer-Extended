@@ -32,6 +32,7 @@ def parser():
     modes=a.add_mutually_exclusive_group(required=True)
     modes.add_argument('--live',action='store_true');modes.add_argument('--oracle-only',action='store_true')
     a.add_argument('--max-cases',type=int,help='required for live; must cover entire inventory')
+    a.add_argument('--max-api-requests',type=int,help='required positive transport request budget for live runs')
     a.add_argument('--retrieval-k',type=int,default=10);a.add_argument('--max-iterations',type=int,default=3)
     a.add_argument('--agent-timeout-seconds',type=int,default=90)
     a.add_argument('--development-inventory',type=Path,action='append',default=[],help='required for held-out runs; repeat for each development inventory')
@@ -58,9 +59,20 @@ def main(argv=None):
             prepare_labels(args.sources,args.field_rules,args.state_rules,args.scopes,args.out)
             print('LABEL TEMPLATE CREATED: independent ground truth must be completed without seeing predictions')
         elif args.command=='run':
-            rows=execute(args.sources,args.field_rules,args.state_rules,args.out,scopes_path=args.scopes,
-                         mode='live' if args.live else 'oracle_only',limit=args.max_cases,k=args.retrieval_k,
-                         iterations=args.max_iterations,timeout=args.agent_timeout_seconds,development_inventories=args.development_inventory)
+            settings=dict(scopes_path=args.scopes, mode='live' if args.live else 'oracle_only',
+                          limit=args.max_cases,k=args.retrieval_k,iterations=args.max_iterations,
+                          timeout=args.agent_timeout_seconds,development_inventories=args.development_inventory)
+            if args.live:
+                if args.max_api_requests is None or args.max_api_requests<1:
+                    raise ValueError('live run requires --max-api-requests with a positive budget')
+                from BSFuzz.srcs.Bug_Verification import Validation
+                from Comparison.pilot_usage import audited_execute
+                from scripts.stage49_verification import load_prices
+                prices,price_metadata=load_prices(ROOT/'config/stage49_pilot_prices.json')
+                rows=audited_execute(execute,Validation,args.sources,args.field_rules,args.state_rules,args.out,
+                    max_requests=args.max_api_requests,prices=prices,price_metadata=price_metadata,**settings)
+            else:
+                rows=execute(args.sources,args.field_rules,args.state_rules,args.out,**settings)
             print(f'RUN COMPLETE: {len(rows)} accounted cases; no accuracy computed; inspect coverage.json')
         else:
             report=score(args.run_dir,args.labels,args.out,mappings_path=args.llm_mappings,price_path=args.price_table)

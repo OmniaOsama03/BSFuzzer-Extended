@@ -24,7 +24,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'srcs'),str(ROOT/'scripts'),str(ROOT/'libs'),st
 from Comparison.inputs import (frozen_rules,load_cases,load_json,read_rows,write_json,write_rows,
                                file_hash,require,digest)
 from Comparison.runner import prepare,execute,make_output
-from Comparison.pilot_usage import TransportAudit,summarize
+from Comparison.pilot_usage import TransportAudit,summarize,reconcile
 from BSFuzz.srcs.Bug_Verification import Validation
 
 FIELD=ROOT/'result/log_file/Esp32/answer_result1_converted.json'
@@ -349,7 +349,7 @@ def load_prices(path):
     return prices,{'source':doc['source'],'date':doc['date'],'sha256':file_hash(path),'basis':'uncached standard token rates, estimate only'}
 
 
-def run_pilot(work, max_requests, prices_path=None, scopes=None, live=False):
+def run_pilot(work, max_requests, prices_path=None, scopes=None, live=False, output=None):
     cfg=work/'sources.json'
     cases=load_cases(cfg)
     require(len(cases)==6 and all(c['info']['partition']=='development' and not c['info']['synthetic'] for c in cases),
@@ -367,19 +367,16 @@ def run_pilot(work, max_requests, prices_path=None, scopes=None, live=False):
     def measured(*args,**kwargs):
         begin=len(audit.events);blocked=audit.blocked
         raw=original(*args,**kwargs)
+        audit.finalize()
         requests=audit.events[begin:]
         summary=summarize(requests,prices)
         summary['blocked_requests']=audit.blocked-blocked
-        callback=raw.get('usage') or {}
-        gen=[e for e in requests if e['kind']=='generation']
-        generation=summarize(gen)
-        comparable=bool(gen) and generation['all_observed_responses_reported_usage']
-        summary['callback_generation_tokens_match']=(callback.get('total_tokens')==generation['reported_total_tokens'] if comparable and type(callback.get('total_tokens')) is int else None)
-        summary['callback_generation_requests_match']=(callback.get('successful_requests')==len(gen) if comparable and type(callback.get('successful_requests')) is int else None)
+        audit.check_callback(summary,raw.get('usage') or {})
+        summary=reconcile(summary,raw.get('usage') or {})
         raw['pilot_transport_usage']=summary
         usage_rows.append({'test_id':raw.get('test_id'),'transport':summary,'events':requests})
         return raw
-    out=work/('live' if live else 'oracle_only')
+    out=output if output is not None else work/('live' if live else 'oracle_only')
     if live:
         # Only the outside wrapper is patched for this invocation. The original
         # function is called exactly once per invocation with its original args.
@@ -389,7 +386,9 @@ def run_pilot(work, max_requests, prices_path=None, scopes=None, live=False):
         rows=execute(cfg,FIELD,STATE,out,mode='oracle_only',scopes_path=scopes)
     write_rows(out/'transport_usage.jsonl',usage_rows)
     summary=summarize(audit.events,prices)
-    summary.update(blocked_requests=audit.blocked,request_budget=max_requests,price_metadata=price_meta)
+    summary.update(blocked_requests=audit.blocked,request_budget=max_requests,price_metadata=price_meta,
+                   sdk_clients_attached=audit.sdk_clients_attached,unobserved_callback_detected=audit.unobserved_callback_detected,
+                   all_invoked_cases_reconciled=bool(usage_rows) and all(x['transport']['accounting_reconciled'] for x in usage_rows))
     write_json(out/'transport_summary.json',summary)
     results=[evidence(case,row) for case,row in zip(cases,rows)]
     write_rows(out/'evidence_audit.jsonl',results)
@@ -439,7 +438,7 @@ def main(argv=None):
     a=sub.add_parser('plan');a.add_argument('--work',required=True,type=Path)
     a=sub.add_parser('jw');a.add_argument('--work',required=True,type=Path);a.add_argument('--serial',required=True,type=Path);a.add_argument('--ack-owned-jw-firmware',action='store_true')
     a=sub.add_parser('inventory');a.add_argument('--work',required=True,type=Path);a.add_argument('--campaign',required=True,type=Path)
-    a=sub.add_parser('pilot');a.add_argument('--work',required=True,type=Path);a.add_argument('--max-api-requests',type=int,default=40);a.add_argument('--prices',type=Path,default=ROOT/'config/stage49_pilot_prices.json');a.add_argument('--scopes',type=Path);a.add_argument('--live',action='store_true')
+    a=sub.add_parser('pilot');a.add_argument('--work',required=True,type=Path);a.add_argument('--max-api-requests',type=int,default=40);a.add_argument('--prices',type=Path,default=ROOT/'config/stage49_pilot_prices.json');a.add_argument('--scopes',type=Path);a.add_argument('--live',action='store_true');a.add_argument('--out',type=Path,help='new directory for a saved-trace replay')
     args=p.parse_args(argv);work=args.work.expanduser().resolve()
     try:
         require(work!=ROOT and ROOT not in work.parents,'work must be outside repository')
@@ -450,7 +449,7 @@ def main(argv=None):
             verify_plan(work)
             verify_jw_receipt(work)
             require((work/'inventory/prepare_summary.json').is_file(),'prepare inventory before pilot')
-            run_pilot(work,args.max_api_requests,args.prices,args.scopes,args.live)
+            run_pilot(work,args.max_api_requests,args.prices,args.scopes,args.live,args.out)
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.TimeoutExpired) as exc:
         print('STOP:',str(exc),file=sys.stderr);return 2
     return 0

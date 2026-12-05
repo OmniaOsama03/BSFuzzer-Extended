@@ -268,10 +268,13 @@ def test_live_entrypoint_with_nonoverlapping_heldout_inputs_and_mocked_original(
     held=recorded('held','heldout',6);scopes=reviewed_scopes(tmp_path,held)
     seen=[]
     def fake(record,number,**kwargs):
-        seen.append(record);return {'status':'parsed','raw_judgment':'Incorrect','raw_output':'fixture'}
+        seen.append(record);return {'status':'parsed','raw_judgment':'Incorrect','raw_output':'fixture',
+            'parsed_output':{'Mutation':record['mutation'],'actual_response':record['fuzz_result'],'Judgment':'Incorrect'}}
     monkeypatch.setattr(Validation,'evaluate_one',fake)
     rows=execute(held,FIELD,STATE,tmp_path/'run',scopes_path=scopes,mode='live',limit=1,
                  development_inventories=[tmp_path/'dev_inv'/'inventory.jsonl'])
     assert len(seen)==1 and rows[0]['oracle']['verdict']=='FAIL' and rows[0]['llm']['verdict']=='FAIL'
+    assert rows[0]['oracle']['primary_evidence_view']=='common_prompt'
+    assert rows[0]['llm']['output_identity']['status']=='matched'
     manifest=load_json(tmp_path/'run'/'run_manifest.json')
     assert manifest['partition']=='heldout' and manifest['ground_truth_read'] is False and len(manifest['development_inventory_hashes'])==1

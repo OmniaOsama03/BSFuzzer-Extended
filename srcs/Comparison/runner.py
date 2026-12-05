@@ -11,6 +11,7 @@ import time
 
 from Oracle.adapters.campaign_validation import validate_case
 from Oracle.evaluator import evaluate
+from .scope_audit import common_trace, candidates, output_identity, observed_context
 from BSFuzz.srcs.Bug_Verification import Validation
 from .inputs import (ROOT, digest, file_hash, require, load_json, read_rows, write_json,
                      write_rows, index_rows, frozen_rules, load_cases)
@@ -44,6 +45,7 @@ def prepare(config, field_rules, state_rules, out):
     inventory = [dict(c['info'], llm_reference=r, llm_input_available=c['llm_record'] is not None,
                       mutation=(c['trace'] or {}).get('mutation')) for c,r in zip(cases,references)]
     write_rows(out/'inventory.jsonl',inventory)
+    write_rows(out/'scope_candidates.jsonl',[candidates(c,r,rules,contracts) for c,r in zip(cases,references)])
     write_rows(out/'scope_template.jsonl',[_scope_template(c,r) for c,r in zip(cases,references)])
     write_json(out/'prepare_summary.json',{'format':'paired-inventory-1','case_count':len(cases),
                'counts_by_pairing':dict(Counter(c['info']['pairing'] for c in cases)),
@@ -92,6 +94,8 @@ def load_scopes(path, cases, references, rules, final):
             if s['evidence_class']=='common_reviewed':
                 require(c['trace'] is not None and c['llm_record'] is not None and ref['status']=='available',
                         'common evidence requires two usable views and original reference')
+                if not i['synthetic']:
+                    require(common_trace(c) is not None, 'common evidence projection unavailable: '+i['case_id'])
         require(not final or s['decision']!='pending','pending scope in held-out execution')
     return scopes
 
@@ -215,6 +219,7 @@ def _code_metadata(field_rules,state_rules):
     except (OSError,subprocess.CalledProcessError): revision,dirty=None,None
     return {'files':{str(p.relative_to(ROOT)):file_hash(p) for p in files},
             'reference_files':{'field':file_hash(field_rules),'state':file_hash(state_rules)},
+            'specification_scope_sha256':file_hash(ROOT/'rules/reviewed/specification_scope.json'),
             'llm_config':conf['llm'],'faiss_indexes':indexes,'dependencies':dependencies,
             'git_commit':revision,'git_dirty':dirty}
 
@@ -270,8 +275,15 @@ def coverage_summary(rows):
         for row in group:
             for rr in row['oracle']['raw'].get('rule_results',[]):
                 rule_counts.setdefault(rr['rule_id'],Counter())[rr['verdict']]+=1
-        result[name]={'cases':len(group),'target_verdicts':dict(Counter(r['oracle']['verdict'] for r in group)),
+        result[name]={'cases':len(group),'scope_decisions':dict(Counter(r['scope']['decision'] for r in group)),
+                      'reviewed_target_count':sum(r['scope']['decision']=='include' for r in group),
+                      'definitive_reviewed_target_count':sum(r['scope']['decision']=='include' and r['oracle']['verdict'] in ('PASS','FAIL') for r in group),
+                      'target_verdicts':dict(Counter(r['oracle']['verdict'] for r in group)),
                       'cases_with_any_definitive_rule_not_necessarily_target':sum(any(x['verdict'] in ('PASS','FAIL') for x in r['oracle']['raw'].get('rule_results',[])) for r in group),
+                      'cases_with_shared_projection':sum(r['oracle'].get('primary_evidence_view')=='common_prompt' or bool((r['oracle'].get('shared_diagnostic') or {}).get('rule_results')) for r in group),
+                      'cases_with_any_shared_definitive_rule_not_necessarily_target':sum(any(x['verdict'] in ('PASS','FAIL') for x in (r['oracle']['raw'] if r['oracle'].get('primary_evidence_view')=='common_prompt' else (r['oracle'].get('shared_diagnostic') or {})).get('rule_results',[])) for r in group),
+                      'actual_method_evidence':dict(Counter((r.get('observed_context') or {}).get('method','unknown') for r in group)),
+                      'llm_output_identity_statuses':dict(Counter(r['llm'].get('output_identity',{}).get('status','unavailable') for r in group)),
                       'per_rule_counts':{k:dict(v) for k,v in sorted(rule_counts.items())}}
     return result
 
@@ -317,9 +329,14 @@ def execute(config, field_rules, state_rules, out, *, scopes_path=None, mode='or
     with (out/'predictions.jsonl').open('x',encoding='utf-8') as f:
         for case,ref in zip(cases,refs):
             info=case['info']; scope=scopes[info['case_id']]
+            use_common=scope['evidence_class']=='common_reviewed' and not info['synthetic']
+            def run_shared():
+                shared=common_trace(case)
+                return (evaluate(shared,list(rules.values()),evidence_type='recorded',ruleset=ruleset)
+                        if shared is not None else {'rule_results':[],'errors':[],'unavailable':'no shared view'})
             start=time.perf_counter()
             try:
-                oracle=_oracle(case,rules,ruleset,contracts)
+                oracle=run_shared() if use_common else _oracle(case,rules,ruleset,contracts)
                 ov,oreason=aggregate_oracle(oracle,scope)
                 if case['trace'] is None:
                     ov,oreason='INCONCLUSIVE','no projected trace'
@@ -327,6 +344,13 @@ def execute(config, field_rules, state_rules, out, *, scopes_path=None, mode='or
                 oracle={'error':f'{type(exc).__name__}: {exc}','rule_results':[]}
                 ov,oreason='ERROR','oracle execution exception'
             oracle_ms=(time.perf_counter()-start)*1000
+            # Diagnostic evaluation is deliberately excluded from primary latency.
+            diagnostic=None
+            if not info['synthetic']:
+                try:
+                    diagnostic=_oracle(case,rules,ruleset,contracts) if use_common else run_shared()
+                except Exception as exc:
+                    diagnostic={'error':f'{type(exc).__name__}: {exc}','rule_results':[]}
             start=time.perf_counter()
             called=False
             if mode=='oracle_only': raw={'status':'not_run_oracle_only'}
@@ -343,17 +367,26 @@ def execute(config, field_rules, state_rules, out, *, scopes_path=None, mode='or
                 except Exception as exc:
                     raw={'status':'error','error':f'{type(exc).__name__}: {exc}'}
             llm_ms=(time.perf_counter()-start)*1000 if called else None
+            identity=output_identity(raw,case['llm_record']) if mode=='live' and not info['synthetic'] else {'status':'not_required_for_fixture'}
             lv,lreason=map_llm(raw,info['branch'])
-            absence=unproven_absence(case)
+            native_lv,native_reason=lv,lreason
+            if raw.get('status')=='parsed' and identity['status'] not in ('matched','not_required_for_fixture'):
+                lv,lreason='INCONCLUSIVE','response identity not established: '+identity['status']
+            absence=empty_observation(case) if use_common else unproven_absence(case)
             guarded='INCONCLUSIVE' if absence and lv in ('PASS','FAIL') else lv
             row={'case':info,'scope':scope,'scope_sha256':digest(scope),'reference_status':ref['status'],
-                 'oracle':{'verdict':ov,'reason':oreason,'latency_ms':oracle_ms,'raw':oracle},
+                 'oracle':{'verdict':ov,'reason':oreason,'latency_ms':oracle_ms,'raw':oracle,
+                           'primary_evidence_view':'common_prompt' if use_common else 'native_or_rich',
+                           'rich_diagnostic':diagnostic if use_common else None,
+                           'shared_diagnostic':diagnostic if not use_common else None},
                  'llm':{'verdict':lv,'guarded_verdict':guarded,'reason':lreason,'latency_ms':llm_ms,
+                        'native_mapped_verdict':native_lv,'native_mapping_reason':native_reason,
                         'invoked':called,'usage':_usage(raw),'uniform_generation_model_for_cost_estimate':uniform_pricing,'raw':raw,'raw_sha256':digest(raw),
-                        'incomplete_empty_observation':absence},'mode':mode}
+                        'incomplete_empty_observation':absence,'output_identity':identity},
+                 'observed_context':observed_context(case),'mode':mode}
             f.write(json.dumps(row,sort_keys=True,allow_nan=False)+'\n');f.flush()
             predictions.append(row)
-            if raw.get('status')=='parsed' and lv=='INCONCLUSIVE':
+            if raw.get('status')=='parsed' and lv=='INCONCLUSIVE' and identity['status'] in ('matched','not_required_for_fixture'):
                 mapping_rows.append({'case_id':info['case_id'],'raw_sha256':digest(raw),'raw_judgment':raw.get('raw_judgment'),
                                      'raw_output':raw.get('raw_output'),'verdict':'UNRESOLVED','reviewer':'','rationale':''})
             labels.append(label_template(case,scope))

@@ -73,6 +73,6 @@ def load_rules(directory):
         seen_ids[rule["rule_id"]] = name
         admitted.append(rule)
         used.append(name)
-        digest.update(name.encode("utf-8") + b"\0" + raw + b"\0")
+        digest.update(name.encode("utf-8") + b"\0" + raw.replace(b"\r\n", b"\n") + b"\0")
     admitted.sort(key=lambda r: r["rule_id"])
     return LoadResult(admitted, rejected, {"files": used, "sha256": digest.hexdigest()})
