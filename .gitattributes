@@ -1,0 +1,15 @@
+# Canonical LF for text, including hash-checked XML and specification extracts.
+* text=auto eol=lf
+# Preserve the existing vendored CRLF file exactly (not a source change).
+libs/aalpy/oracles/PacOracle.py -text
+# Preserve binary artifacts byte-for-byte.
+*.pdf binary
+*.pcap binary
+*.pcapng binary
+*.faiss binary
+*.pkl binary
+*.pyc binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
