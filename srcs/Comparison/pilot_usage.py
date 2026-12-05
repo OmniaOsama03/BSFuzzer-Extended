@@ -26,6 +26,19 @@ def endpoint(request):
             '/v1/responses':'generation'}.get(path)
 
 
+def http_backends():
+    """Support both the legacy and the native OpenAI 3.x HTTP backends."""
+    import httpx
+    modules = [httpx]
+    try:
+        import httpx2
+    except ImportError:
+        pass
+    else:
+        modules.append(httpx2)
+    return modules
+
+
 class TransportAudit:
     """Observe actual HTTPX clients, including clients owned by OpenAI SDK.
 
@@ -65,7 +78,7 @@ class TransportAudit:
 
     def finalize(self):
         """Called after SDK invocation returns; do not read streaming bodies."""
-        import httpx
+        unread = tuple(module.ResponseNotRead for module in http_backends())
         for response,event in self._responses:
             if not 200 <= response.status_code < 300:
                 event['usage_status']='non_success_response'
@@ -82,7 +95,7 @@ class TransportAudit:
                 total=nonnegative_int(u.get('total_tokens'))
                 event.update(input_tokens=i,output_tokens=o,total_tokens=total)
                 event['usage_status']='reported' if i is not None and o is not None and total is not None and i+o==total and event['model'] else 'incomplete'
-            except (ValueError,TypeError,KeyError,httpx.ResponseNotRead):
+            except (ValueError,TypeError,KeyError) + unread:
                 event['usage_status']='unread_or_unparseable_response'
         self._responses.clear()
         for event in self._pending.values():
@@ -97,9 +110,10 @@ class TransportAudit:
 
     def attach(self,client):
         """Attach to the actual SDK-owned client, restoring hooks on exit."""
-        import httpx
-        if not isinstance(client,httpx.Client):
-            raise UsageBudgetExceeded('unsupported OpenAI SDK HTTP client; request blocked')
+        if not isinstance(client, tuple(module.Client for module in http_backends())):
+            self.blocked += 1
+            name = type(client).__module__ + '.' + type(client).__qualname__
+            raise UsageBudgetExceeded('unsupported OpenAI SDK HTTP client '+name+'; request blocked')
         if id(client) in self._attached: return
         hooks={k:list(v) for k,v in client.event_hooks.items()}
         def request_hook(request):
@@ -116,26 +130,35 @@ class TransportAudit:
 
     @contextmanager
     def observe(self):
-        import httpx
         from contextlib import ExitStack
-        original=httpx.Client._send_single_request
         audit=self
-        def send(client,request,*args,**kwargs):
-            if id(client) in audit._attached:
-                return original(client,request,*args,**kwargs)
-            event=audit._request(request)
-            try:
-                response=original(client,request,*args,**kwargs)
-                audit._response(response,event)
-                return response
-            except BaseException:
-                event['usage_status']='transport_exception'; raise
+        def wrap_send(original):
+            def send(client,request,*args,**kwargs):
+                if id(client) in audit._attached:
+                    return original(client,request,*args,**kwargs)
+                event=audit._request(request)
+                try:
+                    response=original(client,request,*args,**kwargs)
+                    audit._response(response,event)
+                    return response
+                except BaseException:
+                    event['usage_status']='transport_exception'; raise
+            return send
         async def async_block(*args,**kwargs):
             audit.blocked+=1
             raise UsageBudgetExceeded('asynchronous request path not audited')
         with ExitStack() as stack:
-            stack.enter_context(patch.object(httpx.Client,'_send_single_request',send))
-            stack.enter_context(patch.object(httpx.AsyncClient,'send',async_block))
+            seen=set()
+            backends=http_backends()
+            originals={module.Client:module.Client._send_single_request for module in backends}
+            for module in backends:
+                if module.Client not in seen:
+                    stack.enter_context(patch.object(module.Client,'_send_single_request',
+                        wrap_send(originals[module.Client])))
+                    seen.add(module.Client)
+                if module.AsyncClient not in seen:
+                    stack.enter_context(patch.object(module.AsyncClient,'send',async_block))
+                    seen.add(module.AsyncClient)
             try:
                 from openai._base_client import SyncAPIClient
             except ImportError:
@@ -221,29 +244,50 @@ def audited_execute(execute, validation, config, field_rules, state_rules, out, 
 
 
 def sdk_smoke():
-    """Real installed synchronous SDK, fake HTTP responses, zero network/API.
+    """Default SDK and LangChain clients, mock transport, no external network.
 
-    Deliberately exercise both endpoint types and verify the budget before
-    letting the operator start a paid replay. Requires installed OpenAI SDK.
+    Unlike the previous test, never inject a legacy HTTPX client into the SDK.
+    Exercise the same default client construction as the validator, including
+    embeddings. Network calls outside the mock fail closed.
     """
-    import httpx
+    import socket
+    from contextlib import ExitStack
     from openai import OpenAI
-    def fake(request):
-        if endpoint(request)=='embedding':
-            return httpx.Response(200,json={'object':'list','model':'text-embedding-3-small',
-                'data':[{'object':'embedding','index':0,'embedding':[0.0,1.0]}],
-                'usage':{'prompt_tokens':5,'total_tokens':5}})
-        if endpoint(request)=='generation':
-            return httpx.Response(200,json={'id':'fixture','object':'chat.completion','created':1,
-                'model':'gpt-4.1-mini','choices':[{'index':0,'message':{'role':'assistant','content':'fixture'},'finish_reason':'stop'}],
-                'usage':{'prompt_tokens':7,'completion_tokens':2,'total_tokens':9}})
-        raise AssertionError('unexpected mock request')
+    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+    key='offline-test-only'
+    url='https://api.openai.com/v1'
+    def fake_for(module):
+        def fake(transport, request):
+            if endpoint(request)=='embedding':
+                return module.Response(200,request=request,json={'object':'list','model':'text-embedding-3-small',
+                    'data':[{'object':'embedding','index':0,'embedding':[0.0,1.0]}],
+                    'usage':{'prompt_tokens':5,'total_tokens':5}})
+            if endpoint(request)=='generation':
+                return module.Response(200,request=request,json={'id':'fixture','object':'chat.completion','created':1,
+                    'model':'gpt-4.1-mini','choices':[{'index':0,'message':{'role':'assistant','content':'fixture'},'finish_reason':'stop'}],
+                    'usage':{'prompt_tokens':7,'completion_tokens':2,'total_tokens':9}})
+            raise AssertionError('unexpected mock request')
+        return fake
+    def no_network(*args,**kwargs):
+        raise AssertionError('network forbidden in SDK smoke test')
     audit=TransportAudit(2)
-    with httpx.Client(transport=httpx.MockTransport(fake)) as client:
+    with ExitStack() as stack:
+        for name in ('connect','connect_ex'):
+            stack.enter_context(patch.object(socket.socket,name,no_network))
+        stack.enter_context(patch.object(socket,'getaddrinfo',no_network))
+        seen=set()
+        for module in http_backends():
+            if module.HTTPTransport not in seen:
+                stack.enter_context(patch.object(module.HTTPTransport,'handle_request',fake_for(module)))
+                seen.add(module.HTTPTransport)
+        sdk=stack.enter_context(OpenAI(api_key=key,base_url=url,max_retries=0))
+        backend=type(sdk._client).__module__+'.'+type(sdk._client).__qualname__
         with audit.observe():
-            sdk=OpenAI(api_key='offline-test-only',base_url='https://api.openai.com/v1',http_client=client,max_retries=0)
-            sdk.chat.completions.create(model='gpt-4.1-mini',messages=[{'role':'user','content':'offline fixture'}])
-            sdk.embeddings.create(model='text-embedding-3-small',input='offline fixture')
+            chat=ChatOpenAI(model='gpt-4.1-mini',api_key=key,base_url=url,max_retries=0)
+            embeddings=OpenAIEmbeddings(model='text-embedding-3-small',api_key=key,base_url=url,
+                                      max_retries=0,check_embedding_ctx_length=False)
+            assert chat.invoke('offline fixture').content=='fixture'
+            assert embeddings.embed_query('offline fixture')==[0.0,1.0]
             try:
                 sdk.embeddings.create(model='text-embedding-3-small',input='budget check')
             except Exception:
@@ -252,5 +296,6 @@ def sdk_smoke():
     s=summarize(audit.events)
     if not (s['generation_requests']==1 and s['embedding_requests']==1 and s['reported_total_tokens']==14
             and audit.blocked==1 and audit.sdk_clients_attached>=1 and s['all_observed_responses_reported_usage']):
-        raise RuntimeError('installed SDK audit self-test failed')
-    return dict(s,blocked_requests=audit.blocked,sdk_clients_attached=audit.sdk_clients_attached,network_used=False)
+        raise RuntimeError('installed SDK / LangChain audit self-test failed')
+    return dict(s,blocked_requests=audit.blocked,sdk_clients_attached=audit.sdk_clients_attached,
+                default_sdk_client=backend,langchain_default_clients_tested=True,network_used=False)

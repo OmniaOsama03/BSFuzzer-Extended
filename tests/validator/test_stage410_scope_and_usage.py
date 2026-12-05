@@ -125,3 +125,35 @@ def test_missing_transport_cannot_claim_success_or_zero_cost():
     audit.check_callback(summary,{'successful_requests':1})
     assert audit.unobserved_callback_detected
     with pytest.raises(UsageBudgetExceeded):audit._request(httpx.Request('POST','https://api.openai.com/v1/embeddings'))
+
+
+
+def test_unknown_sdk_client_counts_blocked():
+    audit=TransportAudit(2)
+    with pytest.raises(UsageBudgetExceeded, match='builtins.object'):
+        audit.attach(object())
+    assert audit.blocked==1 and not audit.events
+
+
+def test_optional_native_backend_registered(monkeypatch):
+    # The local environment may not install HTTPX2. Exercise registration with
+    # a distinct client class; the installed SDK smoke tests the native library.
+    import Comparison.pilot_usage as usage
+    class NativeClient(httpx.Client):
+        pass
+    class NativeAsyncClient(httpx.AsyncClient):
+        pass
+    native=ModuleType('httpx2');native.Client=NativeClient;native.AsyncClient=NativeAsyncClient
+    native.ResponseNotRead=httpx.ResponseNotRead
+    monkeypatch.setitem(sys.modules,'httpx2',native)
+    assert native in usage.http_backends()
+    audit=TransportAudit(1)
+    with NativeClient(transport=httpx.MockTransport(lambda req: httpx.Response(200,json={
+            'model':'fixture','usage':{'prompt_tokens':1,'completion_tokens':2,'total_tokens':3}}))) as client:
+        with audit.observe():
+            audit.attach(client)
+            client.post('https://api.openai.com/v1/chat/completions')
+            with pytest.raises(UsageBudgetExceeded):
+                client.post('https://api.openai.com/v1/chat/completions')
+    assert len(audit.events)==1 and audit.blocked==1
+    assert summarize(audit.events)['reported_total_tokens']==3
