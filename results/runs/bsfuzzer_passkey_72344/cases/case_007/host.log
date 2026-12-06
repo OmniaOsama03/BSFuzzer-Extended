@@ -1,0 +1,266 @@
+STAGE 3.3.8 BSFUZZER INTEGRATED PASSKEY EXECUTION
+{
+  "manifest": "/home/omnia03/cosc723_supplementary_20261206/experiment/runs/bsfuzzer_passkey_72344/plan/case_007.json",
+  "manifest_sha256": "1d57b63f3ef65533e2ec0a2a1c3d6d36d38c3fe007edb29a6208e65580bde446",
+  "case_count": 1,
+  "cases": [
+    {
+      "position": 1,
+      "kind": "field",
+      "target": "confirm",
+      "original_seed_index": 87,
+      "round": 10,
+      "continuation": "stop",
+      "case": "stage338_confirm_87_10",
+      "xml_path": "/home/omnia03/BSFuzzer-Supplementary/data/sem_seed/merged_augmented.xml",
+      "xml_sha256": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11",
+      "followup": false,
+      "seed_index_1_based": 87,
+      "status": "READY_OFFLINE_ONLY"
+    }
+  ],
+  "policies": {
+    "sources": "original_reviewed_seeds_only",
+    "ordering": "exact_manifest_order",
+    "no_hidden_generation": true,
+    "field_prerequisites": "Stage3.2_strict",
+    "state_prerequisites": "fresh_link_only_90_eligible",
+    "crypto_repair": false,
+    "unknown_state": "stop_no_guess",
+    "continuation": "explicit_target_specific_only",
+    "manual_device_identity_event_between_cases": false,
+    "stage339_evidence_mode": "serial_file",
+    "coverage": "NOT_COMPUTED",
+    "spec_verdict": "NOT_EVALUATED",
+    "baseline_JustWorks": "UNMODIFIED",
+    "final_stochastic_experiment": "NOT_AUTHORIZED"
+  }
+}
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+FUZZ_SESSION_LOOP=ACTIVE
+FUZZ_SESSION_CLASS=Fuzz_Session
+CAMPAIGN_DIR=/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133212894900Z
+STAGE 3.3.4 EXPLICIT ONE-MUTATION PLAN
+{
+  "target": "confirm",
+  "round_1_based": 10,
+  "original_mutation": [
+    "pairing_confirm_pkt",
+    "SM_Confirm",
+    "confirm",
+    "00000000000000000000000000000001"
+  ],
+  "seed_evidence": {
+    "selection": "original_canonical_field_position",
+    "planner_candidate_index": 2169,
+    "planner_xml_precheck": "xml_precheck_ok",
+    "planner_execution_authorized": false
+  },
+  "active_xml_precheck": "ready",
+  "xml": {
+    "path": "/home/omnia03/BSFuzzer-Supplementary/data/sem_seed/merged_augmented.xml",
+    "sha256": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11",
+    "selection": "explicit_development_override"
+  },
+  "policy": {
+    "case_count": 1,
+    "prefix": "Stage32_strict_response_required",
+    "seed": "exact_original_bytes_no_padding_or_truncation",
+    "on_wrong_state": "no_mutation_send",
+    "post_mutation": "no_suffix_no_recovery_no_retransmit",
+    "encrypted_phase3": "not_applicable",
+    "phase3_limit": "not_applicable",
+    "state_mutation_mapping": "still_not_approved_or_enabled",
+    "mutation_execution": "application_driver_send_not_air_delivery_proof",
+    "device_verdict": "requires_separate_SMP_spec_and_device_evidence",
+    "final_campaign": "not_enabled",
+    "phase3_followup_address_enabled": false,
+    "confirm_followup_random_enabled": false
+  }
+}
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+RUN_DIR=/home/omnia03/bsfuzzer_verification/stage334_one_mutation_20261206T133214182635Z
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 45:a2:b1:f0:96:db (TxAdd=1)
+Advertiser Address:  45:a2:b1:f0:96:db
+config_file:  /home/omnia03/BSFuzzer-Supplementary/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  d1:77:a0:1d:0b:02
+Advertiser Address:  45:a2:b1:f0:96:db
+-----------------Pre Start-----------------
+Master Address:  d1:77:a0:1d:0b:02
+Advertiser Address:  45:a2:b1:f0:96:db
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_VERSION_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_SLAVE_FEATURE_REQ
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0x5acde5
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_SLAVE_FEATURE_REQ
+###[ LL_SLAVE_FEATURE_REQ ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0x5acde5
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_SLAVE_FEATURE_REQ
+###[ LL_SLAVE_FEATURE_REQ ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_SLAVE_FEATURE_REQ
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_FEATURE_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_RSP
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0xeb4fa0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0xeb4fa0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_FEATURE_RSP
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_LENGTH_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_RSP
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+###[ BT4LE ]### 
+  access_addr= 0xcd115cfe
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_LENGTH_RSP
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Request
+5e57159a9872e7cb4275b08cbecadcce52d01513038749901bf4085c78f6fe18
+aed8a9cc63fd6c3e8c37dfa7bdffef59bed425cb795664d7a707448148461efc
+d815a7f5a8d56eee5d517540fdd2c0cdcee20d3ebe2882b8a36badf26392fe6f
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Public_Key
+device_public_key_x 119e2bed929a736213a74403faefeac326eee80a9589c0713556f59b5a8d2aae
+device_public_key_y 49c863294948eae5e59bbb24192880473ed5d2e773a7e7f2bd0de904ac229024
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd adbdc73cd52797229d829a4a533310a0
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 2db67384f42478e15819bd28d1de29ad
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd cd6bced1c9ad90b94083f0bd34c7a7cb
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd a0d8088b20828f3fa0809fc06bb65eae
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 1631b68c642300c9425fc0ec57339a12
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 1cee29f98d90981b6c24ff795c2448f4
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd e182c3e9a9e21eec14dfc3a2c0d35fff
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 38c9977220d4269ec5b5a3567fb10dce
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 9bc5d0f10e9d526145188e4a243dbee3
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 74b4b917ac1c2e9e70e78e6a0470e50b
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 387509b5ff52131bdbafdd6657cfcf44
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 468fd143d7225a4e967662fe5c1cb6c1
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd c846bc31080e93ea2817978086c4fb4d
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 7595a6de56f869aa097c99d78b08d464
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 62e3a9ebddd9bccd312126d4f7487e3c
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 3be1b670dea3c859de8a753df92ad75c
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 246ecd12a2be46e684230f5786cad6d6
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd e4458d4099d17f2bc67a35531bbeb5b5
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+PROBE_RESULT=/home/omnia03/bsfuzzer_verification/stage334_one_mutation_20261206T133214182635Z/probe_result.json
+status: observation_recorded
+stage: observation_finished
+prefix_verified_rounds: 9
+mutation_transmission: attempted
+device_observation: matching_link_traffic_only_no_definitive_verdict
+error_reason: None
+No spec verdict, vulnerability, or air delivery claimed.
+GATE: CASE 1 HOST PASS + SERIAL FILE IDENTITY CORRELATED
+CAMPAIGN_SUMMARY=/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133212894900Z/summary.json
+GATE: FUZZ_SESSION_CAMPAIGN_HOST_CHECKS_PASSED; DEVICE EVIDENCE MAY BE UNVERIFIED
+No authenticated state coverage, RF delivery, specification compliance or vulnerability claim.

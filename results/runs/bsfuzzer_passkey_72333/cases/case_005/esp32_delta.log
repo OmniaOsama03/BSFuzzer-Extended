@@ -1,0 +1,29 @@
+W (529999) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xD52D33512148
+W (530009) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (530009) BT_BTM: Deleting unpaired device D5:2D:33:51:21:48
+I (530019) SEC_GATTS_DEMO: Disconnected, remote d5:2d:33:51:21:48, reason 0x8
+W (530019) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: d52d33512148
+W (530029) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: d52d33512148
+I (530039) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr d5:2d:33:51:21:48
+I (530049) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (530059) SEC_GATTS_DEMO: Bonded devices number 3
+I (530059) SEC_GATTS_DEMO: [0] addr_type 1, addr c7:58:65:f0:52:e3
+I (530069) SEC_GATTS_DEMO: [1] addr_type 1, addr d2:b1:68:ad:df:c7
+I (530069) SEC_GATTS_DEMO: [2] addr_type 1, addr d6:53:48:df:bf:c8
+I (530099) SEC_GATTS_DEMO: Advertising start successfully
+I (535039) SEC_GATTS_DEMO: Connected, conn_id 0, remote eb:6c:0d:d0:ef:73
+W (535039) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (535549) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (536829) BT_SMP: Commitment check fails
+
+W (536839) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 81, role=peripheral, BDA:0xEB6C0DD0EF73
+W (536839) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (536849) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: eb6c0dd0ef73
+I (536859) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr eb:6c:0d:d0:ef:73
+I (536869) SEC_GATTS_DEMO: Pairing failed, reason 0x51
+I (536879) SEC_GATTS_DEMO: Bonded devices number 3
+I (536879) SEC_GATTS_DEMO: [0] addr_type 1, addr c7:58:65:f0:52:e3
+I (536879) SEC_GATTS_DEMO: [1] addr_type 1, addr d2:b1:68:ad:df:c7
+I (536889) SEC_GATTS_DEMO: [2] addr_type 1, addr d6:53:48:df:bf:c8

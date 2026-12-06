@@ -1,0 +1,40 @@
+{
+  "number": 57,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "direct_llm",
+    "seed": 72322,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "direct_llm:72322:state:50",
+    "occurrence": 50,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_length_req_pkt",
+      "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_req_pkt,ll_length_rsp_pkt,ll_length_req_pkt,ll_length_rsp_pkt"
+    },
+    "payload": {
+      "target": "ll_length_req_pkt",
+      "steps": [
+        "ll_version_ind_pkt",
+        "ll_feature_req_pkt",
+        "ll_length_req_pkt",
+        "smp_pairing_request_pkt",
+        "ll_length_req_pkt",
+        "ll_length_rsp_pkt",
+        "ll_length_req_pkt",
+        "ll_length_rsp_pkt"
+      ]
+    },
+    "case_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+  "normalized_definition_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+  "execution_actions_sha256": "ec669085ff9539246c01219d8c18e151f1636838e94ec4ca693ac872bb40ee4e"
+}

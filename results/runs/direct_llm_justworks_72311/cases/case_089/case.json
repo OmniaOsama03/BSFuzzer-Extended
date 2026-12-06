@@ -1,0 +1,36 @@
+{
+  "number": 89,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "direct_llm",
+    "seed": 72311,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "direct_llm:72311:state:15",
+    "occurrence": 15,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_slave_feature_req_pkt",
+      "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,ll_slave_feature_req_pkt"
+    },
+    "payload": {
+      "target": "ll_slave_feature_req_pkt",
+      "steps": [
+        "ll_version_ind_pkt",
+        "ll_feature_req_pkt",
+        "ll_length_req_pkt",
+        "ll_slave_feature_req_pkt"
+      ]
+    },
+    "case_sha256": "7351f865bc5b7bd5ee485ba84097675d7cfc64fb252ad2d854277c3d9a589bee",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "7351f865bc5b7bd5ee485ba84097675d7cfc64fb252ad2d854277c3d9a589bee",
+  "normalized_definition_sha256": "7351f865bc5b7bd5ee485ba84097675d7cfc64fb252ad2d854277c3d9a589bee",
+  "execution_actions_sha256": "d23578c30434ec2ecd466a5669ffc58bcd2c4dc17c5942a8ecffeea9bb2b109f"
+}

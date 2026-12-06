@@ -1,0 +1,46 @@
+{
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "started": true,
+    "grace_seconds": 15.0
+  },
+  "serial_receipt": {
+    "raw_bytes": 333,
+    "complete_line_bytes": 333,
+    "serial_start": {
+      "device": 58,
+      "inode": 17,
+      "offset": 3336953,
+      "tail_sha256": "85f6c15cb1be51f7f9809d074d1bd16a882aa22c965bb81a82b199f3f3950446",
+      "at_line_boundary": true
+    },
+    "raw_sha256": "48e7f40f8bf6f3b532c4c37452ace213a95caef8c71f3751a5f1b0502a4fc96f",
+    "complete_lines_sha256": "48e7f40f8bf6f3b532c4c37452ace213a95caef8c71f3751a5f1b0502a4fc96f"
+  },
+  "serial_error": null,
+  "outcome": {
+    "status": "completed",
+    "attempted": true,
+    "inner_started": true,
+    "device_identity": "unverified",
+    "source": "/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T110604653773Z",
+    "probe_sha256": "2b3458ec3b460740b0b7c1391a134beacb709e400f972a51825be4c202201f59",
+    "coverage": null,
+    "native_host_coverage": null,
+    "reason": "device application states unavailable: expected exactly one same-central connection",
+    "child_artifacts": {
+      "directory": "/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T110604653773Z",
+      "manifest_sha256": "3ffd4c5612314de8675ddd9fe6e0081738158eb2d4d75ef945b21893e01aad68",
+      "events_sha256": "3323646a3b7b374856fcb43d918a78b3f6d58a74c8914b9e858f06644d80ff7f",
+      "summary_sha256": "af112fb44a089806ea86c37a463dd53d729f3405dadd924ded3f707f671b7213"
+    }
+  },
+  "end_offset_ns": 863018034350,
+  "files": {
+    "esp32_complete_lines.log": "48e7f40f8bf6f3b532c4c37452ace213a95caef8c71f3751a5f1b0502a4fc96f",
+    "esp32_delta.log": "48e7f40f8bf6f3b532c4c37452ace213a95caef8c71f3751a5f1b0502a4fc96f",
+    "host.log": "115f1d7b0cc444c36eda5ec61b6fc29ab41dada9850cae4c2f60524ed7d4e259",
+    "started.json": "83f83f43248266c4a600160a8d4e1770fe566b171c28397f2f80135d3d5de84e"
+  }
+}

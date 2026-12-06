@@ -1,0 +1,7 @@
+{
+  "hardware": "ESP32 DevKit and nRF52840 USB dongle; ESP-IDF 5.5.6",
+  "jw_firmware": "4fb735f8b2c8eb4490ce5f7a358a63a02e86e311a9fb831e20c6915ff2adcbc8",
+  "passkey_firmware": "fa1136719188c8f1daa41c738aed31ddd86bbd8698399dbfd630842eb43d191d",
+  "reset_bond_policy": "Stage 5.6 supplementary design (disclosed, post hoc; reported alongside the frozen Stage 5.5 results, never instead of them). Group campaigns by firmware. At the start of each firmware batch, erase the whole ESP32 flash (removing all bonds), write the recorded firmware build and verify it. Before every campaign the ESP32 serial log must end in advertising; otherwise press EN once and log the reset in operator_notes.txt. Reference pairing check before every campaign as in Stage 5.5.",
+  "reviewer": "Omnia and Salwa"
+}

@@ -1,0 +1,33 @@
+W (345509) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xE3BA99AB7D76
+W (345519) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (345519) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (345529) BT_BTM: Deleting unpaired device E3:BA:99:AB:7D:76
+I (345529) SEC_GATTS_DEMO: Disconnected, remote e3:ba:99:ab:7d:76, reason 0x8
+W (345539) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: e3ba99ab7d76
+W (345549) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: e3ba99ab7d76
+I (345559) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr e3:ba:99:ab:7d:76
+I (345569) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (345579) SEC_GATTS_DEMO: Bonded devices number 5
+I (345579) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (345579) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (345589) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (345589) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (345599) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8
+I (345619) SEC_GATTS_DEMO: Advertising start successfully
+I (363499) SEC_GATTS_DEMO: Connected, conn_id 0, remote f1:61:f9:e5:c4:a5
+W (379549) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xF161F9E5C4A5
+W (379559) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (379559) BT_BTM: Deleting unpaired device F1:61:F9:E5:C4:A5
+I (379569) SEC_GATTS_DEMO: Disconnected, remote f1:61:f9:e5:c4:a5, reason 0x0
+W (379569) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: f161f9e5c4a5
+W (379579) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: f161f9e5c4a5
+I (379589) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr f1:61:f9:e5:c4:a5
+I (379599) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (379609) SEC_GATTS_DEMO: Bonded devices number 5
+I (379609) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (379619) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (379619) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (379629) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (379629) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8
+I (379659) SEC_GATTS_DEMO: Advertising start successfully

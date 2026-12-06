@@ -1,0 +1,39 @@
+W (436419) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xD3CB5FE082DB
+W (436419) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (436419) BT_BTM: Deleting unpaired device D3:CB:5F:E0:82:DB
+I (436429) SEC_GATTS_DEMO: Disconnected, remote d3:cb:5f:e0:82:db, reason 0x8
+W (436439) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: d3cb5fe082db
+W (436439) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: d3cb5fe082db
+I (436459) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr d3:cb:5f:e0:82:db
+I (436459) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (436469) SEC_GATTS_DEMO: Bonded devices number 5
+I (436469) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (436479) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (436489) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (436489) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (436499) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8
+I (436519) SEC_GATTS_DEMO: Advertising start successfully
+W (440859) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (440859) BT_BTM: Deleting unpaired device E7:79:55:D7:D7:D0
+W (441219) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (441219) BT_BTM: Deleting unpaired device E7:79:55:D7:D7:D0
+I (441939) SEC_GATTS_DEMO: Connected, conn_id 0, remote e7:79:55:d7:d7:d0
+W (441939) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (448989) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xE77955D7D7D0
+W (448989) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (448999) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (448999) BT_BTM: Deleting unpaired device E7:79:55:D7:D7:D0
+I (449009) SEC_GATTS_DEMO: Disconnected, remote e7:79:55:d7:d7:d0, reason 0x8
+W (449009) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: e77955d7d7d0
+W (449019) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: e77955d7d7d0
+I (449029) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr e7:79:55:d7:d7:d0
+I (449039) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (449049) SEC_GATTS_DEMO: Bonded devices number 5
+I (449049) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (449059) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (449059) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (449069) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (449079) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8
+I (449099) SEC_GATTS_DEMO: Advertising start successfully

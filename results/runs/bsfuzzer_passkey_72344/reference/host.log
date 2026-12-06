@@ -1,0 +1,5670 @@
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+STAGE 3.2 REFERENCE PAIRING PLAN
+{
+  "test_kind": "unmutated_sc_passkey_full_host_sequence",
+  "prefix_tokens": 46,
+  "verification_stages": [
+    "20 f4 rounds",
+    "peer f6 DHKey Check",
+    "LL_ENC_REQ/RSP",
+    "encrypted LL_START_ENC_REQ/RSP",
+    "negotiated responder and initiator Phase 3 key messages",
+    "ESP32 AUTH_CMPL success: external verification required"
+  ],
+  "intentionally_unchanged": [
+    "Pairing Request key masks (0x0f/0x0f)",
+    "original mutation seeds",
+    "original Just Works path",
+    "original LLM/Oracle"
+  ],
+  "scope": "development_reference_pairing_not_fuzzing_or_bonding_proof"
+}
+RUN_DIR=/home/omnia03/bsfuzzer_verification/stage32_pairing_20261206T132845Z
+ESP32: keep the Windows serial monitor open for this exact pairing attempt.
+Do not upload raw PCAP, key file, or terminal logs to GitHub.
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 45:a2:b1:f0:96:db (TxAdd=1)
+Advertiser Address:  45:a2:b1:f0:96:db
+config_file:  /home/omnia03/BSFuzzer-Supplementary/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  e0:07:00:c8:4a:7b
+Advertiser Address:  45:a2:b1:f0:96:db
+-----------------Pre Start-----------------
+Master Address:  e0:07:00:c8:4a:7b
+Advertiser Address:  45:a2:b1:f0:96:db
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_VERSION_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_SLAVE_FEATURE_REQ
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5acde5
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_SLAVE_FEATURE_REQ
+###[ LL_SLAVE_FEATURE_REQ ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5acde5
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_SLAVE_FEATURE_REQ
+###[ LL_SLAVE_FEATURE_REQ ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_SLAVE_FEATURE_REQ
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_FEATURE_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_RSP
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0xeb4fa0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0xeb4fa0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_FEATURE_RSP
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_LENGTH_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_RSP
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_LENGTH_RSP
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Request
+dfa00855b2225486ca8d9ddfddee09fd7946c9bf058d36031e51a0123c868ff4
+33793e52e8a1daf282924035e271959eae0d4805907b3b183ae91c157852b609
+363f2f9b653a479ccf01f271c86f727fbe307cd08ebcc6bd45892e93ff2df694
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Public_Key
+device_public_key_x 1f0a549fbd28feff810bec7c4d9d9b5ac6e81de2ddf0731e578dca0c79bffdc9
+device_public_key_y 4b0ae91299e248c0c155c9c9eb31453399a3a8cf6e7a9912f3b7966ae95fa350
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 3351401eda41f72c549a7b8523a48a35
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 6da87e403fc19e3ab255ca288ce64018
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd b9b64073153d0f3e21ffb5f6e2ac2b13
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 9dcfdc18fe0a90a26a98d57511053d84
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd e86be0f291f22a5fa91586be9ea4ed50
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 14f61501a8f9636c567f8086f584463a
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 71cb8d2705ebe17378a40f92a6be9ae8
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 1eb6ff89c1d6e5114de6b91b15673aff
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 5496c12b50b0a8c3737ef836ff4e09d2
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 82bd662193d0542e3cb581fca6275fd6
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 09a54a3f367f4b7f57d3089fde11590e
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 6a8d64804e690e47e19cc6b202a35067
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd f03477eaf70d6cb368b0cdf1e4d9674e
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 85ce6c1bb5681386461df56f13c6bf47
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 8dbccb56e8c016cc04fe7dfb0a4e12c4
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd e7e609845ade9ddd7ea15ce674bbf1d2
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 74f5a77f9e0d07232eb76441ec0c5dc6
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 67532bb3e4e59cf2dc1b0d891ded7cee
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 37069358986bff41c1dfe3304859c94d
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 13a2c40a5b6e9f33300d568ccb396756
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 2d6345e13f56d9678d913aaccd2ce3c5
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 2a4798ae6bc2d04e235741428b8aa9fa
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd eab661caefa5944aa455c1140716251c
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd dcc09fceae827144f9aa418f06b5992d
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd c114dee3a6b14a36b11e04161ecb1d3d
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 49d4da6737d9a278a8c945348266b92d
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd dcb1ff50d84a4de0747e833c5cd2304f
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 52b4736eda4f0f77460095bb12b7f203
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd b13716154c6275ae1728781f1f8883f6
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd eb58973d48b64116f44603a6129cc426
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 3766ea999c617bbbe0a75b65e53067f4
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd dcf6d6d2172d93e708647835489244f9
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd ee84665c859af28f276bfdabffec0fc3
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd f09cd97926cf1b2421792f17b6b61ce1
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd d39e5860e0bad7084ef1e1171a69e646
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 0ae7dccd7fc18fb966dd2f3409e2c430
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 65f6536d75da60a7d566337e21252d72
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 2e7605777ce95fc80196875c55c4f711
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+mrnd 5f45456b943afeea38d40cfcca3302d6
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+srnd 27a7fa1c9d735d9970ef79219b7ea822
+w e8ba94dcfb4ec87599761b8b5c3088f7c34bd25dbd0b0bd943794980a3fbb08c
+n1 d60233cafc0cd438eafe3a946b45455f
+n2 22a87e9b2179ef70995d739d1cfaa727
+iocap 2d0002
+r 0000000000000000000000000001e240
+a1 01e00700c84a7b
+a2 0145a2b1f096db
+dhkey_check 5fb530556f51d525e3576336ffd37ded
+calculate_DHKey
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_DHKey_Check
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_ENC_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_ENC_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_ENC_RSP
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x4ea331
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 13
+###[ BTLE_CTRL ]### 
+        opcode    = LL_ENC_RSP
+###[ LL_ENC_RSP ]### 
+           skds      = 0x5f23265d4537ce8a
+           ivs       = 0xdb08bf52
+
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_START_ENC_REQ
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x6ebb29
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 1
+###[ BTLE_CTRL ]### 
+        opcode    = LL_START_ENC_REQ
+###[ LL_START_ENC_REQ ]### 
+
+ltk c19ac4584fdc8510ffddb9318883790b
+skd acb48b052f86f2e38ace37455d26235f
+sk a94eda2eb6bf7090719988beede0288b
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x4ea331
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 13
+###[ BTLE_CTRL ]### 
+        opcode    = LL_ENC_RSP
+###[ LL_ENC_RSP ]### 
+           skds      = 0x5f23265d4537ce8a
+           ivs       = 0xdb08bf52
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x6ebb29
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = control
+     len       = 1
+###[ BTLE_CTRL ]### 
+        opcode    = LL_START_ENC_REQ
+###[ LL_START_ENC_REQ ]### 
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_ENC_RSP|LL_START_ENC_REQ
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_START_ENC_RSP
+aaaaaaaaaaa+Encrypted
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / Raw
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / Raw
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x6f36e
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 5
+###[ BTLE_CTRL ]### 
+        opcode    = 59
+###[ Raw ]### 
+           load      = '\\x9b\\xd2դ'
+
+[35mRX <--- BTLE / BTLE_DATA / L2CAP_Hdr / Raw
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0xacd1ea
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 1
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 25
+###[ L2CAP header ]### 
+        len       = 45548
+        cid       = 30746
+###[ Raw ]### 
+           load      = '\\xce\\xe3\\xdb?\x01\x06.\\x8d;J-\\x93\x19\x07x[**\\xfb_\\xca'
+
+[35mRX <--- BTLE / BTLE_DATA / L2CAP_Hdr / Raw
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x94a7c0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = start
+     len       = 16
+###[ L2CAP header ]### 
+        len       = 59807
+        cid       = 46364
+###[ Raw ]### 
+           load      = '[\\xc3\\xde\\xfa\\1l\\x9d\x1b8\\xc9x'
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 1
+###[ BTLE_CTRL ]### 
+        opcode    = LL_START_ENC_RSP
+###[ LL_START_ENC_RSP ]### 
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 1
+###[ BTLE_CTRL ]### 
+        opcode    = LL_START_ENC_RSP
+###[ LL_START_ENC_RSP ]### 
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 1
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 21
+###[ L2CAP header ]### 
+        len       = 17
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 8
+###[ Identity Information ]### 
+              irk       = '\x00ד\\xd3\\xff\x1ch\x07\\xfa]\\xffF]\\xcbF\\xec'
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 1
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 21
+###[ L2CAP header ]### 
+        len       = 17
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 8
+###[ Identity Information ]### 
+              irk       = '\x00ד\\xd3\\xff\x1ch\x07\\xfa]\\xffF]\\xcbF\\xec'
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = start
+     len       = 12
+###[ L2CAP header ]### 
+        len       = 8
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 9
+###[ Identity Address Information ]### 
+              atype     = public
+              address   = 8c:94:df:52:a4:26
+
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x0
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = start
+     len       = 12
+###[ L2CAP header ]### 
+        len       = 8
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 9
+###[ Identity Address Information ]### 
+              atype     = public
+              address   = 8c:94:df:52:a4:26
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|L2CAP_Hdr|LL_START_ENC_RSP|SM_Hdr|SM_Identity_Address_Information|SM_Identity_Information
+aaaaaaaaaaa+Encrypted
+aaaaaaaaaaa+Encrypted
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5e1291
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = continue
+     len       = 0
+
+aaaaaaaaaaa+Encrypted
+--------decrypted packet---------
+###[ BT4LE ]### 
+  access_addr= 0x540beae6
+  crc       = 0x5ec23f
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 1
+     NESN      = 0
+     LLID      = continue
+     len       = 0
+
+
+FULL PAIRING HOST CHECKPOINTS
+status: host_complete_device_unverified
+stage: host_exchange_completed
+rounds_verified: 20
+responder_dhkey_verified: True
+encryption_verified: True
+phase3_host_observed: True
+device_authentication_verified: False
+error_reason: None
+HOST_RESULT=/home/omnia03/bsfuzzer_verification/stage32_pairing_20261206T132845Z/host_result.json
+HOST STAGES COMPLETE; pairing/bonding NOT YET PROVEN.
+Check ESP32 monitor for SAME central address and:
+Pairing successfully, auth_mode ESP_LE_AUTH_REQ_SC_MITM_BOND

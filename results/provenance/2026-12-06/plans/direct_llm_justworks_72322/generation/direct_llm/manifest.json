@@ -1,0 +1,80 @@
+{
+  "format": "generation-run-1",
+  "partition": "development",
+  "generator": "direct_llm",
+  "seed": 72322,
+  "pairing": "just_works",
+  "scope": {
+    "scope": "jw_early_development_v1",
+    "configured_pairing": "just_works",
+    "field_packet": "pairing_request_pkt",
+    "field_layer": "SM_Pairing_Request",
+    "field_width_bits": {
+      "iocap": 8,
+      "oob": 8,
+      "authentication": 8,
+      "max_key_size": 8,
+      "initiator_key_distribution": 8,
+      "responder_key_distribution": 8
+    },
+    "base_path": [
+      "ll_version_ind_pkt",
+      "ll_feature_req_pkt",
+      "ll_length_req_pkt",
+      "smp_pairing_request_pkt"
+    ],
+    "state_packets": [
+      "ll_channel_map_req_pkt",
+      "ll_connection_param_req_pkt",
+      "ll_connection_param_rsp_pkt",
+      "ll_connection_update_ind_pkt",
+      "ll_feature_req_pkt",
+      "ll_feature_rsp_pkt",
+      "ll_length_req_pkt",
+      "ll_length_rsp_pkt",
+      "ll_ping_req_pkt",
+      "ll_ping_rsp_pkt",
+      "ll_reject_ind_ext_pkt",
+      "ll_reject_ind_pkt",
+      "ll_slave_feature_req_pkt",
+      "ll_terminate_ind_pkt",
+      "ll_unknown_rsp_pkt",
+      "ll_version_ind_pkt",
+      "smp_pairing_failed_pkt",
+      "smp_pairing_request_pkt",
+      "smp_security_request_pkt"
+    ],
+    "max_state_steps": 20,
+    "limitations": "Static early-state screen reused from Stage 3; not verified JW execution. Field comparison development scope is six request payload bytes only."
+  },
+  "scope_checks": {
+    "xml_sha256_raw": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11",
+    "xml_sha256_canonical_lf": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11",
+    "fuzzer_sha256": "24b10aabcc601b79d72adb8199ef78b39b043b6119bb60fabdedcb5139036094"
+  },
+  "started_utc": "2026-12-06T09:02:38.601104+00:00",
+  "repository_commit": "7398bdd5f4848d169cb36083f47d3005180204cc",
+  "python_version": "3.11.8",
+  "sdk_versions": {
+    "openai": "3.49.0",
+    "httpx": "0.28.1",
+    "httpx2": "2.16.0"
+  },
+  "source_sha256": {
+    "srcs/Generation/candidates.py": "6e5fad0b44774e4d8e007ff6e30edf4a560542c27c30d5c3d88bcea45ef4a66f",
+    "srcs/Generation/generators.py": "52519c9faa3ddb2ef8572581e6e6c5c747b462cc8ac5125235a7144448e3745c",
+    "scripts/stage5_generate.py": "3d9f2878c587e347e7cc4533c1363ef4bbbd18bd58b0b3fb9ce4656bd35d1952",
+    "srcs/Send_Packet/passkey_state_probe.py": "ab5227961b5a84a61345b3d48e2a476cafcbba335fd424b83974f409551d52aa",
+    "srcs/Comparison/pilot_usage.py": "1929694d739c0c3ec8fb1c138a6a8b1f1e9e87ca6ddd1eb4090e6f4799cdb1c3",
+    "config/stage49_pilot_prices.json": "480ae99392e04a7d8b03ce8e9e66733682c5a6b306e8d60c0d627baa6b44db11"
+  },
+  "requested": {
+    "field": 50,
+    "state": 50
+  },
+  "live_api": true,
+  "max_api_requests": 2,
+  "llm_provider_seed_sent": false,
+  "hardware_run": false,
+  "final_evaluation": false
+}

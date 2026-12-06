@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "status_meaning": "Pipeline status, not candidate validity or fulfillment of requested counts.",
+  "partition": "development",
+  "generator": "direct_llm",
+  "scope": "jw_early_development_v1",
+  "seed": 72333,
+  "branch_counts": {
+    "field": {
+      "proposed": 51,
+      "status_counts": {
+        "static_eligible": 50,
+        "over_budget": 1
+      },
+      "reason_counts": {
+        "within_development_scope": 50,
+        "beyond_requested_branch_count": 1
+      },
+      "static_eligible": 50,
+      "duplicate_exact_eligible_occurrences": 0,
+      "requested": 50,
+      "within_budget_proposed": 50,
+      "unfilled_slots": 0,
+      "exact_requested_count": false
+    },
+    "state": {
+      "proposed": 52,
+      "status_counts": {
+        "static_eligible": 46,
+        "ineligible": 4,
+        "over_budget": 2
+      },
+      "reason_counts": {
+        "within_development_scope": 46,
+        "seed_continues_after_terminating_or_link_changing_control": 4,
+        "beyond_requested_branch_count": 2
+      },
+      "static_eligible": 46,
+      "duplicate_exact_eligible_occurrences": 1,
+      "requested": 50,
+      "within_budget_proposed": 50,
+      "unfilled_slots": 0,
+      "exact_requested_count": false
+    }
+  },
+  "generation_or_import_elapsed_seconds": 40.93324560600013,
+  "details": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "temperature": 1.0,
+    "transport": {
+      "observed_requests": 2,
+      "generation_requests": 2,
+      "embedding_requests": 0,
+      "responses_with_missing_usage": 0,
+      "generation_total_tokens": 3397,
+      "reported_input_tokens": 479,
+      "reported_output_tokens": 2918,
+      "reported_total_tokens": 3397,
+      "all_observed_responses_reported_usage": true,
+      "priced_requests": 2,
+      "observed_token_cost_usd": 0.004860400000000001,
+      "priced_subset_cost_usd": 0.004860400000000001,
+      "billing_certified": false,
+      "request_budget": 2,
+      "blocked_requests": 0,
+      "sdk_clients_attached": 1,
+      "price_source": "OpenAI model pages: https://developers.openai.com/api/docs/models/gpt-4.1-mini ; https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "price_date": "2026-12-04",
+      "usage_verified": true
+    },
+    "provider_sampling_reproducible": false,
+    "request_receipts": [
+      {
+        "branch": "field",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 51,
+        "sdk_usage": {
+          "input_tokens": 172,
+          "output_tokens": 1125,
+          "total_tokens": 1297
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_7bc09ac2cdd9412d817f132138de975e",
+        "elapsed_seconds": 15.91597966700283,
+        "observed_requests": 1
+      },
+      {
+        "branch": "state",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 52,
+        "sdk_usage": {
+          "input_tokens": 307,
+          "output_tokens": 1793,
+          "total_tokens": 2100
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_cdcc53a77d134849b534d160a62ceedf",
+        "elapsed_seconds": 24.130929389000812,
+        "observed_requests": 1
+      }
+    ]
+  },
+  "execution_authorized": false,
+  "started_hardware_cases": 0,
+  "accuracy_computed": false,
+  "artifact_sha256": {
+    "candidates.jsonl": "76e494b5de1c6a5229d1db657183866b7ea4ed0de0ea785be2386bf26bd2a878",
+    "field_receipt.json": "d31547c73967c6a95ba94b42bb67c43f607c49dc86fc59beb8c294a602587925",
+    "field_response.json": "bc628906e837a82ec9e413bb18051f189081dc73498354eaadbc42f952518038",
+    "legacy_preview.json": "0b8b59ef169c2e4424f9721859763052948f2422dbb49919648ec560a87b7cb4",
+    "manifest.json": "42f5a67c865a4e0596c4acc7557c7076688314f15f1c8a43efcd7c7a6223a603",
+    "requests.json": "f137f74cbe85111991801d419a0717cfa04201061243d8a8a317e3a42ea73ab7",
+    "state_receipt.json": "4cb874cddf2c55b8e41b196c49e9f9f61947f89de0473aeae339052926176927",
+    "state_response.json": "c19c8380826be177637c9780c5aa042c514344a38466fb9bb44686d43fb0424e",
+    "transport_summary.json": "9d934646fcd7a5867ca557ab2a7201fb4702062932565205e0e60e3779fedb67",
+    "transport_usage.json": "15e6920f080fcf70e631e10fbdb43e4db6afe621aee102eb77fa2a58c72f98b4"
+  }
+}

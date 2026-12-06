@@ -1,0 +1,27 @@
+W (139389) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xFAF5DEAD2110
+W (139389) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (139399) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (139399) BT_BTM: Deleting unpaired device FA:F5:DE:AD:21:10
+I (139409) SEC_GATTS_DEMO: Disconnected, remote fa:f5:de:ad:21:10, reason 0x8
+W (139419) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: faf5dead2110
+W (139419) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: faf5dead2110
+I (139439) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr fa:f5:de:ad:21:10
+I (139449) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (139449) SEC_GATTS_DEMO: Bonded devices number 1
+I (139459) SEC_GATTS_DEMO: [0] addr_type 1, addr d6:53:48:df:bf:c8
+I (139479) SEC_GATTS_DEMO: Advertising start successfully
+I (140279) SEC_GATTS_DEMO: Connected, conn_id 0, remote e8:bd:b4:98:c1:6d
+W (140279) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (140789) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (141419) BT_SMP: Commitment check fails
+
+W (141419) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 81, role=peripheral, BDA:0xE8BDB498C16D
+W (141419) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (141429) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: e8bdb498c16d
+I (141439) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr e8:bd:b4:98:c1:6d
+I (141449) SEC_GATTS_DEMO: Pairing failed, reason 0x51
+I (141459) SEC_GATTS_DEMO: Bonded devices number 1
+I (141459) SEC_GATTS_DEMO: [0] addr_type 1, addr d6:53:48:df:bf:c8

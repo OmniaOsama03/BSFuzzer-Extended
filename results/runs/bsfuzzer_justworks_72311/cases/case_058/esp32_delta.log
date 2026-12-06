@@ -1,0 +1,23 @@
+W (711650) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (711650) BT_BTM: Deleting unpaired device A7:1E:84:C1:AB:71
+W (712760) BT_SMP: Rcvd from the peer cmd 0x01 with Bonding_Flags value (0x02)                           out of range).
+
+W (712770) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 87, role=peripheral, BDA:0xA71E84C1AB71
+I (712780) SEC_GATTS_DEMO: Connected, conn_id 0, remote a7:1e:84:c1:ab:71
+W (712780) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: a71e84c1ab71
+W (712790) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: a71e84c1ab71
+I (712800) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr a7:1e:84:c1:ab:71
+I (712810) SEC_GATTS_DEMO: Pairing failed, reason 0x57
+I (712820) SEC_GATTS_DEMO: Bonded devices number 1
+I (712820) SEC_GATTS_DEMO: [0] addr_type 1, addr c2:91:7b:34:8a:15
+W (712980) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xA71E84C1AB71
+W (712980) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (712990) BT_BTM: Deleting unpaired device A7:1E:84:C1:AB:71
+I (712990) SEC_GATTS_DEMO: Disconnected, remote a7:1e:84:c1:ab:71, reason 0x0
+W (713000) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: a71e84c1ab71
+W (713010) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: a71e84c1ab71
+I (713020) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr a7:1e:84:c1:ab:71
+I (713030) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (713040) SEC_GATTS_DEMO: Bonded devices number 1
+I (713040) SEC_GATTS_DEMO: [0] addr_type 1, addr c2:91:7b:34:8a:15
+I (713060) SEC_GATTS_DEMO: Advertising start successfully

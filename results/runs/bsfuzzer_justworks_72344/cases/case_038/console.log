@@ -1,0 +1,35 @@
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 6d:47:20:17:ce:50 (TxAdd=1)
+Advertiser Address:  6d:47:20:17:ce:50
+config_file:  /home/omnia03/BSFuzzer-Supplementary/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  9e:5e:14:25:b0:a3
+Advertiser Address:  6d:47:20:17:ce:50
+-----------------Pre Start-----------------
+Master Address:  bb:41:ee:0a:ec:a3
+Advertiser Address:  6d:47:20:17:ce:50
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_UNKNOWN_RSP
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_UNKNOWN_RSP
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_REJECT_EXT_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_REJECT_EXT_IND
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_REJECT_EXT_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_REJECT_EXT_IND
+-----------------Post Start-----------------
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+-----------------Post End-----------------
+--------------mutations------------------
+(ll_unknown_rsp_pkt),(ll_reject_ind_ext_pkt),(ll_reject_ind_ext_pkt)
+--------------outputs------------------
+(empty),(empty),(empty)
+--------------packet_name------------------
+ll_reject_ind_ext_pkt

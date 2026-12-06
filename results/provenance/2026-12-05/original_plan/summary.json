@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "kind": "stage33_1_read_only_planning_not_execution",
+  "generated_utc": "20261205T131513270686Z",
+  "input_sha256": {
+    "config/semfuzz_config.json": "e4fc9a7ca46d26ef001ee98697a8c778232be7fce7160e853fbc1b3fd5160f82",
+    "srcs/Test_Seq_Generation/SemFuzz.py": "24b10aabcc601b79d72adb8199ef78b39b043b6119bb60fabdedcb5139036094",
+    "srcs/Send_Packet/passkey_complete.py": "e2a0d42bc7d12de8b837aa063848d7bcd9010ccd5662fdc4b09ab75df25d51f2",
+    "srcs/Send_Packet/passkey_prefix.py": "7a21a34bab445f6483965b8a8b90cfca4dc0a4292fb6d712dcae7cec80b07862",
+    "srcs/Config_File/Esp32/config.py": "a4fc09d8ff184a72a74eb202b124c13d371793a21800d1b75ebba32b534b4345",
+    "data/sem_seed/grok/field_semseed_parse_deduplicated.json": "df81b2908320fd8e70d62c2b7b027a41db0156cd7393881a61a04eee4333e4d9",
+    "data/sem_seed/grok/state_seed_sc_parsed.json": "6da58cbc43b98367cc32350d52fe37ceccb3d9b7c4f26c5ee69b70b3893b6c1a",
+    "data/sem_seed/merged_augmented.xml": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11"
+  },
+  "xml_selection": "explicit_cli_override",
+  "xml_path_used": "/home/omnia03/BSFuzzer-Extended/data/sem_seed/merged_augmented.xml",
+  "canonical_steps": 49,
+  "reference_prefix_steps": 46,
+  "canonical_tokens": [
+    "ll_version_ind_pkt",
+    "ll_feature_req_pkt",
+    "ll_length_req_pkt",
+    "smp_pairing_request_pkt",
+    "smp_pairing_public_key_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_confirm_pkt",
+    "smp_pairing_random_pkt",
+    "smp_pairing_dhkey_check_pkt",
+    "ll_enc_req_pkt",
+    "ll_start_enc_rsp_pkt",
+    "ll_pause_enc_req_pkt"
+  ],
+  "field_occurrences": 4149,
+  "unique_field_seed_entries_for_scheduled_packets": 558,
+  "field_by_selected_packet": {
+    "pairing_confirm_pkt": 1880,
+    "pairing_dhkey_check_pkt": 97,
+    "pairing_public_key_pkt": 106,
+    "pairing_random_pkt": 1900,
+    "pairing_request_pkt": 166
+  },
+  "xml_prechecks": {
+    "value_exceeds_xml_width": 923,
+    "xml_precheck_ok": 3226
+  },
+  "state_seed_sequences": 350,
+  "state_exact_canonical_prefixes": 0,
+  "unscheduled_packet_inventory": [
+    {
+      "packet": "connect_req",
+      "seed_entries": 196,
+      "category": "other_not_scheduled",
+      "execution_authorized": false
+    },
+    {
+      "packet": "encryption_information_pkt",
+      "seed_entries": 97,
+      "category": "later_smp_possible_phase3",
+      "execution_authorized": false
+    },
+    {
+      "packet": "identity_address_information_pkt",
+      "seed_entries": 105,
+      "category": "later_smp_possible_phase3",
+      "execution_authorized": false
+    },
+    {
+      "packet": "identity_information_pkt",
+      "seed_entries": 96,
+      "category": "later_smp_possible_phase3",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_channel_map_req_pkt",
+      "seed_entries": 86,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_connection_param_req_pkt",
+      "seed_entries": 182,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_connection_param_rsp_pkt",
+      "seed_entries": 189,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_connection_update_ind_pkt",
+      "seed_entries": 129,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_enc_req_pkt",
+      "seed_entries": 109,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_enc_rsp_pkt",
+      "seed_entries": 81,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_feature_req_pkt",
+      "seed_entries": 72,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_feature_rsp_pkt",
+      "seed_entries": 70,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_length_req_pkt",
+      "seed_entries": 105,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_length_rsp_pkt",
+      "seed_entries": 103,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_pause_enc_req_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_pause_enc_rsp_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_ping_req_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_ping_rsp_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_reject_ind_ext_pkt",
+      "seed_entries": 83,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_reject_ind_pkt",
+      "seed_entries": 68,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_slave_feature_req_pkt",
+      "seed_entries": 72,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_start_enc_req_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_start_enc_rsp_pkt",
+      "seed_entries": 58,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_terminate_ind_pkt",
+      "seed_entries": 67,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_unknown_rsp_pkt",
+      "seed_entries": 66,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "ll_version_ind_pkt",
+      "seed_entries": 95,
+      "category": "link_layer_not_in_active_field_loop",
+      "execution_authorized": false
+    },
+    {
+      "packet": "master_identification_pkt",
+      "seed_entries": 109,
+      "category": "later_smp_possible_phase3",
+      "execution_authorized": false
+    },
+    {
+      "packet": "pairing_failed_pkt",
+      "seed_entries": 100,
+      "category": "other_not_scheduled",
+      "execution_authorized": false
+    },
+    {
+      "packet": "pairing_keypress_notification_pkt",
+      "seed_entries": 97,
+      "category": "other_not_scheduled",
+      "execution_authorized": false
+    },
+    {
+      "packet": "scan_req",
+      "seed_entries": 50,
+      "category": "other_not_scheduled",
+      "execution_authorized": false
+    },
+    {
+      "packet": "security_request_pkt",
+      "seed_entries": 96,
+      "category": "other_not_scheduled",
+      "execution_authorized": false
+    },
+    {
+      "packet": "signing_information_pkt",
+      "seed_entries": 94,
+      "category": "later_smp_possible_phase3",
+      "execution_authorized": false
+    }
+  ],
+  "hard_limits": [
+    "No mutations transmitted, transformed, generated, selected, or skipped by this script.",
+    "Mapping is diagnostic only; no injection schedule, continuation policy, cryptographic policy, or coverage denominator approved.",
+    "XML checks are static metadata checks; not evidence of execution.",
+    "State sequences require manual semantic mapping; no automatic insertion point is inferred.",
+    "Phase 3 and LL seeds are inventory only; no coverage claim.",
+    "The current canonical path ends in LL tokens, not negotiated encrypted Phase 3 SMP distribution.",
+    "No security verdict or vulnerability label is generated."
+  ]
+}

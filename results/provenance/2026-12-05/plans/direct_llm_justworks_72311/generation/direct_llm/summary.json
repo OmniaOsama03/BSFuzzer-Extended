@@ -1,0 +1,116 @@
+{
+  "status": "completed",
+  "status_meaning": "Pipeline status, not candidate validity or fulfillment of requested counts.",
+  "partition": "development",
+  "generator": "direct_llm",
+  "scope": "jw_early_development_v1",
+  "seed": 72311,
+  "branch_counts": {
+    "field": {
+      "proposed": 50,
+      "status_counts": {
+        "static_eligible": 50
+      },
+      "reason_counts": {
+        "within_development_scope": 50
+      },
+      "static_eligible": 50,
+      "duplicate_exact_eligible_occurrences": 0,
+      "requested": 50,
+      "within_budget_proposed": 50,
+      "unfilled_slots": 0,
+      "exact_requested_count": true
+    },
+    "state": {
+      "proposed": 49,
+      "status_counts": {
+        "static_eligible": 49
+      },
+      "reason_counts": {
+        "within_development_scope": 49
+      },
+      "static_eligible": 49,
+      "duplicate_exact_eligible_occurrences": 1,
+      "requested": 50,
+      "within_budget_proposed": 49,
+      "unfilled_slots": 1,
+      "exact_requested_count": false
+    }
+  },
+  "generation_or_import_elapsed_seconds": 35.09279232699919,
+  "details": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "temperature": 1.0,
+    "transport": {
+      "observed_requests": 2,
+      "generation_requests": 2,
+      "embedding_requests": 0,
+      "responses_with_missing_usage": 0,
+      "generation_total_tokens": 3457,
+      "reported_input_tokens": 479,
+      "reported_output_tokens": 2978,
+      "reported_total_tokens": 3457,
+      "all_observed_responses_reported_usage": true,
+      "priced_requests": 2,
+      "observed_token_cost_usd": 0.0049564000000000006,
+      "priced_subset_cost_usd": 0.0049564000000000006,
+      "billing_certified": false,
+      "request_budget": 2,
+      "blocked_requests": 0,
+      "sdk_clients_attached": 1,
+      "price_source": "OpenAI model pages: https://developers.openai.com/api/docs/models/gpt-4.1-mini ; https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "price_date": "2026-12-04",
+      "usage_verified": true
+    },
+    "provider_sampling_reproducible": false,
+    "request_receipts": [
+      {
+        "branch": "field",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 50,
+        "sdk_usage": {
+          "input_tokens": 172,
+          "output_tokens": 1103,
+          "total_tokens": 1275
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_f88b5ffefbb742e6bbc63d2c587040e7",
+        "elapsed_seconds": 13.75641897499736,
+        "observed_requests": 1
+      },
+      {
+        "branch": "state",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 49,
+        "sdk_usage": {
+          "input_tokens": 307,
+          "output_tokens": 1875,
+          "total_tokens": 2182
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_0df3a11f1364413fb0f6722b1cee074d",
+        "elapsed_seconds": 20.99580379499821,
+        "observed_requests": 1
+      }
+    ]
+  },
+  "execution_authorized": false,
+  "started_hardware_cases": 0,
+  "accuracy_computed": false,
+  "artifact_sha256": {
+    "candidates.jsonl": "bc4a0ddba77e5ae661c8149dc1a9fdf4fd4a362c43356516f977ae6b57070cf8",
+    "field_receipt.json": "2393a4ea8fecf3e16e59c403cd62ea1521fdd938cd8ddaa8156dac7516174923",
+    "field_response.json": "631dc51640758d62b60e17672eb9b3fca93f8555fbdb80f0e5b07b1fe2d3e2cb",
+    "legacy_preview.json": "2b37af19f43edd849f8152a584a7b05d21886c54f5fee2cf8a31c7819a07252f",
+    "manifest.json": "84aa5dd82672813e215154941f63ba35acd20fd614ee1b3cc4cbb6e297affe17",
+    "requests.json": "f137f74cbe85111991801d419a0717cfa04201061243d8a8a317e3a42ea73ab7",
+    "state_receipt.json": "f5e2c7bde944c01325d0afc326f2cabab477ca967314655fde58b0687629be6a",
+    "state_response.json": "fe09990dbc9a53ac5148357f6b5fb394ac478e0a6a2d669ad2f5182cd652fd0d",
+    "transport_summary.json": "b25bbc57ed8605def3aae8727b1f0a7bb1fa7c73fa6b1605d245f1c0748120e5",
+    "transport_usage.json": "9bbda4fe24bef02efcbb15fa67616835a3ccd98c2f099ef98e38213733bf4f20"
+  }
+}

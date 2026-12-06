@@ -1,0 +1,18 @@
+W (2881960) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (2881960) BT_BTM: Deleting unpaired device F8:5C:4C:61:80:2D
+I (2883060) SEC_GATTS_DEMO: Connected, conn_id 0, remote f8:5c:4c:61:80:2d
+W (2883060) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (2883320) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xF85C4C61802D
+W (2883320) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (2883320) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (2883330) BT_BTM: Deleting unpaired device F8:5C:4C:61:80:2D
+I (2883330) SEC_GATTS_DEMO: Disconnected, remote f8:5c:4c:61:80:2d, reason 0x0
+W (2883340) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: f85c4c61802d
+W (2883350) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: f85c4c61802d
+I (2883360) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr f8:5c:4c:61:80:2d
+I (2883370) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (2883380) SEC_GATTS_DEMO: Bonded devices number 1
+I (2883380) SEC_GATTS_DEMO: [0] addr_type 1, addr c2:91:7b:34:8a:15
+I (2883400) SEC_GATTS_DEMO: Advertising start successfully

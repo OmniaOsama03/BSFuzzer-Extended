@@ -1,0 +1,32 @@
+W (163769) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (163769) BT_BTM: Deleting unpaired device C7:3B:3E:EC:45:6C
+W (165899) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (165899) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+W (166249) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (166249) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+W (166649) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (166649) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+W (167009) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (167019) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+W (167369) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (167369) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+W (167749) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (167749) BT_BTM: Deleting unpaired device E3:24:46:80:C4:FA
+I (168389) SEC_GATTS_DEMO: Connected, conn_id 0, remote e3:24:46:80:c4:fa
+W (168389) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (168899) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (170539) BT_SMP: dhkey checks do no match
+
+W (170549) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 88, role=peripheral, BDA:0xE3244680C4FA
+W (170549) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (170559) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: e3244680c4fa
+W (170559) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: e3244680c4fa
+I (170579) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr e3:24:46:80:c4:fa
+I (170589) SEC_GATTS_DEMO: Pairing failed, reason 0x58
+I (170599) SEC_GATTS_DEMO: Bonded devices number 4
+I (170599) SEC_GATTS_DEMO: [0] addr_type 1, addr e0:07:00:c8:4a:7b
+I (170599) SEC_GATTS_DEMO: [1] addr_type 1, addr c7:58:65:f0:52:e3
+I (170609) SEC_GATTS_DEMO: [2] addr_type 1, addr d2:b1:68:ad:df:c7
+I (170609) SEC_GATTS_DEMO: [3] addr_type 1, addr d6:53:48:df:bf:c8

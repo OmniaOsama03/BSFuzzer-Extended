@@ -1,0 +1,35 @@
+{
+  "number": 99,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "bsfuzzer",
+    "seed": 72344,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "bsfuzzer:72344:state:28",
+    "occurrence": 28,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_terminate_ind_pkt",
+      "path": "ll_feature_req_pkt,ll_length_req_pkt,ll_terminate_ind_pkt"
+    },
+    "payload": {
+      "target": "ll_terminate_ind_pkt",
+      "steps": [
+        "ll_feature_req_pkt",
+        "ll_length_req_pkt",
+        "ll_terminate_ind_pkt"
+      ]
+    },
+    "case_sha256": "c472c35015cf9606f7c0a5d24a63a33ce40469b66deaaa21a2f013ddf65349a1",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "c472c35015cf9606f7c0a5d24a63a33ce40469b66deaaa21a2f013ddf65349a1",
+  "normalized_definition_sha256": "c472c35015cf9606f7c0a5d24a63a33ce40469b66deaaa21a2f013ddf65349a1",
+  "execution_actions_sha256": "351a8fca75263009e498f8b5fd11b63bcec04e37f50fe5ecd178c3bd3a699d4a"
+}

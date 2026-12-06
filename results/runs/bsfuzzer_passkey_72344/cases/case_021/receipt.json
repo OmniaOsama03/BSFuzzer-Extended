@@ -1,0 +1,76 @@
+{
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "started": true,
+    "grace_seconds": 15.0
+  },
+  "serial_receipt": {
+    "raw_bytes": 1438,
+    "complete_line_bytes": 1438,
+    "serial_start": {
+      "device": 58,
+      "inode": 17,
+      "offset": 3437106,
+      "tail_sha256": "d45b4668e39bbf90d8e1025af0f930fd76119f318e9bb67e6992772d32cb9ab6",
+      "at_line_boundary": true
+    },
+    "raw_sha256": "747819e32368b0eab4ec6b530693d3e616e86b3167424d131df8c47792565ffa",
+    "complete_lines_sha256": "747819e32368b0eab4ec6b530693d3e616e86b3167424d131df8c47792565ffa"
+  },
+  "serial_error": null,
+  "outcome": {
+    "status": "completed",
+    "attempted": true,
+    "inner_started": true,
+    "device_identity": "correlated",
+    "source": "/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133715542365Z",
+    "probe_sha256": "1dc22a0bb96ea6cfdae54b138974be8f0033bab20fb4a6b5411bfe5aa5be52db",
+    "coverage": {
+      "model_id": "LE_SC_pairing_union_v1",
+      "pairing_mode": "sc_passkey",
+      "denominator_states": 15,
+      "denominator_transitions": 27,
+      "covered_states": 1,
+      "covered_transitions": 0,
+      "mode_reachable_denominator_states": 13,
+      "mode_reachable_denominator_transitions": 22,
+      "mode_reachable_state_fraction": 0.07692307692307693,
+      "mode_reachable_transition_fraction": 0.0,
+      "shared_core_denominator_states": 10,
+      "shared_core_denominator_transitions": 14,
+      "shared_core_covered_states": 1,
+      "shared_core_covered_transitions": 0,
+      "shared_core_state_fraction": 0.1,
+      "shared_core_transition_fraction": 0.0,
+      "state_fraction": 0.06666666666666667,
+      "transition_fraction": 0.0,
+      "state_ids": [
+        "connected"
+      ],
+      "transition_ids": [],
+      "strict_host_verified_passkey_rounds_max": 0,
+      "source_policy": "verified_peer_or_device_evidence_only_no_TX_credit",
+      "device_identity_independently_authenticated": false,
+      "independent_RF_delivery_verified": false,
+      "bluetooth_spec_verdict": "NOT_EVALUATED",
+      "device_result": "INCOMPLETE",
+      "central": "d9:d9:21:bb:4b:c7"
+    },
+    "native_host_coverage": null,
+    "reason": null,
+    "child_artifacts": {
+      "directory": "/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133715542365Z",
+      "manifest_sha256": "6833abb72ed7a82bcc387be9d50baa4527855ac44171cdaf861f6692ede757dc",
+      "events_sha256": "af6b2dd2f226de83488cf923fc958c2b4be60147f21a1ec97d414e52b48d57ca",
+      "summary_sha256": "0253f7ff25eee3a63b5172c5b87d8a968fd5690fb46b8adaac8dc5b02688838f"
+    }
+  },
+  "end_offset_ns": 550037839751,
+  "files": {
+    "esp32_complete_lines.log": "747819e32368b0eab4ec6b530693d3e616e86b3167424d131df8c47792565ffa",
+    "esp32_delta.log": "747819e32368b0eab4ec6b530693d3e616e86b3167424d131df8c47792565ffa",
+    "host.log": "9194d3c54fa71e3ca1e6d12266504442954ddb144541ac97f3a7177069e31934",
+    "started.json": "1c16c45919d52b3c6f62f84f939d3cd16251e92618b230426a1fa842bc098b97"
+  }
+}

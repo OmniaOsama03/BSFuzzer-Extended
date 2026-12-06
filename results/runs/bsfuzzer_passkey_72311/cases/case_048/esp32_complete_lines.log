@@ -1,0 +1,15 @@
+W (1205719) BT_HCI: hci cmd send: disconnect: hdl 0x0, rsn:0x13
+W (1210699) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (1210699) BT_BTM: Deleting unpaired device EE:3A:EB:21:20:60
+I (1210699) SEC_GATTS_DEMO: Disconnected, remote ee:3a:eb:21:20:60, reason 0x8
+I (1210729) SEC_GATTS_DEMO: Advertising start successfully
+W (1212039) BT_SMP: Rcvd from the peer cmd 0x01 with Maximum Encryption             Key value (0x7f) greater than supported by stack).
+
+W (1212049) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 87, role=peripheral, BDA:0xC61A418D806D
+I (1212059) SEC_GATTS_DEMO: Connected, conn_id 0, remote c6:1a:41:8d:80:6d
+W (1212059) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: c61a418d806d
+W (1212069) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: c61a418d806d
+I (1212079) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr c6:1a:41:8d:80:6d
+I (1212089) SEC_GATTS_DEMO: Pairing failed, reason 0x57
+I (1212099) SEC_GATTS_DEMO: Bonded devices number 1
+I (1212099) SEC_GATTS_DEMO: [0] addr_type 1, addr d6:53:48:df:bf:c8

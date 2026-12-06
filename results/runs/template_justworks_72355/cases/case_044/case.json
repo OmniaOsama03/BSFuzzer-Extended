@@ -1,0 +1,37 @@
+{
+  "number": 44,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "template",
+    "seed": 72355,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "template:72355:state:41",
+    "occurrence": 41,
+    "source_key": null,
+    "raw": {
+      "packet_name": "smp_security_request_pkt",
+      "path": "ll_version_ind_pkt,smp_security_request_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt"
+    },
+    "payload": {
+      "target": "smp_security_request_pkt",
+      "steps": [
+        "ll_version_ind_pkt",
+        "smp_security_request_pkt",
+        "ll_feature_req_pkt",
+        "ll_length_req_pkt",
+        "smp_pairing_request_pkt"
+      ]
+    },
+    "case_sha256": "09b6dd1558d2e0d6ce2795cb8b8052407a6d8fddc6ba4ee517501d8ad4c1692b",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "09b6dd1558d2e0d6ce2795cb8b8052407a6d8fddc6ba4ee517501d8ad4c1692b",
+  "normalized_definition_sha256": "09b6dd1558d2e0d6ce2795cb8b8052407a6d8fddc6ba4ee517501d8ad4c1692b",
+  "execution_actions_sha256": "f1393ddc3cee6409d91b383dfec3bf42636445b3f6d512b5e6dd4365b7496014"
+}

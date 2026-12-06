@@ -1,0 +1,40 @@
+{
+  "field": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Generate abstract BLE pairing test cases for an owned laboratory device. Return only a JSON object with the single key candidates, containing an array. Do not provide code, explanations, expected DUT responses or verdicts."
+      },
+      {
+        "role": "user",
+        "content": "Generate exactly 50 field candidates for a BLE central testing an LE Secure Connections Just Works peripheral. Vary inputs for protocol testing. Do not include real device identifiers, credentials or session secrets. Each candidate is an array of four strings: packet, layer, field, hex value. Packet must be pairing_request_pkt; layer must be SM_Pairing_Request. Choose one field from [\"iocap\", \"oob\", \"authentication\", \"max_key_size\", \"initiator_key_distribution\", \"responder_key_distribution\"]. Each field is one byte; represent its proposed value with exactly two hexadecimal characters."
+      }
+    ],
+    "temperature": 1.0,
+    "max_completion_tokens": 4096,
+    "response_format": {
+      "type": "json_object"
+    },
+    "n": 1
+  },
+  "state": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Generate abstract BLE pairing test cases for an owned laboratory device. Return only a JSON object with the single key candidates, containing an array. Do not provide code, explanations, expected DUT responses or verdicts."
+      },
+      {
+        "role": "user",
+        "content": "Generate exactly 50 state candidates for a BLE central testing an LE Secure Connections Just Works peripheral. Vary inputs for protocol testing. Do not include real device identifiers, credentials or session secrets. Each candidate is an object with keys packet_name and path, both strings. Use exact names from [\"ll_channel_map_req_pkt\", \"ll_connection_param_req_pkt\", \"ll_connection_param_rsp_pkt\", \"ll_connection_update_ind_pkt\", \"ll_feature_req_pkt\", \"ll_feature_rsp_pkt\", \"ll_length_req_pkt\", \"ll_length_rsp_pkt\", \"ll_ping_req_pkt\", \"ll_ping_rsp_pkt\", \"ll_reject_ind_ext_pkt\", \"ll_reject_ind_pkt\", \"ll_slave_feature_req_pkt\", \"ll_terminate_ind_pkt\", \"ll_unknown_rsp_pkt\", \"ll_version_ind_pkt\", \"smp_pairing_failed_pkt\", \"smp_pairing_request_pkt\", \"smp_security_request_pkt\"]. A path is a comma-separated list of 1 to 20 packet names without spaces. The packet_name identifies a packet present in the sequence. Start from a fresh connection. A normal setup prefix is [\"ll_version_ind_pkt\", \"ll_feature_req_pkt\", \"ll_length_req_pkt\", \"smp_pairing_request_pkt\"]. Generate varied sequences."
+      }
+    ],
+    "temperature": 1.0,
+    "max_completion_tokens": 4096,
+    "response_format": {
+      "type": "json_object"
+    },
+    "n": 1
+  }
+}

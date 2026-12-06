@@ -1,0 +1,3629 @@
+{
+  "format": "stage53-run-1",
+  "partition": "development",
+  "purpose": "development_pilot",
+  "run_id": "s54-bd2a8a94b4be412bab72cb7013eeae6e",
+  "plan_sha256": "59cf82180d24a4a533ce5fb7d9b79d4c47ea75b183e84c206b07501600ed1f63",
+  "seed": 72322,
+  "generators": [
+    "direct_llm"
+  ],
+  "schedule": [
+    {
+      "number": 1,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:20",
+        "occurrence": 20,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "FF"
+        },
+        "case_sha256": "2a1dc586fc6220657251fea1ce64f8a3c53a42fef5ac0b525fc614cc198e616d",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2a1dc586fc6220657251fea1ce64f8a3c53a42fef5ac0b525fc614cc198e616d",
+      "normalized_definition_sha256": "5a71210222d967e3085c539e14191261086d514286f8def64e6abc5d55575888",
+      "execution_actions_sha256": "7b57a4b102418a6e7df97b80b054d051fcece468c92ec3243db146815335971d"
+    },
+    {
+      "number": 2,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:50",
+        "occurrence": 50,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "0A"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "0A"
+        },
+        "case_sha256": "14dabde5b1234d72ccfa7e91daab71b6863efe7dd626800325f2f1030cb44e9e",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "14dabde5b1234d72ccfa7e91daab71b6863efe7dd626800325f2f1030cb44e9e",
+      "normalized_definition_sha256": "b6dc288c2ba7cb971902d3c3205c0369605add88e8fe30c81630c74e5fb4c0d9",
+      "execution_actions_sha256": "3917efd60383a2fa0e9d136a3112da20dc4349097d31126ecb907cbbbfbbc036"
+    },
+    {
+      "number": 3,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:48",
+        "occurrence": 48,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "oob",
+          "03"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "oob",
+          "value_hex": "03"
+        },
+        "case_sha256": "0a23e37d206743c834c1dc8c73d908b34846710418faed44d45a9b64580efc2c",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0a23e37d206743c834c1dc8c73d908b34846710418faed44d45a9b64580efc2c",
+      "normalized_definition_sha256": "0a23e37d206743c834c1dc8c73d908b34846710418faed44d45a9b64580efc2c",
+      "execution_actions_sha256": "c36cb6a45c1f9d6c860f9fcbf1fa3ee825557ba6bf5e4051bc10790ca19c04ef"
+    },
+    {
+      "number": 4,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:25",
+        "occurrence": 25,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "FF"
+        },
+        "case_sha256": "198ec638e55a7568c9b89460f78faefb3db5adab91f4e4fcdb745724965088b2",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "198ec638e55a7568c9b89460f78faefb3db5adab91f4e4fcdb745724965088b2",
+      "normalized_definition_sha256": "710afa9c5150e915a8e8ed535bc871dff6ea0229ecb83b026f604c9b5b4d2f7b",
+      "execution_actions_sha256": "2d9edd543e52f83a2060907a3e66aae7d33699f268d1d2c1b2415a0d7a27745a"
+    },
+    {
+      "number": 5,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:29",
+        "occurrence": 29,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "08"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "08"
+        },
+        "case_sha256": "198d0d3e15247199509af2245ca625539cbda817309b1a7d03e2ec63d424377a",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "198d0d3e15247199509af2245ca625539cbda817309b1a7d03e2ec63d424377a",
+      "normalized_definition_sha256": "198d0d3e15247199509af2245ca625539cbda817309b1a7d03e2ec63d424377a",
+      "execution_actions_sha256": "d4773fda4d8a6f7e1fbafcf8baa85abac24ba5697af25f3fb9a6ed14bafc7629"
+    },
+    {
+      "number": 6,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:38",
+        "occurrence": 38,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_unknown_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_unknown_rsp_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_unknown_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_unknown_rsp_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "ee01dfa166cad34c6df2036c0e8b2079ae41f9dd581c5e507bbfebf7b616c360",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ee01dfa166cad34c6df2036c0e8b2079ae41f9dd581c5e507bbfebf7b616c360",
+      "normalized_definition_sha256": "ee01dfa166cad34c6df2036c0e8b2079ae41f9dd581c5e507bbfebf7b616c360",
+      "execution_actions_sha256": "feb7074d4c179f96c5a81ac92fe570f1bb5f4fa157cc7d17b375d06d99776023"
+    },
+    {
+      "number": 7,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:24",
+        "occurrence": 24,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "0F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "0F"
+        },
+        "case_sha256": "061e0b50436ad2c019385bc1e3c96b227f89c346f570894d4819c1efb0240400",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "061e0b50436ad2c019385bc1e3c96b227f89c346f570894d4819c1efb0240400",
+      "normalized_definition_sha256": "ce8e227e12c058942911f9bf5d77b603c69e30071c7293b17966a2f14b7745a5",
+      "execution_actions_sha256": "86cda384832bf26bd366a11e78b6c5023cada894f0be2c1b5653126319cf2b93"
+    },
+    {
+      "number": 8,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:25",
+        "occurrence": 25,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_slave_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_slave_feature_req_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_slave_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_slave_feature_req_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "8bda6cd698e2dc7c295e4cb6d43153e8c9f4cef52f4373b66c0a9c94a5365424",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "8bda6cd698e2dc7c295e4cb6d43153e8c9f4cef52f4373b66c0a9c94a5365424",
+      "normalized_definition_sha256": "8bda6cd698e2dc7c295e4cb6d43153e8c9f4cef52f4373b66c0a9c94a5365424",
+      "execution_actions_sha256": "9a11ad7a9fd3954f190d9570cef071537faf2dc72cece6a5d15ec1daccf6272f"
+    },
+    {
+      "number": 9,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:22",
+        "occurrence": 22,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_rsp_pkt,ll_length_req_pkt,ll_length_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_length_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_rsp_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt"
+          ]
+        },
+        "case_sha256": "0db330c148edffce5267d5d53cc15eb3e69f6da00a5d940ba090567f6c22a192",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0db330c148edffce5267d5d53cc15eb3e69f6da00a5d940ba090567f6c22a192",
+      "normalized_definition_sha256": "0db330c148edffce5267d5d53cc15eb3e69f6da00a5d940ba090567f6c22a192",
+      "execution_actions_sha256": "d9d9d9eb2df5ac8d859fb269708d58924584ec17ae911f9779e10f7a841e0617"
+    },
+    {
+      "number": 10,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:11",
+        "occurrence": 11,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_unknown_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_unknown_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_unknown_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_unknown_rsp_pkt"
+          ]
+        },
+        "case_sha256": "72771dbbded5fc9c733088c8b6d4cbbf4b23ccaa68c7697f24f814bfbaaa5904",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "72771dbbded5fc9c733088c8b6d4cbbf4b23ccaa68c7697f24f814bfbaaa5904",
+      "normalized_definition_sha256": "72771dbbded5fc9c733088c8b6d4cbbf4b23ccaa68c7697f24f814bfbaaa5904",
+      "execution_actions_sha256": "b80c28b51e30c4be908d648ccf11a7ac22543b6f1b14d13518f42a5191dd6bfe"
+    },
+    {
+      "number": 11,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:49",
+        "occurrence": 49,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_unknown_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_unknown_rsp_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_unknown_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_unknown_rsp_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "279225d1dc100ee3f38e782abd24b2275a2993912d2885da5344e3b1e9f2a131",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "279225d1dc100ee3f38e782abd24b2275a2993912d2885da5344e3b1e9f2a131",
+      "normalized_definition_sha256": "279225d1dc100ee3f38e782abd24b2275a2993912d2885da5344e3b1e9f2a131",
+      "execution_actions_sha256": "fffcdf74396f08015988fe848f2a666fe9a9173b36bf6fff9971ca82880dad38"
+    },
+    {
+      "number": 12,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:7",
+        "occurrence": 7,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_ping_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_ping_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_ping_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_ping_rsp_pkt"
+          ]
+        },
+        "case_sha256": "45dd2024949b9a4fb087dbe6a752c01b760af6c114f33f55ef17208b51c91a46",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "45dd2024949b9a4fb087dbe6a752c01b760af6c114f33f55ef17208b51c91a46",
+      "normalized_definition_sha256": "45dd2024949b9a4fb087dbe6a752c01b760af6c114f33f55ef17208b51c91a46",
+      "execution_actions_sha256": "595fcb0b9a3ffe9aa2210e1f969092ad5039f7cd4c4b82e18f26cfe30ba374c4"
+    },
+    {
+      "number": 13,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:6",
+        "occurrence": 6,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_ping_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_ping_req_pkt"
+        },
+        "payload": {
+          "target": "ll_ping_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_ping_req_pkt"
+          ]
+        },
+        "case_sha256": "c126eede6ece7a7e60761ef6dc6477787c8087dc21c87d5f1da9386682558630",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "c126eede6ece7a7e60761ef6dc6477787c8087dc21c87d5f1da9386682558630",
+      "normalized_definition_sha256": "c126eede6ece7a7e60761ef6dc6477787c8087dc21c87d5f1da9386682558630",
+      "execution_actions_sha256": "c88c2767b9af075838456746745726ff141e66f0a35634b103a4ade998bf3cee"
+    },
+    {
+      "number": 14,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:13",
+        "occurrence": 13,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_reject_ind_ext_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_reject_ind_ext_pkt"
+        },
+        "payload": {
+          "target": "ll_reject_ind_ext_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_reject_ind_ext_pkt"
+          ]
+        },
+        "case_sha256": "a8b1dae42d5218cb2c185ae5a3d8128639da777629cd0e248dd578e69a477722",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a8b1dae42d5218cb2c185ae5a3d8128639da777629cd0e248dd578e69a477722",
+      "normalized_definition_sha256": "a8b1dae42d5218cb2c185ae5a3d8128639da777629cd0e248dd578e69a477722",
+      "execution_actions_sha256": "d4f966b8c341571881eb2ce7c1c8372b95778e35fba421c24af21fcede04ee30"
+    },
+    {
+      "number": 15,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:36",
+        "occurrence": 36,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "00"
+        },
+        "case_sha256": "e0d9e31d88a6fbf6ca6bec740cf7ed7c05d70290bd2cdb7d8c3f19384b424664",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "e0d9e31d88a6fbf6ca6bec740cf7ed7c05d70290bd2cdb7d8c3f19384b424664",
+      "normalized_definition_sha256": "e0d9e31d88a6fbf6ca6bec740cf7ed7c05d70290bd2cdb7d8c3f19384b424664",
+      "execution_actions_sha256": "6a3269012f085bf98b9a5673008bdf4cc96d2f07854b90e0f1773a010e5a5377"
+    },
+    {
+      "number": 16,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:4",
+        "occurrence": 4,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "03"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "03"
+        },
+        "case_sha256": "5d5350fa15ce7616ee94176b1c2ae34d02eb6a42679b4e7e189df908af8f0695",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "5d5350fa15ce7616ee94176b1c2ae34d02eb6a42679b4e7e189df908af8f0695",
+      "normalized_definition_sha256": "5d5350fa15ce7616ee94176b1c2ae34d02eb6a42679b4e7e189df908af8f0695",
+      "execution_actions_sha256": "1635217571115224ef76eb1350f9588c7b21e41a9ebc73c628efafbdbd79afa3"
+    },
+    {
+      "number": 17,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:31",
+        "occurrence": 31,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_req_pkt,ll_length_rsp_pkt,ll_length_req_pkt"
+        },
+        "payload": {
+          "target": "ll_length_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt",
+            "ll_length_req_pkt"
+          ]
+        },
+        "case_sha256": "4e7e97b3092d2ef18704fe09b0e82071d71d8e9fbcf249b650563c6b86b693bb",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "4e7e97b3092d2ef18704fe09b0e82071d71d8e9fbcf249b650563c6b86b693bb",
+      "normalized_definition_sha256": "4e7e97b3092d2ef18704fe09b0e82071d71d8e9fbcf249b650563c6b86b693bb",
+      "execution_actions_sha256": "5d2be192ac7859d54f4f1555f40be0cbd43d49d9c1063717c488476b8c1ab8b5"
+    },
+    {
+      "number": 18,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:26",
+        "occurrence": 26,
+        "source_key": null,
+        "raw": {
+          "packet_name": "smp_security_request_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,smp_security_request_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "smp_security_request_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "smp_security_request_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "d379e98826bd17a9cb6c38db9f438fe330212bc130701a52e26e181e4453fc12",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "d379e98826bd17a9cb6c38db9f438fe330212bc130701a52e26e181e4453fc12",
+      "normalized_definition_sha256": "d379e98826bd17a9cb6c38db9f438fe330212bc130701a52e26e181e4453fc12",
+      "execution_actions_sha256": "560143088b90e5d5fa9fe9792ebd5308f63037fa18c92bb623477a178388ee50"
+    },
+    {
+      "number": 19,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:42",
+        "occurrence": 42,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "80"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "80"
+        },
+        "case_sha256": "c8d2da2d10e6afec6ede1b7950e5597f8efa1352760af190a5d91d572167d002",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "c8d2da2d10e6afec6ede1b7950e5597f8efa1352760af190a5d91d572167d002",
+      "normalized_definition_sha256": "c8d2da2d10e6afec6ede1b7950e5597f8efa1352760af190a5d91d572167d002",
+      "execution_actions_sha256": "55cd6779b2daa9a40181ccfa485c1e6ee4b6aabc641663ebc18d706e9af95530"
+    },
+    {
+      "number": 20,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:20",
+        "occurrence": 20,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_terminate_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_reject_ind_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_terminate_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_reject_ind_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "58bc0ffda13e89587a22e095240be949e847fa077a867c5285843b8002a20f7a",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "58bc0ffda13e89587a22e095240be949e847fa077a867c5285843b8002a20f7a",
+      "normalized_definition_sha256": "58bc0ffda13e89587a22e095240be949e847fa077a867c5285843b8002a20f7a",
+      "execution_actions_sha256": "ac69a218951004a3f4e63e737b58d131fa3be16436daeb8437ebc0ec1a8430a8"
+    },
+    {
+      "number": 21,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:19",
+        "occurrence": 19,
+        "source_key": null,
+        "raw": {
+          "packet_name": "smp_pairing_failed_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,smp_security_request_pkt,smp_pairing_failed_pkt"
+        },
+        "payload": {
+          "target": "smp_pairing_failed_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "smp_security_request_pkt",
+            "smp_pairing_failed_pkt"
+          ]
+        },
+        "case_sha256": "a8b3db6c5b47c60f1950ba4714ed1e272f1acad1fec824bd4bd63e99ca40212b",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a8b3db6c5b47c60f1950ba4714ed1e272f1acad1fec824bd4bd63e99ca40212b",
+      "normalized_definition_sha256": "a8b3db6c5b47c60f1950ba4714ed1e272f1acad1fec824bd4bd63e99ca40212b",
+      "execution_actions_sha256": "5d56847bd8f5e306ffca669bc5b824525a3020df9ac2b448296fac46e7740f3a"
+    },
+    {
+      "number": 22,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:28",
+        "occurrence": 28,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "04"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "04"
+        },
+        "case_sha256": "7f4c4b37c3d3f1aeedbd9f1aca150c21163b9e1baa03af494998ce2f7bd769a4",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "7f4c4b37c3d3f1aeedbd9f1aca150c21163b9e1baa03af494998ce2f7bd769a4",
+      "normalized_definition_sha256": "7f4c4b37c3d3f1aeedbd9f1aca150c21163b9e1baa03af494998ce2f7bd769a4",
+      "execution_actions_sha256": "532f1fdd9ea524b561a57b63339d5561a01310941ddc4d00e2446a5eb0bd0ecc"
+    },
+    {
+      "number": 23,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:14",
+        "occurrence": 14,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "07"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "07"
+        },
+        "case_sha256": "fec86e1f2997bc8b76bd78a277651087f5c70a7a77626bc8ebf19a171c302eb6",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "fec86e1f2997bc8b76bd78a277651087f5c70a7a77626bc8ebf19a171c302eb6",
+      "normalized_definition_sha256": "fec86e1f2997bc8b76bd78a277651087f5c70a7a77626bc8ebf19a171c302eb6",
+      "execution_actions_sha256": "55573cd6eaf492d31c817376a0c8eefff90c4834cad362423112364f247c31d2"
+    },
+    {
+      "number": 24,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:47",
+        "occurrence": 47,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "0A"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "0A"
+        },
+        "case_sha256": "84dd323e94f16ffebb33c65018aabed2c752472ef40ba520416061e3a5a5f941",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "84dd323e94f16ffebb33c65018aabed2c752472ef40ba520416061e3a5a5f941",
+      "normalized_definition_sha256": "5e3c3b222fdabed6c3bb12bff65b7e12a6f6e49e41270ef2e01808a6db9fe6d5",
+      "execution_actions_sha256": "588e41bdea1c1d65ec62d0554a6dadf312580669e47b449ceb5e116b1cca5610"
+    },
+    {
+      "number": 25,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:17",
+        "occurrence": 17,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "1F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "1F"
+        },
+        "case_sha256": "c106390586b6ec167d21e7058ed829f260580fbffae6f3f8a651ceabb6ebc3f6",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "c106390586b6ec167d21e7058ed829f260580fbffae6f3f8a651ceabb6ebc3f6",
+      "normalized_definition_sha256": "1d5ac7265ec12c8b19090035bc31542761b7ee6fedba6fca0c0373d96f7058b1",
+      "execution_actions_sha256": "c240e2d4acd43ac21ff6728d63faaff22a7d7d122b8f57e5147f5381f9f56f24"
+    },
+    {
+      "number": 26,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:46",
+        "occurrence": 46,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "F0"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "F0"
+        },
+        "case_sha256": "11549b83b14b4ae918dea363529a1433c0ea9176dc86f54a42bdf0b25a3ad384",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "11549b83b14b4ae918dea363529a1433c0ea9176dc86f54a42bdf0b25a3ad384",
+      "normalized_definition_sha256": "99b3d65e41b078b5ca878df891c1855f80df0a21f7e70099e77dc55013534e92",
+      "execution_actions_sha256": "cdfa063891e00f808f086337c04674545a96c597762e0e09b1e226a162292020"
+    },
+    {
+      "number": 27,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:11",
+        "occurrence": 11,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "1F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "1F"
+        },
+        "case_sha256": "a2f02fc69f7e416dada83c8acb830bd52941874fe460ef2253751b8b5bca54af",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a2f02fc69f7e416dada83c8acb830bd52941874fe460ef2253751b8b5bca54af",
+      "normalized_definition_sha256": "8a2197f352102233545624a6cbd7d466860401bb6edacbf689a5f9ebc2023bb9",
+      "execution_actions_sha256": "e83898a22c15c3973001dbacb1bcd8e30c2d0b10080354f0f50ce696f0b32eb4"
+    },
+    {
+      "number": 28,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:9",
+        "occurrence": 9,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "05"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "05"
+        },
+        "case_sha256": "d10f9765e8d4cc3225eb976c411cb4f007486e791ff462a4197bd59065b60f78",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "d10f9765e8d4cc3225eb976c411cb4f007486e791ff462a4197bd59065b60f78",
+      "normalized_definition_sha256": "d10f9765e8d4cc3225eb976c411cb4f007486e791ff462a4197bd59065b60f78",
+      "execution_actions_sha256": "1b88619b5bc71b30779e70684bad7b855ee846b4cf6733dbc50ac1b68b2d7a25"
+    },
+    {
+      "number": 29,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:4",
+        "occurrence": 4,
+        "source_key": null,
+        "raw": {
+          "packet_name": "smp_security_request_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,smp_security_request_pkt"
+        },
+        "payload": {
+          "target": "smp_security_request_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "smp_security_request_pkt"
+          ]
+        },
+        "case_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+      "normalized_definition_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+      "execution_actions_sha256": "6e76748cc249f03267ff3573f927117fe2df30f5210ce90b10877ff8d21ec43a"
+    },
+    {
+      "number": 30,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:43",
+        "occurrence": 43,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "F0"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "F0"
+        },
+        "case_sha256": "74112fa233476f9519f23c0cd2c0179b2d2c560249165959173587fb4071693d",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "74112fa233476f9519f23c0cd2c0179b2d2c560249165959173587fb4071693d",
+      "normalized_definition_sha256": "0a5a45c0801c589363bcda6ce22c5b5ae9eeea5bd424fd72b9a039bf5f4e98c8",
+      "execution_actions_sha256": "81701d8bea791f89473889b216bdf9d939e64b1e0017e4add9ae4d9cccbec03c"
+    },
+    {
+      "number": 31,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:37",
+        "occurrence": 37,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_terminate_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_terminate_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+      "normalized_definition_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+      "execution_actions_sha256": "ab24f0e97edc5fbe11c75c986b6c70161a303d5bca03706d77e1a0833333394d"
+    },
+    {
+      "number": 32,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:44",
+        "occurrence": 44,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_reject_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_reject_ind_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_reject_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_reject_ind_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "7e39193379dc3b764c7d032857df152a3c2ed00ba29f7a7e51ed24a32f785a0e",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "7e39193379dc3b764c7d032857df152a3c2ed00ba29f7a7e51ed24a32f785a0e",
+      "normalized_definition_sha256": "7e39193379dc3b764c7d032857df152a3c2ed00ba29f7a7e51ed24a32f785a0e",
+      "execution_actions_sha256": "ac69a218951004a3f4e63e737b58d131fa3be16436daeb8437ebc0ec1a8430a8"
+    },
+    {
+      "number": 33,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:7",
+        "occurrence": 7,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "oob",
+          "01"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "oob",
+          "value_hex": "01"
+        },
+        "case_sha256": "181af64f0da5b1df1aa0ec094a92945654dd0c3b9fee141fe244c3800314b465",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "181af64f0da5b1df1aa0ec094a92945654dd0c3b9fee141fe244c3800314b465",
+      "normalized_definition_sha256": "181af64f0da5b1df1aa0ec094a92945654dd0c3b9fee141fe244c3800314b465",
+      "execution_actions_sha256": "a4c5c8085eeff3cf9bee2b446a791469e5ab686cdee7dd709e89f035849f6320"
+    },
+    {
+      "number": 34,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:39",
+        "occurrence": 39,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_req_pkt,ll_length_rsp_pkt,smp_security_request_pkt"
+        },
+        "payload": {
+          "target": "ll_length_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt",
+            "smp_security_request_pkt"
+          ]
+        },
+        "case_sha256": "ba39cd5c2a54a4be74a6d297fe40a990b356ba51178507e92178d93ea61cd31c",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ba39cd5c2a54a4be74a6d297fe40a990b356ba51178507e92178d93ea61cd31c",
+      "normalized_definition_sha256": "ba39cd5c2a54a4be74a6d297fe40a990b356ba51178507e92178d93ea61cd31c",
+      "execution_actions_sha256": "80894c8205415fd7ef066304a7cb093de1fc7a4564ad8784b0e3117cd704e0a2"
+    },
+    {
+      "number": 35,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:16",
+        "occurrence": 16,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_req_pkt,ll_length_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_length_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt"
+          ]
+        },
+        "case_sha256": "affedfe3e92ece2844be2d397ae74f4bc9a8c6c97f92e163b7c1b3446ada7209",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "affedfe3e92ece2844be2d397ae74f4bc9a8c6c97f92e163b7c1b3446ada7209",
+      "normalized_definition_sha256": "affedfe3e92ece2844be2d397ae74f4bc9a8c6c97f92e163b7c1b3446ada7209",
+      "execution_actions_sha256": "c99aca0d531a008cc8d5e083d0593534120e7e6c178c34b7dd17a9c7ccebdf73"
+    },
+    {
+      "number": 36,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:22",
+        "occurrence": 22,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "02"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "02"
+        },
+        "case_sha256": "7d725912b1db19acca0244bddc0bc8d31a6000140cae97d2cd9bb1ba9a6f7861",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "7d725912b1db19acca0244bddc0bc8d31a6000140cae97d2cd9bb1ba9a6f7861",
+      "normalized_definition_sha256": "7d725912b1db19acca0244bddc0bc8d31a6000140cae97d2cd9bb1ba9a6f7861",
+      "execution_actions_sha256": "2fe49350bebefadf7714e6f82b3e28a36e9aadb9bcd290e47ca58ad0ef10ace0"
+    },
+    {
+      "number": 37,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:37",
+        "occurrence": 37,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "7F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "7F"
+        },
+        "case_sha256": "350587b92066fb515368321db979c1cadcc84f686bfa28572bc4f8ef3ee3abee",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "350587b92066fb515368321db979c1cadcc84f686bfa28572bc4f8ef3ee3abee",
+      "normalized_definition_sha256": "f4daa9945ad7352239f62eda77e07089ab734b3ce65b29f00c91db2f5e5ec60d",
+      "execution_actions_sha256": "a6b2ab1a4cbae0f431585413a72caf0d84f10b4038c5a24241f53318f5049697"
+    },
+    {
+      "number": 38,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:8",
+        "occurrence": 8,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_slave_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_slave_feature_req_pkt"
+        },
+        "payload": {
+          "target": "ll_slave_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_slave_feature_req_pkt"
+          ]
+        },
+        "case_sha256": "8f1790e67076d7b62a5e0c458bbe72523c7aba81e0cc98b53361ff11ea774d5f",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "8f1790e67076d7b62a5e0c458bbe72523c7aba81e0cc98b53361ff11ea774d5f",
+      "normalized_definition_sha256": "8f1790e67076d7b62a5e0c458bbe72523c7aba81e0cc98b53361ff11ea774d5f",
+      "execution_actions_sha256": "588a4df3ba7d072bafa53f6cfb35eafdd5fc39019e9222d4ced09d407260eb1b"
+    },
+    {
+      "number": 39,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:35",
+        "occurrence": 35,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_param_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt,ll_connection_param_rsp_pkt,ll_feature_req_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_param_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt",
+            "ll_connection_param_rsp_pkt",
+            "ll_feature_req_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "bd146e45814d8df3b67fe6519256b103ad08b60efa3076ad2cdcdc904f3128f7",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "bd146e45814d8df3b67fe6519256b103ad08b60efa3076ad2cdcdc904f3128f7",
+      "normalized_definition_sha256": "bd146e45814d8df3b67fe6519256b103ad08b60efa3076ad2cdcdc904f3128f7",
+      "execution_actions_sha256": "d7f39035bb762167270a6a572dd14897be647864aea8e5cb59f8d8f20b201f52"
+    },
+    {
+      "number": 40,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:31",
+        "occurrence": 31,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "1F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "1F"
+        },
+        "case_sha256": "935b75aced004bb8403e298312d7a9933ded90ca289a8243b7e3423842568f08",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "935b75aced004bb8403e298312d7a9933ded90ca289a8243b7e3423842568f08",
+      "normalized_definition_sha256": "c2f1d7679d38debfbd64f48beda104c2ef0fe3eec0572e0dec55e1070d5441cf",
+      "execution_actions_sha256": "44fb8b7ac5b35d211800f4dd0089b469e313e3c2b6988cc00635b47954b9dfbf"
+    },
+    {
+      "number": 41,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:39",
+        "occurrence": 39,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "21"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "21"
+        },
+        "case_sha256": "d14e8dec30ebbf62f91ce0e4ef57cadb637115312cbd00464fb731b7819d2415",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "d14e8dec30ebbf62f91ce0e4ef57cadb637115312cbd00464fb731b7819d2415",
+      "normalized_definition_sha256": "d14e8dec30ebbf62f91ce0e4ef57cadb637115312cbd00464fb731b7819d2415",
+      "execution_actions_sha256": "cf2e215cbe86698237784e6099c592b70b389bbd5fa62531f186571cd4ebf675"
+    },
+    {
+      "number": 42,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:30",
+        "occurrence": 30,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "10"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "10"
+        },
+        "case_sha256": "2628796e5728d5c858366d26ecf023478300049fd646925ea297971286b76ad3",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2628796e5728d5c858366d26ecf023478300049fd646925ea297971286b76ad3",
+      "normalized_definition_sha256": "2628796e5728d5c858366d26ecf023478300049fd646925ea297971286b76ad3",
+      "execution_actions_sha256": "dc80fbc03a067bd9a1b1a1e537ab4088e141f770288f739741a9a84a14a5dfdd"
+    },
+    {
+      "number": 43,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:23",
+        "occurrence": 23,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "03"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "03"
+        },
+        "case_sha256": "fab89caf2fdc200e6792f804dce44fef1d99ac2f051efcddafd7942e9b30fa89",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "fab89caf2fdc200e6792f804dce44fef1d99ac2f051efcddafd7942e9b30fa89",
+      "normalized_definition_sha256": "fab89caf2fdc200e6792f804dce44fef1d99ac2f051efcddafd7942e9b30fa89",
+      "execution_actions_sha256": "21f0c5f1d00ac6a7b9b614714b7189ae85fed231c6c738903f64a456e5c75bb4"
+    },
+    {
+      "number": 44,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:15",
+        "occurrence": 15,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_feature_req_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_feature_req_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "340f49b40d0f1613ad1e05373bdea41593b167908149c9d8b91326ccf6105570",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "340f49b40d0f1613ad1e05373bdea41593b167908149c9d8b91326ccf6105570",
+      "normalized_definition_sha256": "340f49b40d0f1613ad1e05373bdea41593b167908149c9d8b91326ccf6105570",
+      "execution_actions_sha256": "8d6e073e2663d07418db5e3de51def477264106e78672e356325e19492f21be0"
+    },
+    {
+      "number": 45,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:12",
+        "occurrence": 12,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "80"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "80"
+        },
+        "case_sha256": "2f385515aac1d0d3b2b6caa95ad7923ae5f2bb71598c1f2a611f0cc46ccc6ad8",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2f385515aac1d0d3b2b6caa95ad7923ae5f2bb71598c1f2a611f0cc46ccc6ad8",
+      "normalized_definition_sha256": "2f385515aac1d0d3b2b6caa95ad7923ae5f2bb71598c1f2a611f0cc46ccc6ad8",
+      "execution_actions_sha256": "1bc6f591e7b4be3244c0800a1d952d24c75a9b41591267e9f8388646b8b7500b"
+    },
+    {
+      "number": 46,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:26",
+        "occurrence": 26,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "01"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "01"
+        },
+        "case_sha256": "d4227b874adc9b241c0d6e0e156599fdcdda83a0fde3090d1343e7549dd3b5e0",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "d4227b874adc9b241c0d6e0e156599fdcdda83a0fde3090d1343e7549dd3b5e0",
+      "normalized_definition_sha256": "d4227b874adc9b241c0d6e0e156599fdcdda83a0fde3090d1343e7549dd3b5e0",
+      "execution_actions_sha256": "00708ebe8a0387ebcde325bc33fe85d366eda9cb8561b39ef678cde96df44341"
+    },
+    {
+      "number": 47,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:28",
+        "occurrence": 28,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_param_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt,ll_reject_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_param_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt",
+            "ll_reject_ind_pkt"
+          ]
+        },
+        "case_sha256": "273d2d10284f50f543c8335a0ddb90606a0c0bc909621a30afb16c64f1ecbc61",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "273d2d10284f50f543c8335a0ddb90606a0c0bc909621a30afb16c64f1ecbc61",
+      "normalized_definition_sha256": "273d2d10284f50f543c8335a0ddb90606a0c0bc909621a30afb16c64f1ecbc61",
+      "execution_actions_sha256": "a494975c28bdf8dad1b26cdd16dd7c03c6a844e51f9b1995dccd24b872546a21"
+    },
+    {
+      "number": 48,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:38",
+        "occurrence": 38,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "FF"
+        },
+        "case_sha256": "500bab331aa2823c6b885b240ab0f860662f7b4988334d990ed3a4b74a3a7252",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "500bab331aa2823c6b885b240ab0f860662f7b4988334d990ed3a4b74a3a7252",
+      "normalized_definition_sha256": "b32aea81e9fcfafd99f5717db2bb623d79a5cc5abb5b0f168169393cb9be7f9d",
+      "execution_actions_sha256": "644d453b35e3eff391ec56d1432d2bb4776f10d0383b6de81230f59e57a7f69f"
+    },
+    {
+      "number": 49,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:18",
+        "occurrence": 18,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_update_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt,ll_connection_param_rsp_pkt,ll_connection_update_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_update_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt",
+            "ll_connection_param_rsp_pkt",
+            "ll_connection_update_ind_pkt"
+          ]
+        },
+        "case_sha256": "2ed06a632bf463fdfe2083ce6d13b3f3004fc0600fe0c970c07490ddbb23cec2",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2ed06a632bf463fdfe2083ce6d13b3f3004fc0600fe0c970c07490ddbb23cec2",
+      "normalized_definition_sha256": "2ed06a632bf463fdfe2083ce6d13b3f3004fc0600fe0c970c07490ddbb23cec2",
+      "execution_actions_sha256": "56a9eeae4021730b9360fc080766560394c370f5143265a7f08a34ee596ba2ad"
+    },
+    {
+      "number": 50,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:40",
+        "occurrence": 40,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_ping_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_ping_req_pkt,ll_reject_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_ping_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_ping_req_pkt",
+            "ll_reject_ind_pkt"
+          ]
+        },
+        "case_sha256": "23638a92ea2f75b923272b5af050d3ce4dbf3d6778506ded9502890a58073e61",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "23638a92ea2f75b923272b5af050d3ce4dbf3d6778506ded9502890a58073e61",
+      "normalized_definition_sha256": "23638a92ea2f75b923272b5af050d3ce4dbf3d6778506ded9502890a58073e61",
+      "execution_actions_sha256": "dfc1c1108a72a70a069509d12cdd8ca0770ebe5652a34a25e466aac26b45e973"
+    },
+    {
+      "number": 51,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:21",
+        "occurrence": 21,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_ping_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_ping_req_pkt,ll_ping_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_ping_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_ping_req_pkt",
+            "ll_ping_rsp_pkt"
+          ]
+        },
+        "case_sha256": "9992e7830d64a36fa349198bebb1f6733b0c4332e2ff8900c1116a507a27ba59",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "9992e7830d64a36fa349198bebb1f6733b0c4332e2ff8900c1116a507a27ba59",
+      "normalized_definition_sha256": "9992e7830d64a36fa349198bebb1f6733b0c4332e2ff8900c1116a507a27ba59",
+      "execution_actions_sha256": "9c6468ae9bffb898915667601f9d1536a4c4803ff3a5c771d2fcd4cee583254f"
+    },
+    {
+      "number": 52,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:36",
+        "occurrence": 36,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_slave_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_slave_feature_req_pkt,ll_reject_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_slave_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_slave_feature_req_pkt",
+            "ll_reject_ind_pkt"
+          ]
+        },
+        "case_sha256": "3352915397e51eb4d9dfa4e8b826959e8e3d5963ebd148ea5a35d82343ada775",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "3352915397e51eb4d9dfa4e8b826959e8e3d5963ebd148ea5a35d82343ada775",
+      "normalized_definition_sha256": "3352915397e51eb4d9dfa4e8b826959e8e3d5963ebd148ea5a35d82343ada775",
+      "execution_actions_sha256": "9fefd7117c7c3d25c0d2cce5c9bbfd287c3ea652095bd48a7a4cbb293a564eca"
+    },
+    {
+      "number": 53,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:5",
+        "occurrence": 5,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "04"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "04"
+        },
+        "case_sha256": "a758e216407affc0391338fabd1b8ae25d7d3b8e6c33885e005159e9d0bafe19",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a758e216407affc0391338fabd1b8ae25d7d3b8e6c33885e005159e9d0bafe19",
+      "normalized_definition_sha256": "a758e216407affc0391338fabd1b8ae25d7d3b8e6c33885e005159e9d0bafe19",
+      "execution_actions_sha256": "eb77a4395b079da128a8c25ec50e4be0a9cc72edbada4d9059a609e551c01375"
+    },
+    {
+      "number": 54,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:32",
+        "occurrence": 32,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_ping_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_ping_req_pkt,ll_ping_rsp_pkt,ll_ping_req_pkt,ll_ping_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_ping_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_ping_req_pkt",
+            "ll_ping_rsp_pkt",
+            "ll_ping_req_pkt",
+            "ll_ping_rsp_pkt"
+          ]
+        },
+        "case_sha256": "e9449af985e6ea0de96015f70224120a784ee86594dd6d55e5038703739793ef",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "e9449af985e6ea0de96015f70224120a784ee86594dd6d55e5038703739793ef",
+      "normalized_definition_sha256": "e9449af985e6ea0de96015f70224120a784ee86594dd6d55e5038703739793ef",
+      "execution_actions_sha256": "b6465ca10cfad6678bb40baeee9882e2c311850aa768822c9018dcae7e64e443"
+    },
+    {
+      "number": 55,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:35",
+        "occurrence": 35,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "oob",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "oob",
+          "value_hex": "FF"
+        },
+        "case_sha256": "6ca8e69d46ad5f5a02761ec4f986bb1c8bd3314d4e302c4330b303cfcffd9b94",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "6ca8e69d46ad5f5a02761ec4f986bb1c8bd3314d4e302c4330b303cfcffd9b94",
+      "normalized_definition_sha256": "1de8c74daf5cc23ad8eef3be6d33edda4849d4eb4ed733ff4906a26cad52bdde",
+      "execution_actions_sha256": "858c830ea39a08933a8cd7d4d82c5061f920418fcd716ac771cc65b39205d0b2"
+    },
+    {
+      "number": 56,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:8",
+        "occurrence": 8,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "01"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "01"
+        },
+        "case_sha256": "a9b93d26e939b43447525a9b4eb5eece7d883322fdf6283f5f91db5121896c13",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a9b93d26e939b43447525a9b4eb5eece7d883322fdf6283f5f91db5121896c13",
+      "normalized_definition_sha256": "a9b93d26e939b43447525a9b4eb5eece7d883322fdf6283f5f91db5121896c13",
+      "execution_actions_sha256": "0e0a2f608440a08b6631f6e76050af8cd66452324f1cc4ee8e83a691d0209278"
+    },
+    {
+      "number": 57,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:50",
+        "occurrence": 50,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_req_pkt,ll_length_rsp_pkt,ll_length_req_pkt,ll_length_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_length_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt",
+            "ll_length_req_pkt",
+            "ll_length_rsp_pkt"
+          ]
+        },
+        "case_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+      "normalized_definition_sha256": "0666baa277a304d8ed794b84a25d0a74c3aaa2036b2912393535e7db39b75325",
+      "execution_actions_sha256": "ec669085ff9539246c01219d8c18e151f1636838e94ec4ca693ac872bb40ee4e"
+    },
+    {
+      "number": 58,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:27",
+        "occurrence": 27,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "02"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "02"
+        },
+        "case_sha256": "0dadeb9788011c476008eae63d9be0673aaaf84794e4dbc40997e272ba7d71d8",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0dadeb9788011c476008eae63d9be0673aaaf84794e4dbc40997e272ba7d71d8",
+      "normalized_definition_sha256": "0dadeb9788011c476008eae63d9be0673aaaf84794e4dbc40997e272ba7d71d8",
+      "execution_actions_sha256": "0591cf8dff1448188a238ae70911efd35805281874e537ac55e3e5619ab079d3"
+    },
+    {
+      "number": 59,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:18",
+        "occurrence": 18,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "20"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "20"
+        },
+        "case_sha256": "0e125eadd4c61ab3904fe8628947c3f3d7926e8e25594785b72b8d1bfa4bdce0",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0e125eadd4c61ab3904fe8628947c3f3d7926e8e25594785b72b8d1bfa4bdce0",
+      "normalized_definition_sha256": "0e125eadd4c61ab3904fe8628947c3f3d7926e8e25594785b72b8d1bfa4bdce0",
+      "execution_actions_sha256": "08f7b3bfd448edc6db428591e8bc72c4bfb1a9d00abed4c695c2996ac8691168"
+    },
+    {
+      "number": 60,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:33",
+        "occurrence": 33,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "FF"
+        },
+        "case_sha256": "a1b4d8cc8f696d808b726b39aa1156767444d8d7f2b32a33a65d5f57998cc668",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "a1b4d8cc8f696d808b726b39aa1156767444d8d7f2b32a33a65d5f57998cc668",
+      "normalized_definition_sha256": "2a662a7ec4f6cb0709d20f83d92be12cb3e64644fb90c5522055bfa19a956591",
+      "execution_actions_sha256": "cc98d89ec200a2bd97fff3290859e72bc57059e33f99cfc3d2c2467611be6c1c"
+    },
+    {
+      "number": 61,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:9",
+        "occurrence": 9,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_channel_map_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_channel_map_req_pkt"
+        },
+        "payload": {
+          "target": "ll_channel_map_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_channel_map_req_pkt"
+          ]
+        },
+        "case_sha256": "ec0c9e43bab45fbec68f855f4de27bebbcac1edefeee23a21d9fccff8a311fc0",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ec0c9e43bab45fbec68f855f4de27bebbcac1edefeee23a21d9fccff8a311fc0",
+      "normalized_definition_sha256": "ec0c9e43bab45fbec68f855f4de27bebbcac1edefeee23a21d9fccff8a311fc0",
+      "execution_actions_sha256": "802bfcadbed5d4f6d4e47ae726bfd326ca255db7c0fb020522181295bcf6ba70"
+    },
+    {
+      "number": 62,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:45",
+        "occurrence": 45,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "FF"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "FF"
+        },
+        "case_sha256": "9c779ec118f376584ae5cecd83d8a465535c0de95f7f63b49ca8c401b1da1a82",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "9c779ec118f376584ae5cecd83d8a465535c0de95f7f63b49ca8c401b1da1a82",
+      "normalized_definition_sha256": "9a526700eb13f92a9446bdabc1a17ecf8b8a583879472e6a47d9e26c5ac4ab45",
+      "execution_actions_sha256": "a9dd32e988dec3965e9a98b855c9bb609629a55a2f7e6a8f031c286455ab6ff1"
+    },
+    {
+      "number": 63,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:6",
+        "occurrence": 6,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "oob",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "oob",
+          "value_hex": "00"
+        },
+        "case_sha256": "2e2ff0dc0a6a38974df49d9e39cbf704c3dbc024e18b300679b48b5896016fe5",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2e2ff0dc0a6a38974df49d9e39cbf704c3dbc024e18b300679b48b5896016fe5",
+      "normalized_definition_sha256": "2e2ff0dc0a6a38974df49d9e39cbf704c3dbc024e18b300679b48b5896016fe5",
+      "execution_actions_sha256": "9d6580e98570660f5c62db7a141686820677c34f727471824bc2fa8ab95a7fec"
+    },
+    {
+      "number": 64,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:27",
+        "occurrence": 27,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_feature_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_feature_req_pkt,ll_feature_rsp_pkt,ll_feature_req_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_feature_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_feature_req_pkt",
+            "ll_feature_rsp_pkt",
+            "ll_feature_req_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "b349b5346cad3dd7c1f981af37839fa2048fc8ab0c9db463053a52b1a7f8d5ae",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "b349b5346cad3dd7c1f981af37839fa2048fc8ab0c9db463053a52b1a7f8d5ae",
+      "normalized_definition_sha256": "b349b5346cad3dd7c1f981af37839fa2048fc8ab0c9db463053a52b1a7f8d5ae",
+      "execution_actions_sha256": "8239a25c83f45e2883605d075428c7f0adf5e09e39b47139f8172e51d0f66c44"
+    },
+    {
+      "number": 65,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:29",
+        "occurrence": 29,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_update_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt,ll_connection_update_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_update_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt",
+            "ll_connection_update_ind_pkt"
+          ]
+        },
+        "case_sha256": "58ac55256b3d2c330b3a86d83348546a027e5b917f85c2e9da215c185c162a32",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "58ac55256b3d2c330b3a86d83348546a027e5b917f85c2e9da215c185c162a32",
+      "normalized_definition_sha256": "58ac55256b3d2c330b3a86d83348546a027e5b917f85c2e9da215c185c162a32",
+      "execution_actions_sha256": "d7fdf9e6b19480bbb04de2e4a5eeda49ee6635d35ef3b67fd2ada8f99fb34fea"
+    },
+    {
+      "number": 66,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:49",
+        "occurrence": 49,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "10"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "10"
+        },
+        "case_sha256": "35c210c8a916a4f64437257ab10d086a8cbe0028304a982a545adf408991e551",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "35c210c8a916a4f64437257ab10d086a8cbe0028304a982a545adf408991e551",
+      "normalized_definition_sha256": "35c210c8a916a4f64437257ab10d086a8cbe0028304a982a545adf408991e551",
+      "execution_actions_sha256": "d0ca9052d868fd4951f06307cfa1ddd644e9882e55149538dc04301175bec445"
+    },
+    {
+      "number": 67,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:12",
+        "occurrence": 12,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_feature_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_feature_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "cf8afea54e4285e1276af9a02d7bc0c9a8b1749d26ab39a18fef8513dbcc3347",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "cf8afea54e4285e1276af9a02d7bc0c9a8b1749d26ab39a18fef8513dbcc3347",
+      "normalized_definition_sha256": "cf8afea54e4285e1276af9a02d7bc0c9a8b1749d26ab39a18fef8513dbcc3347",
+      "execution_actions_sha256": "d672256fb1d2935a2b19c908299480d1991ff1888159b06215fc0ca0a5b4d45e"
+    },
+    {
+      "number": 68,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:17",
+        "occurrence": 17,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_param_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt,ll_connection_param_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_param_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt",
+            "ll_connection_param_rsp_pkt"
+          ]
+        },
+        "case_sha256": "e9c39036dedd9096668c750ccd2c26aa9777c49ad59d1a8482d1d0ba217c15c8",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "e9c39036dedd9096668c750ccd2c26aa9777c49ad59d1a8482d1d0ba217c15c8",
+      "normalized_definition_sha256": "e9c39036dedd9096668c750ccd2c26aa9777c49ad59d1a8482d1d0ba217c15c8",
+      "execution_actions_sha256": "55fef1d58dba7942c6ee7ac8d1bf3bdeb3bf4efa1bbdd822e7e781dd851ced8d"
+    },
+    {
+      "number": 69,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:43",
+        "occurrence": 43,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_update_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_update_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_update_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_update_ind_pkt"
+          ]
+        },
+        "case_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+      "normalized_definition_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+      "execution_actions_sha256": "f278127274c5d8fadac58cfb4ceac7c2c946c45cdd39157a5460240fadf112da"
+    },
+    {
+      "number": 70,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:2",
+        "occurrence": 2,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_reject_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_reject_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_reject_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_reject_ind_pkt"
+          ]
+        },
+        "case_sha256": "9b60dd943e4ec9e5cc214bb3ddb04878a21c85a77ecbaec52b1a5cdfd9b150b2",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "9b60dd943e4ec9e5cc214bb3ddb04878a21c85a77ecbaec52b1a5cdfd9b150b2",
+      "normalized_definition_sha256": "9b60dd943e4ec9e5cc214bb3ddb04878a21c85a77ecbaec52b1a5cdfd9b150b2",
+      "execution_actions_sha256": "3768c473eb559a71914e3b0aac906b39483eeb4e813aae356cbee9b43bb580f8"
+    },
+    {
+      "number": 71,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:44",
+        "occurrence": 44,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "responder_key_distribution",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "responder_key_distribution",
+          "value_hex": "00"
+        },
+        "case_sha256": "8b6143c8b3a2fbe4e5088174d508406eb05eb415e1770e33847ba120b3656ced",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "8b6143c8b3a2fbe4e5088174d508406eb05eb415e1770e33847ba120b3656ced",
+      "normalized_definition_sha256": "8b6143c8b3a2fbe4e5088174d508406eb05eb415e1770e33847ba120b3656ced",
+      "execution_actions_sha256": "449e18c913f8bb7db6164d18bbe8ec9e18b2a987568c640f9fc06c47a0d35d00"
+    },
+    {
+      "number": 72,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:16",
+        "occurrence": 16,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "14"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "14"
+        },
+        "case_sha256": "0bf7e166d258dd3db17af3aedf780e003f234f98f5caa3182ee0bad1a3d6526a",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "0bf7e166d258dd3db17af3aedf780e003f234f98f5caa3182ee0bad1a3d6526a",
+      "normalized_definition_sha256": "0bf7e166d258dd3db17af3aedf780e003f234f98f5caa3182ee0bad1a3d6526a",
+      "execution_actions_sha256": "27b7140f6e92fcd1ae82101ea9323cbee22bc4aee235cbdfbf69136f59437a66"
+    },
+    {
+      "number": 73,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:1",
+        "occurrence": 1,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "00"
+        },
+        "case_sha256": "5a89b84e8a717626135067ff1e9cc7ac34a748981d14f002b58b5e2b199f305c",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "5a89b84e8a717626135067ff1e9cc7ac34a748981d14f002b58b5e2b199f305c",
+      "normalized_definition_sha256": "5a89b84e8a717626135067ff1e9cc7ac34a748981d14f002b58b5e2b199f305c",
+      "execution_actions_sha256": "d2c20f8a950813f23518cfc00c246353c193a02447fe9c76f9cabe90847c83ce"
+    },
+    {
+      "number": 74,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:3",
+        "occurrence": 3,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_param_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_param_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt"
+          ]
+        },
+        "case_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+      "normalized_definition_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+      "execution_actions_sha256": "8511e712ed3086009fd9f1b46c0dbf8fbaabd132eb9e23eb9e30617440152ee9"
+    },
+    {
+      "number": 75,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:34",
+        "occurrence": 34,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "oob",
+          "02"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "oob",
+          "value_hex": "02"
+        },
+        "case_sha256": "ee360601528063092a38df64d24bf8563ac34b39e781d8dbaf46b48d39d89d57",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ee360601528063092a38df64d24bf8563ac34b39e781d8dbaf46b48d39d89d57",
+      "normalized_definition_sha256": "ee360601528063092a38df64d24bf8563ac34b39e781d8dbaf46b48d39d89d57",
+      "execution_actions_sha256": "7279f5b4cd5243e241c981d6fd56695e84001be03df16c2be5db812b6c75f7a8"
+    },
+    {
+      "number": 76,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:42",
+        "occurrence": 42,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_length_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_rsp_pkt"
+          ]
+        },
+        "case_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+      "normalized_definition_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+      "execution_actions_sha256": "4e0c8d783a119183bb818276dce8b9aeb36a3920283cbfad0fe9e3674e33ed9c"
+    },
+    {
+      "number": 77,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:2",
+        "occurrence": 2,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "01"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "01"
+        },
+        "case_sha256": "ef1b9feeb57d071c81e3eac48d22278c30fcf0e5ea05c816d516616fcfa27579",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ef1b9feeb57d071c81e3eac48d22278c30fcf0e5ea05c816d516616fcfa27579",
+      "normalized_definition_sha256": "ef1b9feeb57d071c81e3eac48d22278c30fcf0e5ea05c816d516616fcfa27579",
+      "execution_actions_sha256": "060d5619d71aeaaf9702c54afedcbce5d393abf64b53319406bc3f8b312838a0"
+    },
+    {
+      "number": 78,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:15",
+        "occurrence": 15,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "10"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "10"
+        },
+        "case_sha256": "4b849a400b9b379f805571dc5810978925b73efe29772657802d1dbb7ab9d0e2",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "4b849a400b9b379f805571dc5810978925b73efe29772657802d1dbb7ab9d0e2",
+      "normalized_definition_sha256": "4b849a400b9b379f805571dc5810978925b73efe29772657802d1dbb7ab9d0e2",
+      "execution_actions_sha256": "403f61430132cb6893457b68c015699972081f91f4658366bd42394a3a422023"
+    },
+    {
+      "number": 79,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:45",
+        "occurrence": 45,
+        "source_key": null,
+        "raw": {
+          "packet_name": "smp_security_request_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,smp_security_request_pkt"
+        },
+        "payload": {
+          "target": "smp_security_request_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "smp_security_request_pkt"
+          ]
+        },
+        "case_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+      "normalized_definition_sha256": "441c090565c4c2ee8f4881df15bc01e299b7dc04103a84da09135670d4583c20",
+      "execution_actions_sha256": "6e76748cc249f03267ff3573f927117fe2df30f5210ce90b10877ff8d21ec43a"
+    },
+    {
+      "number": 80,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:46",
+        "occurrence": 46,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_param_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_param_req_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_param_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_param_req_pkt"
+          ]
+        },
+        "case_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+      "normalized_definition_sha256": "1314e08bd556f9319f31c3c0f39097df978fd96913e93a1541359e5171183d86",
+      "execution_actions_sha256": "8511e712ed3086009fd9f1b46c0dbf8fbaabd132eb9e23eb9e30617440152ee9"
+    },
+    {
+      "number": 81,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:10",
+        "occurrence": 10,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_connection_update_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_connection_update_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_connection_update_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_connection_update_ind_pkt"
+          ]
+        },
+        "case_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+      "normalized_definition_sha256": "76c679948fcf4e5df3abea19ffbfa768e44614485f39cf837e859b1b1cebacc7",
+      "execution_actions_sha256": "f278127274c5d8fadac58cfb4ceac7c2c946c45cdd39157a5460240fadf112da"
+    },
+    {
+      "number": 82,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:24",
+        "occurrence": 24,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_unknown_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_unknown_rsp_pkt,ll_reject_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_unknown_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_unknown_rsp_pkt",
+            "ll_reject_ind_pkt"
+          ]
+        },
+        "case_sha256": "390a246e5df5aac88238aff9932161d0a5090ce5cac36a8f318674d9f5dd31c9",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "390a246e5df5aac88238aff9932161d0a5090ce5cac36a8f318674d9f5dd31c9",
+      "normalized_definition_sha256": "390a246e5df5aac88238aff9932161d0a5090ce5cac36a8f318674d9f5dd31c9",
+      "execution_actions_sha256": "6605d8cee5624f91889afa01dc7b0dd2658a2caa5484a67132d07c3bcb0e97c4"
+    },
+    {
+      "number": 83,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:14",
+        "occurrence": 14,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_terminate_ind_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_terminate_ind_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+      "normalized_definition_sha256": "1fcf8c1e92f19b84c042a7384ad142dbd6427d32fb086db6ef9f15d82e27ca33",
+      "execution_actions_sha256": "ab24f0e97edc5fbe11c75c986b6c70161a303d5bca03706d77e1a0833333394d"
+    },
+    {
+      "number": 84,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:30",
+        "occurrence": 30,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_reject_ind_ext_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_reject_ind_ext_pkt,ll_terminate_ind_pkt"
+        },
+        "payload": {
+          "target": "ll_reject_ind_ext_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_reject_ind_ext_pkt",
+            "ll_terminate_ind_pkt"
+          ]
+        },
+        "case_sha256": "7bf9fa19ebbdad750298b1b5846891f43748b7001c3ad290be608fe892c0dca2",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "7bf9fa19ebbdad750298b1b5846891f43748b7001c3ad290be608fe892c0dca2",
+      "normalized_definition_sha256": "7bf9fa19ebbdad750298b1b5846891f43748b7001c3ad290be608fe892c0dca2",
+      "execution_actions_sha256": "8b8c326618a01e0ca7a5a4dcfb9251c17cea0016655a0c769d1cbccf2c4a8e71"
+    },
+    {
+      "number": 85,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:21",
+        "occurrence": 21,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "01"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "01"
+        },
+        "case_sha256": "67b4a99bbf551bdd41341dcc855e5976974750a22ca21b879fa5d165b1e26e30",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "67b4a99bbf551bdd41341dcc855e5976974750a22ca21b879fa5d165b1e26e30",
+      "normalized_definition_sha256": "67b4a99bbf551bdd41341dcc855e5976974750a22ca21b879fa5d165b1e26e30",
+      "execution_actions_sha256": "0549538491c74a81395e3fc80f8b3d8fcd6bb9eba197af88df8c37e1bd991df4"
+    },
+    {
+      "number": 86,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:32",
+        "occurrence": 32,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "05"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "05"
+        },
+        "case_sha256": "5d0eccdd716f1b10032f3c3cab902e9948b878fe0a4489c8d3b629f0eb9469a9",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "5d0eccdd716f1b10032f3c3cab902e9948b878fe0a4489c8d3b629f0eb9469a9",
+      "normalized_definition_sha256": "5d0eccdd716f1b10032f3c3cab902e9948b878fe0a4489c8d3b629f0eb9469a9",
+      "execution_actions_sha256": "ce61818aa17a96a5e0f9e44f1c45304fac5770d3da02f8b779eaf96765db9d78"
+    },
+    {
+      "number": 87,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:1",
+        "occurrence": 1,
+        "source_key": null,
+        "raw": {
+          "packet_name": "smp_pairing_failed_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,smp_pairing_failed_pkt"
+        },
+        "payload": {
+          "target": "smp_pairing_failed_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "smp_pairing_failed_pkt"
+          ]
+        },
+        "case_sha256": "2a92fe14768948ed340e9edd058d4e0249b662cdf3dfcd03972bed845bdca12a",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "2a92fe14768948ed340e9edd058d4e0249b662cdf3dfcd03972bed845bdca12a",
+      "normalized_definition_sha256": "2a92fe14768948ed340e9edd058d4e0249b662cdf3dfcd03972bed845bdca12a",
+      "execution_actions_sha256": "e755d2f60318e007b04358682928fd2c5cbb8224503237c33e9704b23bd812ff"
+    },
+    {
+      "number": 88,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:3",
+        "occurrence": 3,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "iocap",
+          "02"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "iocap",
+          "value_hex": "02"
+        },
+        "case_sha256": "b31394f61e859aa97852d9775eb5ead8146e800ae72f6d903b49dadd98f2930d",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "b31394f61e859aa97852d9775eb5ead8146e800ae72f6d903b49dadd98f2930d",
+      "normalized_definition_sha256": "b31394f61e859aa97852d9775eb5ead8146e800ae72f6d903b49dadd98f2930d",
+      "execution_actions_sha256": "8995488d267a6f76d124a7726d01afcffb978bd33f1912004e7a1a3de3581684"
+    },
+    {
+      "number": 89,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:5",
+        "occurrence": 5,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_length_rsp_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_length_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_length_rsp_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_length_rsp_pkt"
+          ]
+        },
+        "case_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+      "normalized_definition_sha256": "94350778b659313c5fa29219924bcb31a94c4370c67b4a9608b42bbe46dccbeb",
+      "execution_actions_sha256": "4e0c8d783a119183bb818276dce8b9aeb36a3920283cbfad0fe9e3674e33ed9c"
+    },
+    {
+      "number": 90,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:41",
+        "occurrence": 41,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "initiator_key_distribution",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "initiator_key_distribution",
+          "value_hex": "00"
+        },
+        "case_sha256": "41e58466e90c887b6c0af368670bdeae29b6a3c753fe1703512ce2cfd747b353",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "41e58466e90c887b6c0af368670bdeae29b6a3c753fe1703512ce2cfd747b353",
+      "normalized_definition_sha256": "41e58466e90c887b6c0af368670bdeae29b6a3c753fe1703512ce2cfd747b353",
+      "execution_actions_sha256": "07c6824d9e48869a186bbe4cd27e6f36840937f1f90c6b74cd992e338437e1f0"
+    },
+    {
+      "number": 91,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:40",
+        "occurrence": 40,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "30"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "30"
+        },
+        "case_sha256": "192ddafb2d5b96cc3b0b5e29118fa1ef17c6c01f69ce605a596c5065e5251fb0",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "192ddafb2d5b96cc3b0b5e29118fa1ef17c6c01f69ce605a596c5065e5251fb0",
+      "normalized_definition_sha256": "192ddafb2d5b96cc3b0b5e29118fa1ef17c6c01f69ce605a596c5065e5251fb0",
+      "execution_actions_sha256": "c0616a6a329bada39c5fc6b52d5e44960be76a4c160394fbcb676fcee413cdb5"
+    },
+    {
+      "number": 92,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:41",
+        "occurrence": 41,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_feature_req_pkt,ll_feature_rsp_pkt,ll_feature_req_pkt"
+        },
+        "payload": {
+          "target": "ll_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_feature_req_pkt",
+            "ll_feature_rsp_pkt",
+            "ll_feature_req_pkt"
+          ]
+        },
+        "case_sha256": "38c78427ea51e69dc356d6b47bf2a426e5bde19204c0851db517486b1c802a9b",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "38c78427ea51e69dc356d6b47bf2a426e5bde19204c0851db517486b1c802a9b",
+      "normalized_definition_sha256": "38c78427ea51e69dc356d6b47bf2a426e5bde19204c0851db517486b1c802a9b",
+      "execution_actions_sha256": "7288f10509295f931a5193aa0dd9d1992c8f950a11c49d7b23029b161108a856"
+    },
+    {
+      "number": 93,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:10",
+        "occurrence": 10,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "0F"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "0F"
+        },
+        "case_sha256": "bddffcf7808bd856000d058aeee18fab8658f3fc323011ca911aa9424a2bca3d",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "bddffcf7808bd856000d058aeee18fab8658f3fc323011ca911aa9424a2bca3d",
+      "normalized_definition_sha256": "feba93e7ffea5a3c35b6955834087c7ba0be785d1cb5d530302ba39750891763",
+      "execution_actions_sha256": "f741fc66fa3b3c8bcda9efacf5504bcd3b968bbcb86f86deec4ab305759f020e"
+    },
+    {
+      "number": 94,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:19",
+        "occurrence": 19,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "max_key_size",
+          "00"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "max_key_size",
+          "value_hex": "00"
+        },
+        "case_sha256": "dc646e426d1a5be1a08859f4ace3f76d1afeeb1b722a2300fcd245820801b23a",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "dc646e426d1a5be1a08859f4ace3f76d1afeeb1b722a2300fcd245820801b23a",
+      "normalized_definition_sha256": "dc646e426d1a5be1a08859f4ace3f76d1afeeb1b722a2300fcd245820801b23a",
+      "execution_actions_sha256": "78ddda9d5e84b86d570d48117b94293595901184fc5275c0d693c8e732d5bd7b"
+    },
+    {
+      "number": 95,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "field",
+        "candidate_id": "direct_llm:72322:field:13",
+        "occurrence": 13,
+        "source_key": null,
+        "raw": [
+          "pairing_request_pkt",
+          "SM_Pairing_Request",
+          "authentication",
+          "90"
+        ],
+        "payload": {
+          "packet": "pairing_request_pkt",
+          "layer": "SM_Pairing_Request",
+          "field": "authentication",
+          "value_hex": "90"
+        },
+        "case_sha256": "ee65cf36dd93a4c95ba3ac0dc925331e3f86fdf407716449da8554c7efe69ec6",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "ee65cf36dd93a4c95ba3ac0dc925331e3f86fdf407716449da8554c7efe69ec6",
+      "normalized_definition_sha256": "ee65cf36dd93a4c95ba3ac0dc925331e3f86fdf407716449da8554c7efe69ec6",
+      "execution_actions_sha256": "651ab7d1ba28e6a234dde856b866a9dcc3319661099e05e47f4e6c422f3c1390"
+    },
+    {
+      "number": 96,
+      "candidate": {
+        "format": "generation-candidate-1",
+        "scope": "jw_early_development_v1",
+        "generator": "direct_llm",
+        "seed": 72322,
+        "pairing": "just_works",
+        "branch": "state",
+        "candidate_id": "direct_llm:72322:state:48",
+        "occurrence": 48,
+        "source_key": null,
+        "raw": {
+          "packet_name": "ll_slave_feature_req_pkt",
+          "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,smp_pairing_request_pkt,ll_slave_feature_req_pkt,ll_slave_feature_req_pkt,ll_feature_rsp_pkt"
+        },
+        "payload": {
+          "target": "ll_slave_feature_req_pkt",
+          "steps": [
+            "ll_version_ind_pkt",
+            "ll_feature_req_pkt",
+            "ll_length_req_pkt",
+            "smp_pairing_request_pkt",
+            "ll_slave_feature_req_pkt",
+            "ll_slave_feature_req_pkt",
+            "ll_feature_rsp_pkt"
+          ]
+        },
+        "case_sha256": "1d507f9905a441b3fc0c4fc5479733f5e04525cc5993ab5a042a5e6024529d47",
+        "status": "static_eligible",
+        "reason": "within_development_scope",
+        "static_status": "static_eligible",
+        "static_reason": "within_development_scope",
+        "execution_authorized": false
+      },
+      "exact_case_sha256": "1d507f9905a441b3fc0c4fc5479733f5e04525cc5993ab5a042a5e6024529d47",
+      "normalized_definition_sha256": "1d507f9905a441b3fc0c4fc5479733f5e04525cc5993ab5a042a5e6024529d47",
+      "execution_actions_sha256": "71c13a3a7c9fbbe031d5d63c3a4ab1c5e310d5aab9294c38a161bb1b5e95d704"
+    }
+  ],
+  "generation_runs": {
+    "direct_llm": {
+      "summary_sha256": "6302df0d04a134853bb6f4de4018013e9fbef7b01cc7dd524869bf84757b8a83",
+      "manifest_sha256": "b8ab2fd435200e47f2e93e8d3ec18486b4fc936ee2867379ee4b9c55d0cd4213",
+      "candidates_sha256": "087d20bf5899fa83afb66488040693c5f8ff7a4ec53b32cf4df3c03aabb93ef2",
+      "seed": 72322,
+      "branch_counts": {
+        "field": {
+          "proposed": 50,
+          "status_counts": {
+            "static_eligible": 50
+          },
+          "reason_counts": {
+            "within_development_scope": 50
+          },
+          "static_eligible": 50,
+          "duplicate_exact_eligible_occurrences": 0,
+          "requested": 50,
+          "within_budget_proposed": 50,
+          "unfilled_slots": 0,
+          "exact_requested_count": true
+        },
+        "state": {
+          "proposed": 51,
+          "status_counts": {
+            "static_eligible": 46,
+            "ineligible": 4,
+            "over_budget": 1
+          },
+          "reason_counts": {
+            "within_development_scope": 46,
+            "seed_continues_after_terminating_or_link_changing_control": 4,
+            "beyond_requested_branch_count": 1
+          },
+          "static_eligible": 46,
+          "duplicate_exact_eligible_occurrences": 5,
+          "requested": 50,
+          "within_budget_proposed": 50,
+          "unfilled_slots": 0,
+          "exact_requested_count": false
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "scripts/stage53_execute.py": "4447af20dcb1bc2af248345cfe36d32e7d3a5f2b33c5bdcf7c065a03909c1878",
+    "srcs/Generation/execution.py": "25b1971b1b9dbdd5e30177d5b8dca533bd36c1a305bfd52e97d452cbe1b4fded",
+    "srcs/Generation/candidates.py": "6e5fad0b44774e4d8e007ff6e30edf4a560542c27c30d5c3d88bcea45ef4a66f",
+    "srcs/Generation/generators.py": "52519c9faa3ddb2ef8572581e6e6c5c747b462cc8ac5125235a7144448e3745c",
+    "scripts/stage5_generate.py": "3d9f2878c587e347e7cc4533c1363ef4bbbd18bd58b0b3fb9ce4656bd35d1952",
+    "srcs/Test_Seq_Generation/SemFuzz.py": "24b10aabcc601b79d72adb8199ef78b39b043b6119bb60fabdedcb5139036094",
+    "data/sem_seed/merged_augmented.xml": "265f0f877d097d201ac509364eae55349a1f2635085abdb2c77b452936639d11",
+    "srcs/Send_Packet/Bluetooth_SUL.py": "8dd347b05d8e30184bfb055c0b38d4e581efcc0579b8e666e604e40c198fc796",
+    "srcs/Send_Packet/Packet_Constuction.py": "5b5ddf7db3468f4da9f8ea6d8f9591c13c72769f5fe7659cba30c482f7ed65f4",
+    "libs/driver/NRF52_dongle.py": "6cca53ba66a40de57763e795a68643bea5ef7d0f74de743fddcd28f3b0e480e2",
+    "srcs/Send_Packet/AutoDiscovery.py": "17d5dbd17d518cbff80631c2b3770d3c2b08eef2e231495af11700cfb88a3c29",
+    "srcs/Send_Packet/constant.py": "0c1ed1ea8a034dea36f7d69f46f34906d2a186da5d90d0c995aca0982c918df9",
+    "srcs/Config_File/Esp32/config.py": "a4fc09d8ff184a72a74eb202b124c13d371793a21800d1b75ebba32b534b4345",
+    "srcs/Config_File/Esp32/esp_ble_security.ini": "7e88ede18afd42d08c228ce9fc132c6fd56c34820dc41f740de71766a9505823",
+    "ble_secure_connections_pairing_test.py": "260acc22664d909029882054345bea59130b226d438d64719c23a9e813da9aea",
+    "scripts/review_stage3310_justworks_trace.py": "5811ee8e27841e6d2a7ad5c241d01f3baf521f65e1e1a7cbbeca678591336efe",
+    "scripts/review_stage339_justworks_esp32.py": "97fea246792aef0db33a6b4a864337e3f4e993da3330281fe381b523e94584b7",
+    "srcs/Oracle/adapters/campaign_timeline.py": "830c502dbdc374978b9103a667d33a2caec9c9eb35f756a08e9d0595c0f7190d",
+    "srcs/Test_Seq_Generation/pairing_coverage_model.py": "dca0381ce38a13ffe1aa34994df754cb8124656cffaa69eb6b9cba4f8a6c2d0f",
+    "srcs/Test_Seq_Generation/mutation_execution.py": "4d78bfda6e2fb1c3532e66c346547edaa08648c948e8e2f2014f3875bae69070"
+  },
+  "platform_code_sha256": {
+    "scripts/stage54_platform.py": "7169f2650d407c2d0f11228b9fb481cf5d843f08b633c50e54dbbe3a244fcf19",
+    "srcs/Comparison/campaign_metrics.py": "8b0746e3fcfafd2204522751ebf9a6cb0a9d5100558062173616c012f98c2cfd",
+    "scripts/stage339_experiment_planner.py": "f79f77863f161eaaf60bc2ccaf758220a127376e97afcbcfc87ae989e154f134",
+    "scripts/run_stage339_batches.py": "714a5b59d0ce65a843c3bdcc0015c280897d1d417e6502b5d1c244ce92a816db",
+    "scripts/review_stage339_coverage.py": "820635aab160596e661a49f71ad6307dd16163fa3abbd67183d75fd6dd1418c9",
+    "scripts/review_stage339_unattended.py": "84e55939221882a2cede8c0011d9a0ba8188fa14014fa950c4fe19e34db5d7ac",
+    "srcs/Oracle/adapters/campaign.py": "158af9d23adb467b9e2b244569879258efaf7214c2ad06ffd992d4fcb9d77fb0",
+    "srcs/Comparison/inputs.py": "8d5b1922b1fb77fcdd360989693f3ad771e2858ea94ee1900bf741ed7913c5ba",
+    "srcs/Comparison/runner.py": "95ef4af9596cc09ce409b33191da961a145c86af1971e8b15926c27295eb3880",
+    "srcs/Comparison/metrics.py": "2cc673650539964472cc184cad01ee76e6ebcb4d2693cfd17cbdfe5c4134b530",
+    "scripts/paired_validation.py": "bee081a6b1a6f30443f99e3bafb1cfe6d3013b91d5bc1bfdcfd16add25160263"
+  },
+  "configuration": {
+    "format": "stage54-config-1",
+    "purpose": "development_pilot",
+    "seeds": [
+      72311,
+      72322,
+      72333,
+      72344,
+      72355
+    ],
+    "fields": 50,
+    "states": 50,
+    "seconds": 1200,
+    "generation_fields": 50,
+    "generation_states": 50,
+    "validation_api_requests": 300
+  },
+  "allocation": {
+    "field": {
+      "requested": 50,
+      "eligible": 50,
+      "scheduled": 50,
+      "unfilled": 0
+    },
+    "state": {
+      "requested": 50,
+      "eligible": 46,
+      "scheduled": 46,
+      "unfilled": 4
+    }
+  },
+  "repo_commit": "7398bdd5f4848d169cb36083f47d3005180204cc",
+  "started_utc": "2026-12-05T15:49:10.848692+00:00",
+  "pairing": "just_works",
+  "owned_esp32_attested": true,
+  "jw_firmware_attested": true,
+  "port": "/dev/ttyACM0",
+  "serial_log": "/media/sf_Shared/esp32_events.log",
+  "reference_timeout_seconds": 180,
+  "case_timeout_cap_seconds": 120,
+  "serial_capture_tail_seconds": 1.2,
+  "runtime_policy": "monotonic_candidate_phase_deadline_after_reference; cleanup_overrun_recorded",
+  "executor": "one_fresh_legacy_Fuzz_Session_per_case",
+  "final_experiment": false
+}

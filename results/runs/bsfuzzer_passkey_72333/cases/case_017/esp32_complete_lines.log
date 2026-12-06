@@ -1,0 +1,33 @@
+W (815539) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xF6402B1C207C
+W (815539) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (815549) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (815549) BT_BTM: Deleting unpaired device F6:40:2B:1C:20:7C
+I (815559) SEC_GATTS_DEMO: Disconnected, remote f6:40:2b:1c:20:7c, reason 0x8
+W (815559) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: f6402b1c207c
+W (815569) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: f6402b1c207c
+I (815589) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr f6:40:2b:1c:20:7c
+I (815589) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (815599) SEC_GATTS_DEMO: Bonded devices number 3
+I (815599) SEC_GATTS_DEMO: [0] addr_type 1, addr c7:58:65:f0:52:e3
+I (815609) SEC_GATTS_DEMO: [1] addr_type 1, addr d2:b1:68:ad:df:c7
+I (815609) SEC_GATTS_DEMO: [2] addr_type 1, addr d6:53:48:df:bf:c8
+I (815639) SEC_GATTS_DEMO: Advertising start successfully
+W (820929) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x0 dev_find 1
+W (820929) BT_BTM: Deleting unpaired device C9:42:DC:C8:44:77
+I (821569) SEC_GATTS_DEMO: Connected, conn_id 0, remote c9:42:dc:c8:44:77
+W (821569) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (822079) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (822809) BT_SMP: Commitment check fails
+
+W (822809) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 81, role=peripheral, BDA:0xC942DCC84477
+W (822809) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (822819) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: c942dcc84477
+I (822829) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr c9:42:dc:c8:44:77
+I (822839) SEC_GATTS_DEMO: Pairing failed, reason 0x51
+I (822849) SEC_GATTS_DEMO: Bonded devices number 3
+I (822849) SEC_GATTS_DEMO: [0] addr_type 1, addr c7:58:65:f0:52:e3
+I (822859) SEC_GATTS_DEMO: [1] addr_type 1, addr d2:b1:68:ad:df:c7
+I (822859) SEC_GATTS_DEMO: [2] addr_type 1, addr d6:53:48:df:bf:c8

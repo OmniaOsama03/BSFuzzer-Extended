@@ -1,0 +1,229 @@
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 6d:47:20:17:ce:50 (TxAdd=1)
+Advertiser Address:  6d:47:20:17:ce:50
+config_file:  /home/omnia03/BSFuzzer-Supplementary/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  bc:cf:1b:15:03:cf
+Advertiser Address:  6d:47:20:17:ce:50
+-----------------Pre Start-----------------
+Master Address:  27:77:be:d8:2c:c9
+Advertiser Address:  6d:47:20:17:ce:50
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_FEATURE_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_RSP
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0x40ef2
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0x40ef2
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_FEATURE_RSP
+###[ LL_FEATURE_RSP ]### 
+           feature_set= le_encryption+conn_par_req_proc+ext_reject_ind+slave_init_feat_exch+le_ping+le_data_len_ext+ll_privacy+ext_scan_filter
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_FEATURE_RSP
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_LENGTH_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_RSP
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0x1db43a
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 9
+###[ BTLE_CTRL ]### 
+        opcode    = LL_LENGTH_RSP
+###[  LL_LENGTH_RSP ]### 
+           max_rx_bytes= 0xfb
+           max_rx_time= 0x848
+           max_tx_bytes= 0xfb
+           max_tx_time= 0x848
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_LENGTH_RSP
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_VERSION_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+[35mRX <--- BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Security_Request
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xc15a13
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 6
+###[ L2CAP header ]### 
+        len       = 2
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 11
+###[ Security Request ]### 
+              auth_req  = 9
+
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xc15a13
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 6
+###[ L2CAP header ]### 
+        len       = 2
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 11
+###[ Security Request ]### 
+              auth_req  = 9
+
+[33mRX <--- BTLE|BTLE_DATA|L2CAP_Hdr|SM_Hdr|SM_Security_Request
+[33mTX ---> BTLE|BTLE_DATA|L2CAP_Hdr|SM_Hdr|SM_Pairing_Request
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Request
+[35mRX <--- BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Response
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xa572c6
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 11
+###[ L2CAP header ]### 
+        len       = 7
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 2
+###[ Pairing Response ]### 
+              iocap     = NoInputNoOutput
+              oob       = Not Present
+              authentication= 9
+              max_key_size= 16
+              initiator_key_distribution= 3
+              responder_key_distribution= 3
+
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xa572c6
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = start
+     len       = 11
+###[ L2CAP header ]### 
+        len       = 7
+        cid       = 6
+###[ SM header ]### 
+           sm_command= 2
+###[ Pairing Response ]### 
+              iocap     = NoInputNoOutput
+              oob       = Not Present
+              authentication= 9
+              max_key_size= 16
+              initiator_key_distribution= 3
+              responder_key_distribution= 3
+
+[33mRX <--- BTLE|BTLE_DATA|L2CAP_Hdr|SM_Hdr|SM_Pairing_Response
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_CONNECTION_PARAM_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_CONNECTION_PARAM_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_REJECT_EXT_IND
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xd20d0c
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 3
+###[ BTLE_CTRL ]### 
+        opcode    = LL_REJECT_EXT_IND
+###[ LL_REJECT_EXT_IND ]### 
+           reject_opcode= 0xf
+           error_code= 0x1e
+
+###[ BT4LE ]### 
+  access_addr= 0x1f21492f
+  crc       = 0xd20d0c
+###[ BTLE data header ]### 
+     RFU       = 0
+     MD        = 0
+     SN        = 0
+     NESN      = 1
+     LLID      = control
+     len       = 3
+###[ BTLE_CTRL ]### 
+        opcode    = LL_REJECT_EXT_IND
+###[ LL_REJECT_EXT_IND ]### 
+           reject_opcode= 0xf
+           error_code= 0x1e
+
+[33mRX <--- BTLE|BTLE_CTRL|BTLE_DATA|LL_REJECT_EXT_IND
+-----------------Post Start-----------------
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+-----------------Post End-----------------
+--------------mutations------------------
+(ll_feature_req_pkt),(ll_length_req_pkt),(ll_version_ind_pkt),(pairing_request_pkt),(ll_connection_param_req_pkt)
+--------------outputs------------------
+(ll_feature_rsp_pkt),(ll_length_rsp_pkt),(security_request_pkt),(pairing_response_pkt),(ll_reject_ind_ext_pkt)
+--------------packet_name------------------
+ll_connection_param_req_pkt

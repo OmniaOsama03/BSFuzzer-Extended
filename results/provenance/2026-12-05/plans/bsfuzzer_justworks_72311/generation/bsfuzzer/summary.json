@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "status_meaning": "Pipeline status, not candidate validity or fulfillment of requested counts.",
+  "partition": "development",
+  "generator": "bsfuzzer",
+  "scope": "jw_early_development_v1",
+  "seed": 72311,
+  "branch_counts": {
+    "field": {
+      "proposed": 3523,
+      "status_counts": {
+        "ineligible": 3441,
+        "static_eligible": 82
+      },
+      "reason_counts": {
+        "outside_request_payload_scope": 3441,
+        "within_development_scope": 82
+      },
+      "static_eligible": 82,
+      "duplicate_exact_eligible_occurrences": 0
+    },
+    "state": {
+      "proposed": 350,
+      "status_counts": {
+        "static_eligible": 90,
+        "ineligible": 260
+      },
+      "reason_counts": {
+        "within_development_scope": 90,
+        "seed_continues_after_terminating_or_link_changing_control": 6,
+        "requires_unmapped_passkey_crypto_or_phase3_state": 224,
+        "requires_encrypted_link_state_not_in_original_prefix": 30
+      },
+      "static_eligible": 90,
+      "duplicate_exact_eligible_occurrences": 10
+    }
+  },
+  "generation_or_import_elapsed_seconds": 0.026754902999527985,
+  "details": {
+    "configured_provider": "grok",
+    "source_sha256": {
+      "config/semfuzz_config.json": "e4fc9a7ca46d26ef001ee98697a8c778232be7fce7160e853fbc1b3fd5160f82",
+      "data/sem_seed/grok/field_semseed_parse_deduplicated.json": "df81b2908320fd8e70d62c2b7b027a41db0156cd7393881a61a04eee4333e4d9",
+      "data/sem_seed/grok/state_seed_sc_parsed.json": "6da58cbc43b98367cc32350d52fe37ceccb3d9b7c4f26c5ee69b70b3893b6c1a"
+    },
+    "generation_cost_historical_usd": null,
+    "generation_latency_historical_seconds": null,
+    "note": "Cached corpus import, no new generation. Seed labels inventory only."
+  },
+  "execution_authorized": false,
+  "started_hardware_cases": 0,
+  "accuracy_computed": false,
+  "artifact_sha256": {
+    "candidates.jsonl": "4fb4519fe9020c01592bb8ee20cf4ddc1221a1fc802cac46643c6cf75cf6e6e5",
+    "legacy_preview.json": "fad1a4e75c0044bd90788adac0f67d3d348b865f24b2b5683748140a1efaf66b",
+    "manifest.json": "db2d9756ad5cd2444b6674a7fc2f8a6cbec3857f1cbe569bd52dab192b847d34"
+  }
+}

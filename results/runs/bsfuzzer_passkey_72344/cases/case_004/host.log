@@ -1,0 +1,115 @@
+STAGE 3.3.8 BSFUZZER INTEGRATED PASSKEY EXECUTION
+{
+  "manifest": "/home/omnia03/cosc723_supplementary_20261206/experiment/runs/bsfuzzer_passkey_72344/plan/case_004.json",
+  "manifest_sha256": "52c444ed069b81035cf1dcaf2ad658eaa97b07edc4f5b922ee36b1876a242621",
+  "case_count": 1,
+  "cases": [
+    {
+      "position": 1,
+      "kind": "original_state_early",
+      "original_state_index": 128,
+      "source_sha256": "6da58cbc43b98367cc32350d52fe37ceccb3d9b7c4f26c5ee69b70b3893b6c1a",
+      "original_tokens": [
+        "ll_length_req_pkt",
+        "ll_feature_req_pkt",
+        "ll_version_ind_pkt"
+      ],
+      "status": "READY_OFFLINE_ONLY",
+      "coverage": "AUTHENTICATED_PASSKEY_NOT_ESTABLISHED"
+    }
+  ],
+  "policies": {
+    "sources": "original_reviewed_seeds_only",
+    "ordering": "exact_manifest_order",
+    "no_hidden_generation": true,
+    "field_prerequisites": "Stage3.2_strict",
+    "state_prerequisites": "fresh_link_only_90_eligible",
+    "crypto_repair": false,
+    "unknown_state": "stop_no_guess",
+    "continuation": "explicit_target_specific_only",
+    "manual_device_identity_event_between_cases": false,
+    "stage339_evidence_mode": "serial_file",
+    "coverage": "NOT_COMPUTED",
+    "spec_verdict": "NOT_EVALUATED",
+    "baseline_JustWorks": "UNMODIFIED",
+    "final_stochastic_experiment": "NOT_AUTHORIZED"
+  }
+}
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+FUZZ_SESSION_LOOP=ACTIVE
+FUZZ_SESSION_CLASS=Fuzz_Session
+CAMPAIGN_DIR=/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133006117794Z
+STAGE 3.3.7 STATE SEED PLAN
+{
+  "kind": "stage337_exact_original_early_state_development_probe",
+  "schema_version": 1,
+  "state_seed_index_1_based": 128,
+  "original_seed_unmodified": {
+    "packet_name": "ll_version_ind_pkt",
+    "path": "ll_length_req_pkt,ll_feature_req_pkt,ll_version_ind_pkt"
+  },
+  "original_tokens": [
+    "ll_length_req_pkt",
+    "ll_feature_req_pkt",
+    "ll_version_ind_pkt"
+  ],
+  "source_seed_file": "/home/omnia03/BSFuzzer-Supplementary/data/sem_seed/grok/state_seed_sc_parsed.json",
+  "source_seed_sha256": "6da58cbc43b98367cc32350d52fe37ceccb3d9b7c4f26c5ee69b70b3893b6c1a",
+  "source_plan_dir": "/home/omnia03/cosc723_supplementary_20261206/original_plan",
+  "source_plan_summary_sha256": "05888f80c9f494a40a2962b3e286710ed9ac61f658d6ac91d0c2c6db4264c40b",
+  "source_code_sha256": {
+    "srcs/Send_Packet/passkey_state_probe.py": "ab5227961b5a84a61345b3d48e2a476cafcbba335fd424b83974f409551d52aa",
+    "srcs/Send_Packet/Bluetooth_SUL.py": "8dd347b05d8e30184bfb055c0b38d4e581efcc0579b8e666e604e40c198fc796",
+    "scripts/run_stage337_state.py": "4f649c385124362ef4f54df136bdb1867901dbbf0de9d2f4dd126024421eca1e"
+  },
+  "policy": {
+    "starting_context": "new_unencrypted_link_no_authenticated_passkey_prefix",
+    "path": "original_exact_order_no_added_packets",
+    "payloads": "inherited_packet_templates_no_seed_rewriting",
+    "post_state_seed": "observe_only_no_suffix_or_retry",
+    "generation": "existing_350_original_sequences_only",
+    "coverage": "not_assessed_no_passkey_auth_state_coverage_claim",
+    "compliance": "not_evaluated",
+    "air_delivery": "not_proven",
+    "stop_on_inconclusive_link_state_before_next_token": false,
+    "state_probe_policy": "continue_record_partial",
+    "peer_termination_partial_path_recorded": true
+  },
+  "observation_window_seconds_per_step": 8.0
+}
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/srcs/../libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+RUN_DIR=/home/omnia03/bsfuzzer_verification/stage337_state_20261206T133007114732Z
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 45:a2:b1:f0:96:db (TxAdd=1)
+Advertiser Address:  45:a2:b1:f0:96:db
+config_file:  /home/omnia03/BSFuzzer-Supplementary/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  e9:0d:d4:a3:7a:44
+Advertiser Address:  45:a2:b1:f0:96:db
+-----------------Pre Start-----------------
+Master Address:  e9:0d:d4:a3:7a:44
+Advertiser Address:  45:a2:b1:f0:96:db
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+PROBE_RESULT=/home/omnia03/bsfuzzer_verification/stage337_state_20261206T133007114732Z/probe_result.json
+STATE_STATUS: all_original_tokens_sent_host_only SENT_STEPS: 3 REMAINING: 0 STOP_REASON: None
+No authenticated Passkey state, RF delivery or BLE fault verdict claimed.
+GATE: CASE 1 HOST PASS + SERIAL FILE IDENTITY CORRELATED
+CAMPAIGN_SUMMARY=/home/omnia03/bsfuzzer_verification/stage338b_fuzz_loop_20261206T133006117794Z/summary.json
+GATE: FUZZ_SESSION_CAMPAIGN_HOST_CHECKS_PASSED; DEVICE EVIDENCE MAY BE UNVERIFIED
+No authenticated state coverage, RF delivery, specification compliance or vulnerability claim.

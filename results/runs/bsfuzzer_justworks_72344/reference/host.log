@@ -1,0 +1,45 @@
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Supplementary/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+Discovering ESP_BLE_SECURITY (up to 25s)...
+Configured address is only a starting hint: 76:11:b6:3e:4f:df
+Identified ESP_BLE_SECURITY: 6d:47:20:17:ce:50 (TxAdd=1)
+Using current address: 6d:47:20:17:ce:50 rat: 1 port: /dev/ttyACM0
+FIX: Different Scapy integer endianness for CONNECT_REQ.AA and BTLE.access_addr.
+
+Connection attempt 1/2: SCAN_REQ -> SCAN_RSP -> CONNECT_REQ
+Matching SCAN_RSP from 6d:47:20:17:ce:50 (TxAdd=1)
+AA wire bytes: 9a328370 (CONNECT_REQ field=0x9a328370; parsed BTLE.access_addr=0x7083329a)
+TX connect [host serial write] BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+TX-report sample: AA=0x7083329a, LLID=1, length=0
+TX-report sample: AA=0x7083329a, LLID=1, length=0
+RX sample: AA=0x7083329a, LLID=1, length=0
+RX BTLE / BTLE_DATA
+CONFIRMED: received data PDU with our access address.
+BLE link established
+TX LL_LENGTH_REQ BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+RX BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_RSP
+TX SMP BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Request
+RX BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Response
+SC pairing response accepted; continuing automatically.
+TX SMP BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Public_Key
+RX BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Public_Key
+ECDH shared secret computed (not printed).
+RX BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Confirm
+TX SMP BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+RX BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Random
+Peer confirm verified.
+TX SMP BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_DHKey_Check
+RX BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_DHKey_Check
+Both DHKey checks verified.
+TX LL_ENC_REQ BTLE / BTLE_DATA / BTLE_CTRL / LL_ENC_REQ
+RX BTLE / BTLE_DATA / BTLE_CTRL / LL_ENC_RSP
+RX BTLE / BTLE_DATA / BTLE_CTRL / LL_START_ENC_REQ
+TX [encrypted] BTLE / BTLE_DATA / BTLE_CTRL / LL_START_ENC_RSP
+RX BTLE / BTLE_DATA / BTLE_CTRL / LL_START_ENC_RSP
+SUCCESS: LE Secure Connections encryption handshake completed!
+Checking for post-encryption messages (and allowing the DUT to finish pairing)...
+Check ESP32 COM13 monitor for a NEW 'Pairing successfully' message for c2:91:7b:34:8a:15
+The ESP32 log, not this script alone, determines whether pairing completed.
+TX [encrypted] BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND

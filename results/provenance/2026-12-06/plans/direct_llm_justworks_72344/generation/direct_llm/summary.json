@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "status_meaning": "Pipeline status, not candidate validity or fulfillment of requested counts.",
+  "partition": "development",
+  "generator": "direct_llm",
+  "scope": "jw_early_development_v1",
+  "seed": 72344,
+  "branch_counts": {
+    "field": {
+      "proposed": 49,
+      "status_counts": {
+        "static_eligible": 49
+      },
+      "reason_counts": {
+        "within_development_scope": 49
+      },
+      "static_eligible": 49,
+      "duplicate_exact_eligible_occurrences": 1,
+      "requested": 50,
+      "within_budget_proposed": 49,
+      "unfilled_slots": 1,
+      "exact_requested_count": false
+    },
+    "state": {
+      "proposed": 47,
+      "status_counts": {
+        "static_eligible": 44,
+        "ineligible": 3
+      },
+      "reason_counts": {
+        "within_development_scope": 44,
+        "seed_continues_after_terminating_or_link_changing_control": 3
+      },
+      "static_eligible": 44,
+      "duplicate_exact_eligible_occurrences": 3,
+      "requested": 50,
+      "within_budget_proposed": 47,
+      "unfilled_slots": 3,
+      "exact_requested_count": false
+    }
+  },
+  "generation_or_import_elapsed_seconds": 41.849993557989364,
+  "details": {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "temperature": 1.0,
+    "transport": {
+      "observed_requests": 2,
+      "generation_requests": 2,
+      "embedding_requests": 0,
+      "responses_with_missing_usage": 0,
+      "generation_total_tokens": 3886,
+      "reported_input_tokens": 479,
+      "reported_output_tokens": 3407,
+      "reported_total_tokens": 3886,
+      "all_observed_responses_reported_usage": true,
+      "priced_requests": 2,
+      "observed_token_cost_usd": 0.005642800000000001,
+      "priced_subset_cost_usd": 0.005642800000000001,
+      "billing_certified": false,
+      "request_budget": 2,
+      "blocked_requests": 0,
+      "sdk_clients_attached": 1,
+      "price_source": "OpenAI model pages: https://developers.openai.com/api/docs/models/gpt-4.1-mini ; https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "price_date": "2026-12-04",
+      "usage_verified": true
+    },
+    "provider_sampling_reproducible": false,
+    "request_receipts": [
+      {
+        "branch": "field",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 49,
+        "sdk_usage": {
+          "input_tokens": 172,
+          "output_tokens": 1093,
+          "total_tokens": 1265
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_9411cd2b18f545bf8c2ab73d4eaa1656",
+        "elapsed_seconds": 16.65999300200201,
+        "observed_requests": 1
+      },
+      {
+        "branch": "state",
+        "requested": 50,
+        "status": "parsed",
+        "parsed_proposals": 47,
+        "sdk_usage": {
+          "input_tokens": 307,
+          "output_tokens": 2314,
+          "total_tokens": 2621
+        },
+        "sdk_model": "gpt-4.1-mini-2025-04-14",
+        "usage_reconciled": true,
+        "sdk_request_id": "req_6e52b6bae5344effb06fdf2b9f695ca0",
+        "elapsed_seconds": 24.684766192993266,
+        "observed_requests": 1
+      }
+    ]
+  },
+  "execution_authorized": false,
+  "started_hardware_cases": 0,
+  "accuracy_computed": false,
+  "artifact_sha256": {
+    "candidates.jsonl": "222ca2ee797a65a09595709009be2a51e4841ab7bad6a9a71676f0d10c285c04",
+    "field_receipt.json": "c1bbcb2c371f04190640c83b254489eaebb432ff77e2d9c5a9e9fcff4815e071",
+    "field_response.json": "6e6a04b2115c21ffb9f9be196fc98eaa2fb0264111cc16f342ad76e5f140746f",
+    "legacy_preview.json": "bf71a2697cd7d904ae4c486f836dfddc759fbbada2d9c553b08cc84aaad2eca3",
+    "manifest.json": "615c7c28942a5a3bf5e922af07ba64ea17958bc363b6833df6d6402e9b3a8cf5",
+    "requests.json": "f137f74cbe85111991801d419a0717cfa04201061243d8a8a317e3a42ea73ab7",
+    "state_receipt.json": "e009af4e89ae9e8106f8e9a8ccb696b188eb02d6f002770569e0aa23e480507b",
+    "state_response.json": "f048550926a1619a28d5f040e618ae7ae8e5d450facbcc1d97312dd5e1978c56",
+    "transport_summary.json": "11ba25083b8b1410e62d073c230684d8fe78aca06761fb45779d1e26f0698ca5",
+    "transport_usage.json": "bce97f4beb0731df99de9ebd30f1a0bf0649c32ff4321ca28986000f3d983ef8"
+  }
+}

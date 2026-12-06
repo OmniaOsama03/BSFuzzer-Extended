@@ -1,0 +1,37 @@
+STAGE 3.3.8 BSFUZZER INTEGRATED PASSKEY EXECUTION
+{
+  "manifest": "/home/omnia03/cosc723_supplementary_20261206/experiment/runs/bsfuzzer_passkey_72355/plan/case_023.json",
+  "manifest_sha256": "7400cae06cbd954cf0af8197f7d85ab09dce5e498a7b9b8ddbc6be12b808b62e",
+  "case_count": 1,
+  "cases": [
+    {
+      "position": 1,
+      "kind": "original_state_early",
+      "original_state_index": 131,
+      "source_sha256": "6da58cbc43b98367cc32350d52fe37ceccb3d9b7c4f26c5ee69b70b3893b6c1a",
+      "original_tokens": [
+        "ll_feature_req_pkt",
+        "ll_reject_ind_pkt"
+      ],
+      "status": "READY_OFFLINE_ONLY",
+      "coverage": "AUTHENTICATED_PASSKEY_NOT_ESTABLISHED"
+    }
+  ],
+  "policies": {
+    "sources": "original_reviewed_seeds_only",
+    "ordering": "exact_manifest_order",
+    "no_hidden_generation": true,
+    "field_prerequisites": "Stage3.2_strict",
+    "state_prerequisites": "fresh_link_only_90_eligible",
+    "crypto_repair": false,
+    "unknown_state": "stop_no_guess",
+    "continuation": "explicit_target_specific_only",
+    "manual_device_identity_event_between_cases": true,
+    "stage339_evidence_mode": "manual",
+    "coverage": "NOT_COMPUTED",
+    "spec_verdict": "NOT_EVALUATED",
+    "baseline_JustWorks": "UNMODIFIED",
+    "final_stochastic_experiment": "NOT_AUTHORIZED"
+  }
+}
+GATE: READY OFFLINE (NO BLUETOOTH / NO LLM / NO MUTATION SEND)

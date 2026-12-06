@@ -1,0 +1,33 @@
+{"ordinal": 1, "elapsed_ns": 2774, "event": "worker_entered"}
+{"ordinal": 2, "elapsed_ns": 216890004, "event": "target_discovered", "address": "60:61:c1:65:c1:c4", "rat": 1}
+{"ordinal": 3, "elapsed_ns": 226910117, "event": "setup_started"}
+{"ordinal": 4, "elapsed_ns": 1992223474, "event": "setup_or_cleanup_send", "phase": "setup", "frame": {"header": "ba0980010302", "payload_sha256": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8", "frame_sha256": "85d4bb72d98b632b9682290feeeecbbe3412787e242ab4a40e810ae3b64b65f9", "kind": "control", "code": 2, "safe_body": null, "safe_crc": null}}
+{"ordinal": 5, "elapsed_ns": 2364700065, "event": "host_rx", "phase": "setup", "index": 0, "frame": {"header": "ba0980010306", "payload_sha256": "b6949aece3e18e4c33582947c23ca9fc6c85aa5a2516ac31ad8dbefabd963214", "frame_sha256": "fc12322a7b7f432969880a5ecc606997ac5b3311f18392f869d3151b7f66e1cd", "kind": "control", "code": 12, "safe_body": null, "safe_crc": null}, "driver_event_counter": 2}
+{"ordinal": 6, "elapsed_ns": 2444706691, "event": "host_rx", "phase": "setup", "index": 0, "frame": {"header": "ba0980010706", "payload_sha256": "b6949aece3e18e4c33582947c23ca9fc6c85aa5a2516ac31ad8dbefabd963214", "frame_sha256": "bd691f76b6ed6f5d248dc52676dda4d9aff88fe4e703ae554029b0bd6e5a1ae8", "kind": "control", "code": 12, "safe_body": null, "safe_crc": null}, "driver_event_counter": 6}
+{"ordinal": 7, "elapsed_ns": 3806774208, "event": "connection_context", "central": "c0:dc:b5:3b:6c:eb", "access_address": 25168314}
+{"ordinal": 8, "elapsed_ns": 3806977740, "event": "setup_returned"}
+{"ordinal": 9, "elapsed_ns": 3807015031, "event": "step_started", "index": 0, "name": "ll_version_ind_pkt", "phase": "field_prefix"}
+{"ordinal": 10, "elapsed_ns": 3809272214, "event": "driver_send_invoked", "phase": "field_prefix", "index": 0, "name": "ll_version_ind_pkt", "frame": {"header": "ba0980010306", "payload_sha256": "579d917c37894931999a0851ffae884ac2f21b2e0b9cc47081ac565bb11437f4", "frame_sha256": "01516a6d6d09202114fedb16e2be266d23438c2f403427eb60e02e39663c5ac2", "kind": "control", "code": 12, "safe_body": null, "safe_crc": null}}
+{"ordinal": 11, "elapsed_ns": 3811619866, "event": "driver_send_returned", "phase": "field_prefix", "index": 0}
+{"ordinal": 12, "elapsed_ns": 9003789509, "event": "step_returned", "index": 0, "name": "ll_version_ind_pkt", "phase": "field_prefix", "output": "empty", "fuzz_result": null}
+{"ordinal": 13, "elapsed_ns": 9004033277, "event": "step_started", "index": 1, "name": "ll_feature_req_pkt", "phase": "field_prefix"}
+{"ordinal": 14, "elapsed_ns": 9006089162, "event": "driver_send_invoked", "phase": "field_prefix", "index": 1, "name": "ll_feature_req_pkt", "frame": {"header": "ba0980010309", "payload_sha256": "aa63948d36fbb56124e1a650aac46e7252553eb1f8ab05b9d4e386088b9fd2a2", "frame_sha256": "ffc8a91d2f78d30699824acf0b84f8c81a7c7ce06072275b3c0dde21fb3c0c04", "kind": "control", "code": 8, "safe_body": null, "safe_crc": null}}
+{"ordinal": 15, "elapsed_ns": 9007721435, "event": "driver_send_returned", "phase": "field_prefix", "index": 1}
+{"ordinal": 16, "elapsed_ns": 14268056811, "event": "step_returned", "index": 1, "name": "ll_feature_req_pkt", "phase": "field_prefix", "output": "empty", "fuzz_result": null}
+{"ordinal": 17, "elapsed_ns": 14268610395, "event": "step_started", "index": 2, "name": "ll_length_req_pkt", "phase": "field_prefix"}
+{"ordinal": 18, "elapsed_ns": 14272113001, "event": "driver_send_invoked", "phase": "field_prefix", "index": 2, "name": "ll_length_req_pkt", "frame": {"header": "ba0980010309", "payload_sha256": "967ad849a602d7500c266897cffef68bc807d76c24882527478e8349b5652f13", "frame_sha256": "67d5f5411f7b1c88996d01728592946abebfecb34452bf08181b6a74cadd7557", "kind": "control", "code": 20, "safe_body": null, "safe_crc": null}}
+{"ordinal": 19, "elapsed_ns": 14273995792, "event": "driver_send_returned", "phase": "field_prefix", "index": 2}
+{"ordinal": 20, "elapsed_ns": 19538021686, "event": "step_returned", "index": 2, "name": "ll_length_req_pkt", "phase": "field_prefix", "output": "empty", "fuzz_result": null}
+{"ordinal": 21, "elapsed_ns": 19541500041, "event": "field_original", "payload_hex": "04000d100f0f"}
+{"ordinal": 22, "elapsed_ns": 19541780724, "event": "field_constructed", "field": "authentication", "before_hex": "04000d100f0f", "after_hex": "040010100f0f", "replacement_hex": "10", "changed": true}
+{"ordinal": 23, "elapsed_ns": 19541842699, "event": "step_started", "index": 3, "name": "pairing_request_pkt", "phase": "field_target"}
+{"ordinal": 24, "elapsed_ns": 19542341991, "event": "driver_send_invoked", "phase": "field_target", "index": 3, "name": "pairing_request_pkt", "frame": {"header": "ba098001020b", "payload_sha256": "8dcca51f5d94e27c01ada867624ff40109dc56064dee066583bb169a4cc3fe8b", "frame_sha256": "9284aa753276f5971c7e5d2d42d3855d1807117cf644625ab56f89942867bd51", "kind": "smp", "code": 1, "safe_body": "0700060001040010100f0f", "safe_crc": "54ae75"}}
+{"ordinal": 25, "elapsed_ns": 19544656785, "event": "driver_send_returned", "phase": "field_target", "index": 3}
+{"ordinal": 26, "elapsed_ns": 24738472110, "event": "step_returned", "index": 3, "name": "pairing_request_pkt", "phase": "field_target", "output": "empty", "fuzz_result": "empty"}
+{"ordinal": 27, "elapsed_ns": 24738651432, "event": "cleanup_started"}
+{"ordinal": 28, "elapsed_ns": 24738989132, "event": "setup_or_cleanup_send", "phase": "cleanup", "frame": {"header": "ba0980010302", "payload_sha256": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8", "frame_sha256": "85d4bb72d98b632b9682290feeeecbbe3412787e242ab4a40e810ae3b64b65f9", "kind": "control", "code": 2, "safe_body": null, "safe_crc": null}}
+{"ordinal": 29, "elapsed_ns": 24741618298, "event": "setup_or_cleanup_send", "phase": "cleanup", "frame": {"header": "ba0980010302", "payload_sha256": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8", "frame_sha256": "85d4bb72d98b632b9682290feeeecbbe3412787e242ab4a40e810ae3b64b65f9", "kind": "control", "code": 2, "safe_body": null, "safe_crc": null}}
+{"ordinal": 30, "elapsed_ns": 24744116522, "event": "setup_or_cleanup_send", "phase": "cleanup", "frame": {"header": "ba0980010302", "payload_sha256": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8", "frame_sha256": "85d4bb72d98b632b9682290feeeecbbe3412787e242ab4a40e810ae3b64b65f9", "kind": "control", "code": 2, "safe_body": null, "safe_crc": null}}
+{"ordinal": 31, "elapsed_ns": 26748933005, "event": "cleanup_returned"}
+{"ordinal": 32, "elapsed_ns": 26750860766, "event": "worker_fuzz_returned"}
+{"ordinal": 33, "elapsed_ns": 26771985706, "event": "driver_closed"}

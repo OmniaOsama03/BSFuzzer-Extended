@@ -1,0 +1,82 @@
+{
+  "process": {
+    "status": "returned",
+    "returncode": 0
+  },
+  "serial_receipt": {
+    "raw_bytes": 3098,
+    "complete_line_bytes": 3098,
+    "serial_start": {
+      "device": 58,
+      "inode": 17,
+      "offset": 1100506,
+      "tail_sha256": "d1e0c0e38b0367939a4ceb115494fe3a7f657bcb793d03e82367a97dbfe627fb",
+      "at_line_boundary": true
+    },
+    "raw_sha256": "c848109cdad6fdb5254091810912783b658ba4d0350ce7aa770bce53ffd72d50",
+    "complete_lines_sha256": "c848109cdad6fdb5254091810912783b658ba4d0350ce7aa770bce53ffd72d50"
+  },
+  "outcome": {
+    "number": 85,
+    "candidate_id": "template:72322:field:50",
+    "generator": "template",
+    "branch": "field",
+    "started": true,
+    "attempted": true,
+    "field_attempt_changed": true,
+    "exported": true,
+    "status": "completed",
+    "device_state_evidence": "unverified",
+    "device_review": null,
+    "evidence": {
+      "journal_mechanism_complete": true,
+      "worker_entered": true,
+      "requested_steps": 4,
+      "started_steps": 4,
+      "driver_attempted_steps": 4,
+      "driver_returned_steps": 4,
+      "returned_steps": 4,
+      "candidate_attempt_observed": true,
+      "candidate_target_step_attempts": 1,
+      "field_mutation": {
+        "field": "iocap",
+        "before_hex": "04000d100f0f",
+        "after_hex": "9f000d100f0f",
+        "replacement_hex": "9f",
+        "changed": true
+      },
+      "field_attempt_changed": true,
+      "state_path_changed_from_base": null,
+      "central": "6e:07:91:91:64:11",
+      "access_address": 3838767573,
+      "host_rx_records": 93,
+      "unparsed_link_rx_records": 0,
+      "observation_complete": false
+    },
+    "legacy_normalizable": true,
+    "reason": null,
+    "serial_capture_error": false,
+    "device_review_reason": "Ambiguous multiple pairing results in one connection",
+    "execution_id": "s54-55a9242c10484cdbb99ddc343c546cec:85",
+    "started_utc": "2026-12-05T16:17:24.953295+00:00",
+    "ended_utc": "2026-12-05T16:17:33.711683+00:00",
+    "campaign_start_offset_ns": 740143411430,
+    "campaign_end_offset_ns": 748899205662,
+    "worker_elapsed_ns": 7551312178,
+    "case_wall_elapsed_ns": 8755794232,
+    "serial_error": null
+  },
+  "files": {
+    "case.json": "9565c31a926d028089ee50f06c062d8f6e830716cbb11a8107b3615e8e1b0914",
+    "console.log": "1d9cb2831c68c8d68fb8b9a18a7c02055de1bcbe0c757f5686263d61f48ba030",
+    "esp32_complete_lines.log": "c848109cdad6fdb5254091810912783b658ba4d0350ce7aa770bce53ffd72d50",
+    "esp32_delta.log": "c848109cdad6fdb5254091810912783b658ba4d0350ce7aa770bce53ffd72d50",
+    "fields.json": "95bf4ea7b0695b60fc64119349d552fac17f7a400420ffe911fddb596353da93",
+    "host.log": "2398aa6586f60f0633284654beabce9762bee1bbd94c1375bbf24f1f82686930",
+    "journal.jsonl": "3a1144d34ffb87203cc79297d4ffca21dc707c4eef6874d7882b223acd8e2264",
+    "record.jsonl": "995a35c618b857999b7bf9991aeb7d7c778d40f2f562c2ec8ac6dff848ba2467",
+    "record.jsonl.execution.jsonl": "8f1d6b72bd585cc5daafc90468b7298c096d7058c677545ab6a48bb75a6b8f9f",
+    "started.json": "d706562914b9dd10ad97d8c923481f0ba456bd85fbc4dd51c85d82a5e22e99f3",
+    "states.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

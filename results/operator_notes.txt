@@ -1,0 +1,11 @@
+2026-12-05T16:41:59Z ESP32 EN-button reset before direct_llm_justworks_72333. Reason: bsfuzzer_justworks_72333 case 56 worker_timed_out, followed by a repeated 0x08 connection-timeout disconnect pattern from 11:6A:89:3D:87:12 in the serial log. No process left running. Bonds retained (NVS).
+2026-12-06T09:01:44Z Pre-freeze restart: direct_llm generation stopped before any API call (key not loaded); one unused reservation. Nothing planned, frozen or run. Design directory removed and re-initialised.
+2026-12-06T09:23:59Z Start of JW batch: full ESP32 flash erase (bonds removed), wrote build_final_jw, verify_flash OK.
+2026-12-06T09:24:46Z Start of JW batch: full ESP32 flash erase (bonds removed), wrote build_final_jw, verify_flash OK.
+2026-12-06T10:51:02Z Start of Passkey batch: full ESP32 flash erase (bonds removed), wrote build (Passkey), verify_flash OK.
+2026-12-06T13:06:30Z EN reset before bsfuzzer_passkey_72333. Reason: bsfuzzer_passkey_72322 case 13 stopped with ConnectionError (0 state tokens sent; dongle reported device not ready); ESP32 log ended on 'No Connection'.
+2026-12-06T13:06:35Z EN reset before bsfuzzer_passkey_72333. Reason: bsfuzzer_passkey_72322 case 13 stopped with ConnectionError (0 state tokens sent; dongle reported device not ready); ESP32 log ended on 'No Connection'.
+2026-12-06T13:06:39Z EN reset before bsfuzzer_passkey_72333. Reason: bsfuzzer_passkey_72322 case 13 stopped with ConnectionError (0 state tokens sent; dongle reported device not ready); ESP32 log ended on 'No Connection'.
+2026-12-06T13:27:06Z EN reset before bsfuzzer_passkey_72344. Reason: bsfuzzer_passkey_72333 case 21 (field) stopped with ConnectionError; dongle reported device not ready and was reset by the driver; ESP32 log ended on 'No Connection'.
+2026-12-06T13:40:40Z Before bsfuzzer_passkey_72355: physical unplug/replug of nRF52840 dongle + ESP32 EN reset. Reason: 72322, 72333 and 72344 each stopped on dongle ConnectionError ('device not ready') after the driver's first software dongle reset at 11:21 UTC.
+2026-12-06T13:43:05Z CORRECTION to previous note: 72344 case 23 (field) stopped with error_reason timeout_waiting_sm_pairing_response, not ConnectionError. Only 72322 and 72333 were ConnectionError ('device not ready').

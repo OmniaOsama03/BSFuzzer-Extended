@@ -1,0 +1,19 @@
+W (1151099) BT_HCI: hci cmd send: disconnect: hdl 0x0, rsn:0x13
+W (1152819) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (1152819) BT_BTM: Deleting unpaired device D1:42:12:17:24:3F
+I (1152819) SEC_GATTS_DEMO: Disconnected, remote d1:42:12:17:24:3f, reason 0x8
+I (1152849) SEC_GATTS_DEMO: Advertising start successfully
+I (1169599) SEC_GATTS_DEMO: Connected, conn_id 0, remote f6:2d:0b:76:fb:89
+W (1177609) BT_SMP: smp_proc_pair_fail invalid pairing fail reason 0x00
+W (1177619) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 85, role=peripheral, BDA:0xF62D0B76FB89
+W (1177619) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: f62d0b76fb89
+W (1177629) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: f62d0b76fb89
+I (1177639) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr f6:2d:0b:76:fb:89
+I (1177649) SEC_GATTS_DEMO: Pairing failed, reason 0x55
+I (1177659) SEC_GATTS_DEMO: Bonded devices number 1
+I (1177659) SEC_GATTS_DEMO: [0] addr_type 1, addr d6:53:48:df:bf:c8
+W (1180619) BT_HCI: hci cmd send: disconnect: hdl 0x0, rsn:0x13
+W (1180649) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x16 dev_find 1
+W (1180649) BT_BTM: Deleting unpaired device F6:2D:0B:76:FB:89
+I (1180659) SEC_GATTS_DEMO: Disconnected, remote f6:2d:0b:76:fb:89, reason 0x16
+I (1180679) SEC_GATTS_DEMO: Advertising start successfully

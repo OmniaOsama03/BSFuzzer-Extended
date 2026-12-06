@@ -1,0 +1,35 @@
+W (673739) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 102, role=peripheral, BDA:0xD7319917E17F
+W (673739) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (673749) BT_HCI: hcif disc complete: hdl 0x0, rsn 0x8 dev_find 1
+W (673749) BT_BTM: Deleting unpaired device D7:31:99:17:E1:7F
+I (673759) SEC_GATTS_DEMO: Disconnected, remote d7:31:99:17:e1:7f, reason 0x8
+W (673759) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: d7319917e17f
+W (673769) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: d7319917e17f
+I (673779) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr d7:31:99:17:e1:7f
+I (673789) SEC_GATTS_DEMO: Pairing failed, reason 0x66
+I (673799) SEC_GATTS_DEMO: Bonded devices number 5
+I (673799) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (673809) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (673809) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (673819) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (673829) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8
+I (673849) SEC_GATTS_DEMO: Advertising start successfully
+I (677609) SEC_GATTS_DEMO: Connected, conn_id 0, remote e3:5e:db:62:af:2e
+W (677619) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (678129) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (679549) BT_SMP: Commitment check fails
+
+W (679559) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 81, role=peripheral, BDA:0xE35EDB62AF2E
+W (679559) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (679569) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: e35edb62af2e
+I (679579) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr e3:5e:db:62:af:2e
+I (679589) SEC_GATTS_DEMO: Pairing failed, reason 0x51
+I (679599) SEC_GATTS_DEMO: Bonded devices number 5
+I (679599) SEC_GATTS_DEMO: [0] addr_type 1, addr c1:30:63:37:a8:f0
+I (679599) SEC_GATTS_DEMO: [1] addr_type 1, addr e0:07:00:c8:4a:7b
+I (679609) SEC_GATTS_DEMO: [2] addr_type 1, addr c7:58:65:f0:52:e3
+I (679609) SEC_GATTS_DEMO: [3] addr_type 1, addr d2:b1:68:ad:df:c7
+I (679619) SEC_GATTS_DEMO: [4] addr_type 1, addr d6:53:48:df:bf:c8

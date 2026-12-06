@@ -1,0 +1,15 @@
+I (1190349) SEC_GATTS_DEMO: Connected, conn_id 0, remote d8:43:d2:3b:14:0c
+W (1190349) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+I (1190859) SEC_GATTS_DEMO: Passkey notify, passkey 123456
+W (1192509) BT_SMP: dhkey checks do no match
+
+W (1192509) BT_APPL: bta_dm_ble_smp_cback keep bond after pairing fail,rsn 88, role=peripheral, BDA:0xD843D23B140C
+W (1192509) BT_BTM: Security Manager: BTM_SetEncryption busy, enqueue request
+
+W (1192519) BT_BTC: btc_dm_ble_auth_cmpl_evt, pairing failed for bd_addr: d843d23b140c
+W (1192529) BT_BTC: btc_dm_ble_auth_cmpl_evt, keeping bond after pairing fail, role=peripheral, unbond with esp_ble_remove_bond_device(), bd_addr: d843d23b140c
+I (1192539) SEC_GATTS_DEMO: Authentication complete, addr_type 1, addr d8:43:d2:3b:14:0c
+I (1192549) SEC_GATTS_DEMO: Pairing failed, reason 0x58
+I (1192559) SEC_GATTS_DEMO: Bonded devices number 1
+I (1192559) SEC_GATTS_DEMO: [0] addr_type 1, addr d6:53:48:df:bf:c8

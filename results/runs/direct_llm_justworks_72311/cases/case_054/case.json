@@ -1,0 +1,36 @@
+{
+  "number": 54,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "direct_llm",
+    "seed": 72311,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "direct_llm:72311:state:10",
+    "occurrence": 10,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_connection_update_ind_pkt",
+      "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_length_req_pkt,ll_connection_update_ind_pkt"
+    },
+    "payload": {
+      "target": "ll_connection_update_ind_pkt",
+      "steps": [
+        "ll_version_ind_pkt",
+        "ll_feature_req_pkt",
+        "ll_length_req_pkt",
+        "ll_connection_update_ind_pkt"
+      ]
+    },
+    "case_sha256": "210e29fe9cbbf49a688a7a8da11cdf30642b0e985c4d82866fe289bbece8982c",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "210e29fe9cbbf49a688a7a8da11cdf30642b0e985c4d82866fe289bbece8982c",
+  "normalized_definition_sha256": "210e29fe9cbbf49a688a7a8da11cdf30642b0e985c4d82866fe289bbece8982c",
+  "execution_actions_sha256": "4965e26c204e308bd8bbffd557f990a72e326fdfb0e1086fe54cc311073acf48"
+}

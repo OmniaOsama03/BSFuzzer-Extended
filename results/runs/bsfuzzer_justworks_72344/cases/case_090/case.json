@@ -1,0 +1,35 @@
+{
+  "number": 90,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "bsfuzzer",
+    "seed": 72344,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "bsfuzzer:72344:state:132",
+    "occurrence": 132,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_reject_ind_pkt",
+      "path": "ll_feature_req_pkt,ll_reject_ind_pkt,ll_reject_ind_pkt"
+    },
+    "payload": {
+      "target": "ll_reject_ind_pkt",
+      "steps": [
+        "ll_feature_req_pkt",
+        "ll_reject_ind_pkt",
+        "ll_reject_ind_pkt"
+      ]
+    },
+    "case_sha256": "e9c2623721af52a66f3b8ed9b5c59844dcdd5eaf54e28dff5f61bf352515506d",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "e9c2623721af52a66f3b8ed9b5c59844dcdd5eaf54e28dff5f61bf352515506d",
+  "normalized_definition_sha256": "e9c2623721af52a66f3b8ed9b5c59844dcdd5eaf54e28dff5f61bf352515506d",
+  "execution_actions_sha256": "529ee3b78bbc90196aa85c41508788a2dc4d6bc0eb8cfc31eff32ce6f01ee0ad"
+}

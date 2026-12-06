@@ -1,0 +1,39 @@
+/home/omnia03/BSFuzzer-Extended/libs/scapy/layers/ipsec.py:512: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+/home/omnia03/BSFuzzer-Extended/libs/scapy/layers/ipsec.py:516: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  cipher=algorithms.TripleDES,
+Discovering 'ESP_BLE_SECURITY' (up to 25s)...
+Identified ESP_BLE_SECURITY: 48:c8:36:68:0f:46 (TxAdd=1)
+Advertiser Address:  48:c8:36:68:0f:46
+config_file:  /home/omnia03/BSFuzzer-Extended/srcs/Config_File/Esp32/esp_ble_security.ini
+Master Address:  e8:c4:ae:1c:54:4f
+Advertiser Address:  48:c8:36:68:0f:46
+-----------------Pre Start-----------------
+Master Address:  0b:35:fc:e7:9d:ac
+Advertiser Address:  48:c8:36:68:0f:46
+[36mTX ---> BTLE / BTLE_ADV / BTLE_SCAN_REQ
+[35mRX <--- BTLE / BTLE_ADV / BTLE_SCAN_RSP
+[36mTX ---> BTLE / BTLE_ADV / BTLE_CONNECT_REQ
+[35mRX <--- BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+-----------------Pre End-----------------
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_VERSION_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_VERSION_IND
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_FEATURE_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_FEATURE_REQ
+[33mTX ---> BTLE|BTLE_DATA|BTLE_CTRL|LL_LENGTH_REQ
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_LENGTH_REQ
+[33m2026-12-05 18:23:37  TX ---> BTLE|BTLE_DATA|L2CAP_Hdr|SM_Hdr|SM_Pairing_Request
+[36mTX ---> BTLE / BTLE_DATA / L2CAP_Hdr / SM_Hdr / SM_Pairing_Request
+-----------------Post Start-----------------
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+[36mTX ---> BTLE / BTLE_DATA / BTLE_CTRL / LL_TERMINATE_IND
+-----------------Post End-----------------
+--------------base_path------------------
+(ll_version_ind_pkt),(ll_feature_req_pkt),(ll_length_req_pkt),(pairing_request_pkt)
+--------------outputs------------------
+(empty),(empty),(empty),(empty)
+--------------mutation------------------
+pairing_request_pkt,SM_Pairing_Request,authentication,00
+--------------fuzz_result------------------
+empty

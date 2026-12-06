@@ -1,0 +1,2658 @@
+{
+  "format": "stage55-analysis-1",
+  "partition": "heldout",
+  "collection_sha256": "39878200da88cf3cc7c32bdabb00da260d5d827aa533e9ff992949e0d01b89c5",
+  "groups": {
+    "bsfuzzer_justworks": {
+      "source_cases": 500,
+      "eligible_cases": 25,
+      "labeled_binary_cases": 25,
+      "excluded_or_pending_scope": 475,
+      "eligible_label_counts": {
+        "PASS": 25
+      },
+      "scope_counts": {
+        "exclude": 475,
+        "include": 25
+      },
+      "evidence_classes": {
+        "common_reviewed": 25
+      },
+      "all_eligible_labeled": {
+        "metrics": {
+          "oracle": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 25,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": 0.0
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm_guarded": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm_automatic": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          }
+        }
+      },
+      "common_evidence_labeled": {
+        "metrics": {
+          "oracle": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 25,
+            "truth_violations": 0,
+            "truth_compliant": 25,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": 0.0,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "coverage": 0.0,
+            "inconclusive_rate": 1.0,
+            "abstention_rate": 1.0,
+            "error_rate": 0.0,
+            "not_applicable_rate": 0.0,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 25,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 25,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 25,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": 0.0
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm_guarded": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          },
+          "llm_automatic": {
+            "seed_count": 5,
+            "seeds": [
+              72311,
+              72322,
+              72333,
+              72344,
+              72355
+            ],
+            "accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "oracle_minus_native_llm_accuracy_ci95": [
+              0.0,
+              0.0
+            ],
+            "method": "paired seed-cluster percentile bootstrap",
+            "resamples": 4000,
+            "random_seed": 723
+          }
+        }
+      },
+      "common_both_definitive_sensitivity_only": {
+        "metrics": {
+          "oracle": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 0,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": null
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_guarded": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_automatic": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          }
+        }
+      },
+      "native_llm_before_identity_guard_sensitivity_only": {
+        "n": 25,
+        "truth_violations": 0,
+        "truth_compliant": 25,
+        "true_positive": 0,
+        "true_negative": 17,
+        "false_positive": 7,
+        "explicit_false_negative": 0,
+        "missed_violations": 0,
+        "missed_by_abstention_or_error": 0,
+        "accuracy": 0.68,
+        "conditional_accuracy": 0.7083333333333334,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.28,
+        "coverage": 0.96,
+        "inconclusive_rate": 0.04,
+        "abstention_rate": 0.04,
+        "error_rate": 0.0,
+        "not_applicable_rate": 0.0,
+        "verdict_counts": {
+          "PASS": 17,
+          "FAIL": 7,
+          "INCONCLUSIVE": 1,
+          "NOT_APPLICABLE": 0,
+          "ERROR": 0
+        },
+        "confusion_matrix": {
+          "PASS": {
+            "PASS": 17,
+            "FAIL": 7,
+            "INCONCLUSIVE": 1,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          }
+        }
+      },
+      "common_native_llm_before_identity_guard_sensitivity_only": {
+        "n": 25,
+        "truth_violations": 0,
+        "truth_compliant": 25,
+        "true_positive": 0,
+        "true_negative": 17,
+        "false_positive": 7,
+        "explicit_false_negative": 0,
+        "missed_violations": 0,
+        "missed_by_abstention_or_error": 0,
+        "accuracy": 0.68,
+        "conditional_accuracy": 0.7083333333333334,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.28,
+        "coverage": 0.96,
+        "inconclusive_rate": 0.04,
+        "abstention_rate": 0.04,
+        "error_rate": 0.0,
+        "not_applicable_rate": 0.0,
+        "verdict_counts": {
+          "PASS": 17,
+          "FAIL": 7,
+          "INCONCLUSIVE": 1,
+          "NOT_APPLICABLE": 0,
+          "ERROR": 0
+        },
+        "confusion_matrix": {
+          "PASS": {
+            "PASS": 17,
+            "FAIL": 7,
+            "INCONCLUSIVE": 1,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          }
+        }
+      },
+      "tester_input_validity_counts": {
+        "invalid": 10,
+        "valid": 15
+      },
+      "efficiency": {
+        "n": 500,
+        "oracle_latency": {
+          "measured_count": 500,
+          "total_ms": 30062.53397614637,
+          "mean_ms": 60.12506795229274,
+          "median_ms": 8.859016503265593,
+          "p95_ms": 215.40426765641308
+        },
+        "llm_latency": {
+          "measured_count": 25,
+          "total_ms": 383384.01893901755,
+          "mean_ms": 15335.360757560702,
+          "median_ms": 12477.61548399285,
+          "p95_ms": 23648.1513475999
+        },
+        "original_validator_invocations": 25,
+        "oracle_api_calls": 0,
+        "oracle_api_cost_usd": 0,
+        "total_llm_api_cost_usd": null,
+        "usage_scope": "original callback reported successful requests/tokens; nested and embedding usage not certified complete",
+        "llm_usage": {
+          "prompt_tokens": {
+            "reported_sum": 82654,
+            "known_invocations": 25,
+            "unknown_invocations": 0
+          },
+          "completion_tokens": {
+            "reported_sum": 18512,
+            "known_invocations": 25,
+            "unknown_invocations": 0
+          },
+          "total_tokens": {
+            "reported_sum": 101166,
+            "known_invocations": 25,
+            "unknown_invocations": 0
+          },
+          "successful_requests": {
+            "reported_sum": 61,
+            "known_invocations": 25,
+            "unknown_invocations": 0
+          }
+        },
+        "reported_token_cost_estimate_usd": null,
+        "cost_estimated_invocations": 0,
+        "transport_accounting": {
+          "invocations_reconciled": 25,
+          "invocations": 25,
+          "observed_requests": 79,
+          "observed_embedding_requests": 18,
+          "observed_total_tokens": 101645,
+          "cost_is_estimate_not_bill": true
+        },
+        "audited_token_cost_estimate_usd": 0.06269038000000002
+      }
+    },
+    "bsfuzzer_passkey": {
+      "source_cases": 118,
+      "eligible_cases": 0,
+      "labeled_binary_cases": 0,
+      "excluded_or_pending_scope": 118,
+      "eligible_label_counts": {},
+      "scope_counts": {
+        "exclude": 118
+      },
+      "evidence_classes": {},
+      "all_eligible_labeled": {
+        "metrics": {
+          "oracle": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 0,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": null
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_guarded": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_automatic": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          }
+        }
+      },
+      "common_evidence_labeled": {
+        "metrics": {
+          "oracle": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 0,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": null
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_guarded": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_automatic": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          }
+        }
+      },
+      "common_both_definitive_sensitivity_only": {
+        "metrics": {
+          "oracle": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_guarded": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          },
+          "llm_automatic": {
+            "n": 0,
+            "truth_violations": 0,
+            "truth_compliant": 0,
+            "true_positive": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "explicit_false_negative": 0,
+            "missed_violations": 0,
+            "missed_by_abstention_or_error": 0,
+            "accuracy": null,
+            "conditional_accuracy": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "false_positive_rate": null,
+            "coverage": null,
+            "inconclusive_rate": null,
+            "abstention_rate": null,
+            "error_rate": null,
+            "not_applicable_rate": null,
+            "verdict_counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT_APPLICABLE": 0,
+              "ERROR": 0
+            },
+            "confusion_matrix": {
+              "PASS": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              },
+              "FAIL": {
+                "PASS": 0,
+                "FAIL": 0,
+                "INCONCLUSIVE": 0,
+                "NOT_APPLICABLE": 0,
+                "ERROR": 0
+              }
+            }
+          }
+        },
+        "paired": {
+          "n": 0,
+          "oracle_only_correct": 0,
+          "llm_only_correct": 0,
+          "accuracy_difference": null
+        },
+        "uncertainty": {
+          "oracle": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_guarded": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          },
+          "llm_automatic": {
+            "seed_count": 0,
+            "seeds": [],
+            "accuracy_ci95": null,
+            "oracle_minus_native_llm_accuracy_ci95": null,
+            "method": "seed-cluster bootstrap; insufficient distinct seeds"
+          }
+        }
+      },
+      "native_llm_before_identity_guard_sensitivity_only": {
+        "n": 0,
+        "truth_violations": 0,
+        "truth_compliant": 0,
+        "true_positive": 0,
+        "true_negative": 0,
+        "false_positive": 0,
+        "explicit_false_negative": 0,
+        "missed_violations": 0,
+        "missed_by_abstention_or_error": 0,
+        "accuracy": null,
+        "conditional_accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": null,
+        "coverage": null,
+        "inconclusive_rate": null,
+        "abstention_rate": null,
+        "error_rate": null,
+        "not_applicable_rate": null,
+        "verdict_counts": {
+          "PASS": 0,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "NOT_APPLICABLE": 0,
+          "ERROR": 0
+        },
+        "confusion_matrix": {
+          "PASS": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          }
+        }
+      },
+      "common_native_llm_before_identity_guard_sensitivity_only": {
+        "n": 0,
+        "truth_violations": 0,
+        "truth_compliant": 0,
+        "true_positive": 0,
+        "true_negative": 0,
+        "false_positive": 0,
+        "explicit_false_negative": 0,
+        "missed_violations": 0,
+        "missed_by_abstention_or_error": 0,
+        "accuracy": null,
+        "conditional_accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": null,
+        "coverage": null,
+        "inconclusive_rate": null,
+        "abstention_rate": null,
+        "error_rate": null,
+        "not_applicable_rate": null,
+        "verdict_counts": {
+          "PASS": 0,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "NOT_APPLICABLE": 0,
+          "ERROR": 0
+        },
+        "confusion_matrix": {
+          "PASS": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "NOT_APPLICABLE": 0,
+            "ERROR": 0
+          }
+        }
+      },
+      "tester_input_validity_counts": {},
+      "efficiency": {
+        "n": 118,
+        "oracle_latency": {
+          "measured_count": 118,
+          "total_ms": 84032.1571888926,
+          "mean_ms": 712.1369253295983,
+          "median_ms": 144.16262700251536,
+          "p95_ms": 912.4228972985245
+        },
+        "llm_latency": {
+          "measured_count": 0,
+          "total_ms": null,
+          "mean_ms": null,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "original_validator_invocations": 0,
+        "oracle_api_calls": 0,
+        "oracle_api_cost_usd": 0,
+        "total_llm_api_cost_usd": null,
+        "usage_scope": "original callback reported successful requests/tokens; nested and embedding usage not certified complete",
+        "llm_usage": {
+          "prompt_tokens": {
+            "reported_sum": null,
+            "known_invocations": 0,
+            "unknown_invocations": 0
+          },
+          "completion_tokens": {
+            "reported_sum": null,
+            "known_invocations": 0,
+            "unknown_invocations": 0
+          },
+          "total_tokens": {
+            "reported_sum": null,
+            "known_invocations": 0,
+            "unknown_invocations": 0
+          },
+          "successful_requests": {
+            "reported_sum": null,
+            "known_invocations": 0,
+            "unknown_invocations": 0
+          }
+        },
+        "reported_token_cost_estimate_usd": null,
+        "cost_estimated_invocations": 0,
+        "transport_accounting": {
+          "invocations_reconciled": 0,
+          "invocations": 0,
+          "observed_requests": null,
+          "observed_embedding_requests": null,
+          "observed_total_tokens": null,
+          "cost_is_estimate_not_bill": true
+        },
+        "audited_token_cost_estimate_usd": null
+      }
+    }
+  },
+  "fault_curves": [
+    {
+      "configuration": "bsfuzzer_justworks",
+      "seed": 72311,
+      "campaign_id": "s54-a06faba3f8274de59f05a169f74494c2",
+      "unexported_scheduled_cases": 0,
+      "unresolved_or_excluded": 95,
+      "reviewed_binary_cases": 5,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_passkey",
+      "seed": 72311,
+      "campaign_id": "pk-8125d3cf0f2c4bdcbdaa3fd237487d6e",
+      "unexported_scheduled_cases": 50,
+      "unresolved_or_excluded": 50,
+      "reviewed_binary_cases": 0,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_justworks",
+      "seed": 72322,
+      "campaign_id": "s54-60ba300634684406aac388bcf5a9db0c",
+      "unexported_scheduled_cases": 0,
+      "unresolved_or_excluded": 94,
+      "reviewed_binary_cases": 6,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_passkey",
+      "seed": 72322,
+      "campaign_id": "pk-f0ed5313ecc943e0886a1bb8db560072",
+      "unexported_scheduled_cases": 88,
+      "unresolved_or_excluded": 12,
+      "reviewed_binary_cases": 0,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_justworks",
+      "seed": 72333,
+      "campaign_id": "s54-6bf86217295a4d079bc615579de87e80",
+      "unexported_scheduled_cases": 0,
+      "unresolved_or_excluded": 95,
+      "reviewed_binary_cases": 5,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_passkey",
+      "seed": 72333,
+      "campaign_id": "pk-90b3d642c72e4375bd7abe2dd0d9c0a4",
+      "unexported_scheduled_cases": 80,
+      "unresolved_or_excluded": 20,
+      "reviewed_binary_cases": 0,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_justworks",
+      "seed": 72344,
+      "campaign_id": "s54-1139f7d6840d4593a7f3983cb0cb78b8",
+      "unexported_scheduled_cases": 0,
+      "unresolved_or_excluded": 95,
+      "reviewed_binary_cases": 5,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_passkey",
+      "seed": 72344,
+      "campaign_id": "pk-0a840da3eea74fa3abff8c7dcfe2d82a",
+      "unexported_scheduled_cases": 78,
+      "unresolved_or_excluded": 22,
+      "reviewed_binary_cases": 0,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_justworks",
+      "seed": 72355,
+      "campaign_id": "s54-1a2627c2984342b793585122e0d3bf0b",
+      "unexported_scheduled_cases": 0,
+      "unresolved_or_excluded": 96,
+      "reviewed_binary_cases": 4,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    },
+    {
+      "configuration": "bsfuzzer_passkey",
+      "seed": 72355,
+      "campaign_id": "pk-5e04c379bc8d4d79b0a98cce568ff450",
+      "unexported_scheduled_cases": 86,
+      "unresolved_or_excluded": 14,
+      "reviewed_binary_cases": 0,
+      "confirmed_observed": {
+        "confirmed_fault_count": 0,
+        "confirmed_fault_ids": [],
+        "untimed_fault_ids": [],
+        "points": [],
+        "time_curve_complete": true,
+        "time_to_first_seconds": null,
+        "faults_per_second": 0.0,
+        "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+      },
+      "by_validator": {
+        "oracle": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_guarded": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        },
+        "llm_automatic": {
+          "confirmed_fault_count": 0,
+          "confirmed_fault_ids": [],
+          "untimed_fault_ids": [],
+          "points": [],
+          "time_curve_complete": true,
+          "time_to_first_seconds": null,
+          "faults_per_second": 0.0,
+          "clock_basis": "campaign start to end of observed case; confirmation is retrospective"
+        }
+      }
+    }
+  ],
+  "primary_accuracy_seed_statistics": {
+    "bsfuzzer_justworks": {
+      "oracle": {
+        "n_seeds": 5,
+        "missing_seeds": [],
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm": {
+        "n_seeds": 5,
+        "missing_seeds": [],
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_guarded": {
+        "n_seeds": 5,
+        "missing_seeds": [],
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_automatic": {
+        "n_seeds": 5,
+        "missing_seeds": [],
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "oracle_minus_llm_accuracy": {
+        "n_seeds": 5,
+        "missing_seeds": [],
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      }
+    },
+    "bsfuzzer_passkey": {
+      "oracle": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_guarded": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_automatic": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "oracle_minus_llm_accuracy": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      }
+    },
+    "direct_llm_justworks": {
+      "oracle": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_guarded": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_automatic": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "oracle_minus_llm_accuracy": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      }
+    },
+    "template_justworks": {
+      "oracle": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_guarded": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "llm_automatic": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      },
+      "oracle_minus_llm_accuracy": {
+        "n_seeds": 0,
+        "missing_seeds": [
+          72311,
+          72322,
+          72333,
+          72344,
+          72355
+        ],
+        "mean": null,
+        "sample_sd": null,
+        "ci95": null,
+        "method": "seed-level percentile bootstrap (descriptive; few seeds)",
+        "resamples": 4000
+      }
+    }
+  }
+}

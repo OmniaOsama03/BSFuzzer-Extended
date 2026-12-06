@@ -1,0 +1,65 @@
+{
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "started": true,
+    "grace_seconds": 15.0
+  },
+  "serial_receipt": {
+    "raw_bytes": 1195,
+    "complete_line_bytes": 1195,
+    "serial_start": {
+      "device": 58,
+      "inode": 17,
+      "offset": 3448217,
+      "tail_sha256": "841df213f2d3e880739eba2e500dbc238208d242fc6a4011ba29d91a286f2ac5",
+      "at_line_boundary": true
+    },
+    "raw_sha256": "ae768e6b6fc1b93d3fb524fe69618649f190b7568693837a267d51e6dddd32b7",
+    "complete_lines_sha256": "ae768e6b6fc1b93d3fb524fe69618649f190b7568693837a267d51e6dddd32b7"
+  },
+  "review": {
+    "host_result": "/home/omnia03/bsfuzzer_verification/stage32_pairing_20261206T134549Z/host_result.json",
+    "host_result_sha256": "5c4c24377b67f69c98905fb1763436df8a52a9ddec22b94108c67af2ce4b2a3b",
+    "device": {
+      "model_id": "LE_SC_pairing_union_v1",
+      "pairing_mode": "sc_passkey",
+      "denominator_states": 15,
+      "denominator_transitions": 27,
+      "covered_states": 2,
+      "covered_transitions": 0,
+      "mode_reachable_denominator_states": 13,
+      "mode_reachable_denominator_transitions": 22,
+      "mode_reachable_state_fraction": 0.15384615384615385,
+      "mode_reachable_transition_fraction": 0.0,
+      "shared_core_denominator_states": 10,
+      "shared_core_denominator_transitions": 14,
+      "shared_core_covered_states": 2,
+      "shared_core_covered_transitions": 0,
+      "shared_core_state_fraction": 0.2,
+      "shared_core_transition_fraction": 0.0,
+      "state_fraction": 0.13333333333333333,
+      "transition_fraction": 0.0,
+      "state_ids": [
+        "connected",
+        "device_auth_success"
+      ],
+      "transition_ids": [],
+      "strict_host_verified_passkey_rounds_max": 0,
+      "source_policy": "verified_peer_or_device_evidence_only_no_TX_credit",
+      "device_identity_independently_authenticated": false,
+      "independent_RF_delivery_verified": false,
+      "bluetooth_spec_verdict": "NOT_EVALUATED",
+      "device_result": "SUCCESS",
+      "central": "c1:30:63:37:a8:f0"
+    }
+  },
+  "reason": null,
+  "elapsed_ns": 14598887609,
+  "files": {
+    "esp32_complete_lines.log": "ae768e6b6fc1b93d3fb524fe69618649f190b7568693837a267d51e6dddd32b7",
+    "esp32_delta.log": "ae768e6b6fc1b93d3fb524fe69618649f190b7568693837a267d51e6dddd32b7",
+    "host.log": "b800f7f062c3dbfa930da2115a8085705cc89defed6f20f953584f6edac3e150",
+    "started.json": "6f095af286c7037fbc78aa6bb4685ee4fd8966abd373b865a427c2ccfe4a381f"
+  }
+}

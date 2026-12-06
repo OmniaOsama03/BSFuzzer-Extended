@@ -1,0 +1,37 @@
+{
+  "number": 13,
+  "candidate": {
+    "format": "generation-candidate-1",
+    "scope": "jw_early_development_v1",
+    "generator": "template",
+    "seed": 72333,
+    "pairing": "just_works",
+    "branch": "state",
+    "candidate_id": "template:72333:state:36",
+    "occurrence": 36,
+    "source_key": null,
+    "raw": {
+      "packet_name": "ll_reject_ind_pkt",
+      "path": "ll_version_ind_pkt,ll_feature_req_pkt,ll_reject_ind_pkt,ll_length_req_pkt,smp_pairing_request_pkt"
+    },
+    "payload": {
+      "target": "ll_reject_ind_pkt",
+      "steps": [
+        "ll_version_ind_pkt",
+        "ll_feature_req_pkt",
+        "ll_reject_ind_pkt",
+        "ll_length_req_pkt",
+        "smp_pairing_request_pkt"
+      ]
+    },
+    "case_sha256": "477910bb65aa2ff6fff3b4cacacaea1a9c252dbf3445980d94be86ac54a53a6d",
+    "status": "static_eligible",
+    "reason": "within_development_scope",
+    "static_status": "static_eligible",
+    "static_reason": "within_development_scope",
+    "execution_authorized": false
+  },
+  "exact_case_sha256": "477910bb65aa2ff6fff3b4cacacaea1a9c252dbf3445980d94be86ac54a53a6d",
+  "normalized_definition_sha256": "477910bb65aa2ff6fff3b4cacacaea1a9c252dbf3445980d94be86ac54a53a6d",
+  "execution_actions_sha256": "5aec0b4fbba0d38a0779034c4bc9623313ecf00044bd589d929ee702b4f85f51"
+}
