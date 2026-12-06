@@ -30,6 +30,12 @@ from srcs.Generation import candidates as c, execution as e
 from srcs.Comparison import campaign_metrics as m
 from srcs.Test_Seq_Generation.pairing_coverage_model import CoverageTracker
 
+# Stage 5.6 (supplementary, disclosed): Passkey early-state sequences continue past a
+# non-definitive response and record a peer-terminated partial path as a case
+# outcome, mirroring the Just Works runner. The frozen Stage 5.5 behaviour is
+# 'stop_on_inconclusive'. See scripts/run_stage337_state.py.
+STATE_PROBE_POLICY='continue_record_partial'
+
 ROOT=p.ROOT
 
 
@@ -261,7 +267,7 @@ def inspect_pk_case(directory,manifest,process):
     from scripts.review_stage339_unattended import review
     from scripts.review_stage339_coverage import checked_host_trace
     from srcs.Oracle.adapters.campaign import read_campaign
-    out={'status':'stopped','attempted':False if process['started'] is False else None,'inner_started':None,
+    out={'status':'stopped','attempted':False if process['started'] is False else None,'inner_started':None,'device_identity':None,
          'source':None,'probe_sha256':None,'coverage':None,'native_host_coverage':None,'reason':None,'child_artifacts':None}
     try:
         child=extract_path(directory/'host.log','CAMPAIGN_DIR=')
@@ -275,11 +281,14 @@ def inspect_pk_case(directory,manifest,process):
         if process['returncode']!=0 or process['timed_out']:
             # An incomplete probe may have sent a packet. Do not assume either.
             raise ValueError('child did not complete; attempt unknown unless verified')
-        checked=verified_batch_summary(directory/'host.log',expected_cases=1,evidence_mode='serial_file',require_device_identity=True)
+        # Stage 5.6: like Just Works, a host-passed case without a correlated ESP32
+        # serial line is recorded (device identity unverified), not a campaign stop.
+        checked=verified_batch_summary(directory/'host.log',expected_cases=1,evidence_mode='serial_file',require_device_identity=False)
         e.require(Path(checked['campaign_dir'])==child,'child identity differs')
         reviewed=review(child);report=read_campaign(child)
-        e.require(reviewed['started']==reviewed['host_pass']==reviewed['device_identity_correlated']==1 and report['projected_traces']==1,'one complete projected case required')
-        event=next(x for x in events if x['status']=='host_pass_esp32_identity_correlated')
+        e.require(reviewed['started']==reviewed['host_pass']==1 and reviewed['device_identity_correlated']+reviewed['identity_unverified']==1 and report['projected_traces']==1,'one complete projected case required')
+        event=next(x for x in events if x['status'] in ('host_pass_esp32_identity_correlated','host_pass_identity_unverified'))
+        out['device_identity']='correlated' if event['status']=='host_pass_esp32_identity_correlated' else 'unverified'
         result=Path(event['probe_result_path']);data=e.read_json(result)
         e.require(c.file_hash(result)==event['probe_result_sha256']==report['cases'][0]['probe_sha256'],'probe hash mismatch')
         tracker=CoverageTracker('sc_passkey')
@@ -300,6 +309,10 @@ def pk_environment(port):
     required={'BSFUZZ_PAIRING_TYPE':'sc_passkey','BSFUZZ_PACKET_LAYER':'6','BSFUZZ_AUTO_DISCOVER':'1','BSFUZZ_TARGET_NAME':'ESP_BLE_SECURITY','BSFUZZ_PORT':port,'BSFUZZ_XML_PATH':str(gen.XML),'BSFUZZ_XML_SHA256':gen.XML_SHA}
     e.require(all(env.get(k)==v for k,v in required.items()),'Passkey environment differs from reviewed setup')
     env.update(BSFUZZ_TARGET_SERVICE_UUID16='0x180D',BSFUZZ_DISCOVERY_TIMEOUT='25',BSFUZZ_REFRESH_SECONDS='900',BSFUZZ_RAT='1',BSFUZZ_TARGET_ADDRESS='76:11:B6:3E:4F:DF',BSFUZZ_ORACLE_TIMELINE_CAPTURE='1')
+    # Stage 5.6 supplementary design: fixed by code (fingerprinted in the design),
+    # never taken from the operator's shell. See STATE_PROBE_POLICY in this file.
+    e.require(env.get('BSFUZZ_STATE_PROBE_POLICY') in (None,STATE_PROBE_POLICY),'operator state-probe policy override refused')
+    env['BSFUZZ_STATE_PROBE_POLICY']=STATE_PROBE_POLICY
     e.require(Path(port).is_absolute() and stat.S_ISCHR(Path(port).stat().st_mode),'dongle serial device missing')
     return env
 
@@ -312,7 +325,7 @@ def run_pk(plan,out,serial_path,port):
     doc=verify_pk(plan);env=pk_environment(port);serial_path=p.external(serial_path);e.serial_start(serial_path)
     out=gen.create_output(p.external(out));shutil.copytree(plan,out/'plan')
     plan=out/'plan';e.require(verify_pk(plan)==doc,'plan snapshot differs')
-    e.write_json(out/'run.json',{'format':'stage55-pk-run-1','run_id':'pk-'+uuid.uuid4().hex,'plan_sha256':c.file_hash(plan/'plan.json'),'started_utc':e.utc(),'runtime_budget_seconds':doc['configuration']['seconds']})
+    e.write_json(out/'run.json',{'format':'stage55-pk-run-1','run_id':'pk-'+uuid.uuid4().hex,'plan_sha256':c.file_hash(plan/'plan.json'),'started_utc':e.utc(),'runtime_budget_seconds':doc['configuration']['seconds'],'state_probe_policy':STATE_PROBE_POLICY,'device_identity_policy':'unverified_recorded_not_stopped'})
     for number in range(1,len(doc['selected'])+1):
         manifest=plan/f'case_{number:03d}.json';log=out/f'preflight_{number:03d}.log'
         proc=bounded(pk_command(manifest,doc['original_plan'])+['--plan'],log,time.monotonic()+240,env)
@@ -398,7 +411,8 @@ def review_pk(out):
               'coverage':m.coverage_curve(rows,'sc_passkey',elapsed_ns=elapsed),'native_host_coverage':m.coverage_curve([dict(x,coverage=x['native_host_coverage']) for x in rows],'sc_passkey',elapsed_ns=elapsed),
               'coverage_basis':'common_esp32_application_states_only_no_edges','coverage_clock_basis':'candidate_phase_start','configuration_sha256':c.digest(doc['configuration']),
               'reference_status':'passed' if ref and ref['review'] else 'failed_or_incomplete','reference_elapsed_seconds':ref['elapsed_ns']/1e9 if ref else None,
-              'generation':{'historical_generation_api_requests':None,'generation_api_requests':None,'generation_elapsed_seconds':None,'branch_allocation':doc['allocation']},'final_comparison_authorized':False}
+              'generation':{'historical_generation_api_requests':None,'generation_api_requests':None,'generation_elapsed_seconds':None,'branch_allocation':doc['allocation']},'final_comparison_authorized':False,
+              'state_probe_policy':run.get('state_probe_policy','stop_on_inconclusive'),'device_identity_counts':dict(Counter(x.get('device_identity') or 'not_recorded' for x in rows if x['status']=='completed'))}
     if (out/'summary.json').exists():e.require(e.read_json(out/'summary.json')==campaign,'saved campaign summary differs')
     if (out/'outcomes.jsonl').exists():e.require(e.read_rows(out/'outcomes.jsonl')==rows,'saved outcome ledger differs')
     if (out/'sources.json').exists():e.require(e.read_json(out/'sources.json')=={'format':'paired-sources-1','sources':sources},'saved sources differ')

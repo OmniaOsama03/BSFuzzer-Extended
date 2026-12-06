@@ -410,6 +410,29 @@ def identity_evidence(event, probe, mode):
     return result
 
 
+# Must stay identical to scripts/run_stage337_state.peer_terminated_partial_path
+# (a regression test compares both on the same fixtures). Duplicated so the
+# oracle adapter does not import the BLE launcher and its path-dependent imports.
+CONTINUE_RECORD_PARTIAL = "continue_record_partial"
+
+
+def peer_terminated_partial_state_path(trace, tokens):
+    sent = trace.get("sent_step_count")
+    steps = trace.get("steps")
+    if trace.get("status") != "stopped_on_peer_termination_or_pairing_failure" or type(sent) is not int:
+        return False
+    if not (1 <= sent < len(tokens)) or not isinstance(steps, list) or len(steps) != sent:
+        return False
+    if trace.get("unsent_suffix") != list(tokens[sent:]):
+        return False
+    last = steps[-1] if steps else {}
+    obs = last.get("observation") if isinstance(last, dict) else None
+    outcome = str(obs.get("outcome", "")) if isinstance(obs, dict) else ""
+    terminal = (outcome in ("peer_pairing_failed_observed", "peer_disconnected_observed") or
+                "terminated" in outcome or "disconnected" in outcome)
+    return terminal and trace.get("stop_reason") == outcome
+
+
 def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
     need(plan.get("schema_version") == 1, "unrecognized probe plan schema")
     need(probe.get("air_delivery") == "not_proven" and probe.get("spec_validation") == "not_evaluated",
@@ -440,11 +463,22 @@ def project_probe(case, event, probe, plan, source_name, mode, plan_hash):
         need(ready.get("original_state_index") == case.get("state_seed_index_1_based") and
              ready.get("original_tokens") == tokens and probe.get("original_tokens") == tokens,
              "state token plan, preflight and probe disagree")
-        need(probe.get("status") == "all_original_tokens_sent_host_only" and
-             type(probe.get("sent_step_count")) is int and probe["sent_step_count"] == len(tokens) and probe.get("unsent_suffix") == [],
-             "state probe not fully executed on host")
+        # Supplementary (Stage 5.6) policy only: a peer-terminated partial path
+        # is a recorded device observation. The frozen default is unchanged.
+        partial = ((plan.get("policy") or {}).get("state_probe_policy") == CONTINUE_RECORD_PARTIAL and
+                   probe.get("state_probe_policy") == CONTINUE_RECORD_PARTIAL and
+                   probe.get("stop_on_inconclusive_state") is False and
+                   peer_terminated_partial_state_path(probe, tokens))
+        if partial:
+            sent = probe["sent_step_count"]
+            meta["limitations"].append("state_path_partial_peer_terminated_unsent_suffix_recorded")
+        else:
+            need(probe.get("status") == "all_original_tokens_sent_host_only" and
+                 type(probe.get("sent_step_count")) is int and probe["sent_step_count"] == len(tokens) and probe.get("unsent_suffix") == [],
+                 "state probe not fully executed on host")
+            sent = len(tokens)
         records = probe.get("steps")
-        need(isinstance(records, list) and len(records) == len(tokens), "state step count mismatch")
+        need(isinstance(records, list) and len(records) == sent, "state step count mismatch")
         for i, item in enumerate(records):
             item = obj(item, "state step")
             need(type(item.get("token_index")) is int and item["token_index"] == i and

@@ -15,7 +15,8 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from run_stage337_state import select_state
+from run_stage337_state import (select_state, CONTINUE_RECORD_PARTIAL,
+                                peer_terminated_partial_path)
 
 class StateReviewError(ValueError):pass
 
@@ -42,14 +43,25 @@ def review(run_dir, *, esp32_address=None):
         _need(hashlib.sha256(candidate.read_bytes()).hexdigest()==sha,
               'reviewed_source_changed_since_run: '+rel)
     tokens=source['original_tokens']
-    _need(trace.get('status')=='all_original_tokens_sent_host_only',
-          'state_path_was_not_fully_executed_on_host')
-    _need(trace.get('sent_step_count')==len(tokens) and trace.get('unsent_suffix')==[],
-          'incomplete_state_path')
+    policy=(plan.get('policy') or {}).get('state_probe_policy')
+    partial=(policy==CONTINUE_RECORD_PARTIAL and
+             trace.get('state_probe_policy')==CONTINUE_RECORD_PARTIAL and
+             trace.get('stop_on_inconclusive_state') is False and
+             peer_terminated_partial_path(trace,tokens))
+    if partial:
+        completion='peer_terminated_before_suffix'
+        sent=trace['sent_step_count']
+    else:
+        _need(trace.get('status')=='all_original_tokens_sent_host_only',
+              'state_path_was_not_fully_executed_on_host')
+        _need(trace.get('sent_step_count')==len(tokens) and trace.get('unsent_suffix')==[],
+              'incomplete_state_path')
+        completion='all_original_tokens_sent'
+        sent=len(tokens)
     _need(trace.get('original_tokens')==tokens,'state_trace_changed_tokens')
     steps=trace.get('steps')
-    _need(isinstance(steps,list) and len(steps)==len(tokens),'incorrect_state_step_count')
-    for i,(step,token) in enumerate(zip(steps,tokens)):
+    _need(isinstance(steps,list) and len(steps)==sent,'incorrect_state_step_count')
+    for i,(step,token) in enumerate(zip(steps,tokens[:sent])):
         _need(step.get('token_index')==i and step.get('original_token')==token,
               'original_state_sequence_reordered')
         _need(step.get('driver_send_attempted') is True and
@@ -74,7 +86,10 @@ def review(run_dir, *, esp32_address=None):
         correlation='MATCH'
     return {'case':'original_state_seed_'+str(plan['state_seed_index_1_based']),
             'host_mechanism':'PASS',
-            'original_state_tokens_sent':len(tokens),
+            'original_state_tokens_sent':sent,
+            'original_state_tokens_total':len(tokens),
+            'state_path_completion':completion,
+            'state_probe_policy':policy or 'stop_on_inconclusive',
             'device_address_correlation':correlation,
             'host_central_address':addr,
             'original_passkey_authenticated_state_covered':'NOT_ESTABLISHED',
