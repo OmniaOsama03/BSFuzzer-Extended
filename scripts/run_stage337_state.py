@@ -29,6 +29,51 @@ from srcs.Send_Packet.passkey_state_probe import (
 )
 
 
+# State-probe policy. The default reproduces the frozen Stage 5.5 behaviour
+# exactly. The supplementary design (Stage 5.6) opts in explicitly through this
+# environment variable, set by scripts/stage55_platform.pk_environment and
+# recorded in every plan.json / probe_result.json. Any other value is refused.
+STATE_PROBE_POLICY_ENV = 'BSFUZZ_STATE_PROBE_POLICY'
+STOP_ON_INCONCLUSIVE = 'stop_on_inconclusive'          # frozen default
+CONTINUE_RECORD_PARTIAL = 'continue_record_partial'    # supplementary, disclosed
+STATE_PROBE_POLICIES = (STOP_ON_INCONCLUSIVE, CONTINUE_RECORD_PARTIAL)
+PEER_TERMINATED_PARTIAL = 'stopped_on_peer_termination_or_pairing_failure'
+
+
+def state_probe_policy(environ=None):
+    """Return the explicit state-probe policy; unset means the frozen default.
+
+    continue_record_partial changes two things only, both mirroring the Just
+    Works runner: (1) a non-definitive response after a non-final token no
+    longer aborts the original sequence; the next original token is sent;
+    (2) a peer Pairing Failed / termination before the last token is a recorded
+    device observation (partial path, unsent suffix kept), not a probe failure.
+    """
+    env = os.environ if environ is None else environ
+    value = env.get(STATE_PROBE_POLICY_ENV, STOP_ON_INCONCLUSIVE)
+    if value not in STATE_PROBE_POLICIES:
+        raise ValueError(f'{STATE_PROBE_POLICY_ENV} must be one of {STATE_PROBE_POLICIES}')
+    return value
+
+
+def peer_terminated_partial_path(trace, tokens):
+    """True only for an internally consistent peer-terminated partial path."""
+    sent = trace.get('sent_step_count')
+    steps = trace.get('steps')
+    if trace.get('status') != PEER_TERMINATED_PARTIAL or type(sent) is not int:
+        return False
+    if not (1 <= sent < len(tokens)) or not isinstance(steps, list) or len(steps) != sent:
+        return False
+    if trace.get('unsent_suffix') != list(tokens[sent:]):
+        return False
+    last = steps[-1] if steps else {}
+    obs = last.get('observation') if isinstance(last, dict) else None
+    outcome = str(obs.get('outcome', '')) if isinstance(obs, dict) else ''
+    terminal = (outcome in ('peer_pairing_failed_observed', 'peer_disconnected_observed') or
+                'terminated' in outcome or 'disconnected' in outcome)
+    return terminal and trace.get('stop_reason') == outcome
+
+
 def select_state(*, plan_dir, state_index, max_steps=20):
     verified = reviewer.inspect(Path(plan_dir))
     cfg = json.loads(planner.CONFIG.read_text())
@@ -89,8 +134,17 @@ def main(argv=None):
     except (StateProbeError, ValueError, KeyError, OSError, TypeError) as exc:
         print('GATE: STOP / STATE SEED NOT AUTHORIZED: ' + str(exc))
         return 2
+    try:
+        probe_policy=state_probe_policy()
+    except ValueError as exc:
+        print('GATE: STOP / STATE PROBE POLICY NOT RECOGNIZED: ' + str(exc))
+        return 2
     plan['observation_window_seconds_per_step']=args.observe_seconds
-    plan['policy']['stop_on_inconclusive_link_state_before_next_token']=True
+    plan['policy']['stop_on_inconclusive_link_state_before_next_token']=(
+        probe_policy==STOP_ON_INCONCLUSIVE)
+    plan['policy']['state_probe_policy']=probe_policy
+    plan['policy']['peer_termination_partial_path_recorded']=(
+        probe_policy==CONTINUE_RECORD_PARTIAL)
     print('STAGE 3.3.7 STATE SEED PLAN')
     print(json.dumps(plan, indent=2), flush=True)
     if args.plan:
@@ -149,7 +203,9 @@ def main(argv=None):
             passkey_entry=True,auto_discover_fn=refresh,
             refresh_interval=dev.get('refresh_interval',900))
         trace=execute_state_path(sul,tuple(plan['original_tokens']),
-                                 observation_seconds=args.observe_seconds)
+                                 observation_seconds=args.observe_seconds,
+                                 stop_on_inconclusive=(probe_policy==STOP_ON_INCONCLUSIVE))
+        trace['state_probe_policy']=probe_policy
     except KeyboardInterrupt:
         trace['status']='interrupted'
         trace['stop_reason']='keyboard_interrupt'
@@ -172,7 +228,14 @@ def main(argv=None):
               'REMAINING:',len(trace.get('unsent_suffix',[])),
               'STOP_REASON:',trace.get('stop_reason'),flush=True)
         print('No authenticated Passkey state, RF delivery or BLE fault verdict claimed.',flush=True)
-    return 0 if trace['status']=='all_original_tokens_sent_host_only' else 2
+    if trace['status']=='all_original_tokens_sent_host_only':
+        return 0
+    if (probe_policy==CONTINUE_RECORD_PARTIAL and
+            peer_terminated_partial_path(trace, plan['original_tokens'])):
+        print('STATE_PATH: peer terminated before suffix; partial path recorded, '
+              'unsent suffix kept, no verdict claimed.',flush=True)
+        return 0
+    return 2
 
 
 if __name__=='__main__':
